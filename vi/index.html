@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VietnamMade bởi Ready2US - Thương hiệu Việt vươn tầm Hoa Kỳ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Be Vietnam Pro', sans-serif;
+      }
+    </style>
+    <link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- HEADER -->
+    <header id="page-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4">
+      <div class="container mx-auto px-6">
+        <div class="flex items-center justify-between">
+          <div id="logo-text" class="text-3xl font-black text-white tracking-tighter">
+            <a href="#home">Vietnam<span class="text-red-600">Made</span></a>
+          </div>
+          
+          <nav class="hidden lg:flex items-center space-x-8">
+            <a href="#about" class="text-white hover:text-red-600 transition-colors duration-300 font-medium header-link">Về Chúng Tôi</a>
+            <a href="#why-vietnam" class="text-white hover:text-red-600 transition-colors duration-300 font-medium header-link">Lợi Thế Việt</a>
+            <a href="#services" class="text-white hover:text-red-600 transition-colors duration-300 font-medium header-link">Dịch Vụ</a>
+            <a href="#brands" class="text-white hover:text-red-600 transition-colors duration-300 font-medium header-link">Thương Hiệu</a>
+          </nav>
+
+          <a href="https://calendar.app.google/dp8t9Kaof4e6BzBMA" class="hidden lg:inline-block bg-red-600 text-white font-bold py-2 px-6 rounded-full hover:bg-red-700 transition-all duration-300 transform hover:scale-105 shadow-md">
+            Bắt Đầu Ngay
+          </a>
+
+          <!-- Mobile Button -->
+          <div class="lg:hidden">
+            <button id="menu-button" class="text-white focus:outline-none p-2 rounded-md hover:bg-white/10 transition-colors">
+              <svg id="menu-icon" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+              </svg>
+              <svg id="close-icon" class="h-8 w-8 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Overlay -->
+      <div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-white">
+        <div class="flex flex-col items-center justify-center h-full space-y-8">
+            <a href="#about" class="text-2xl font-bold text-gray-800 hover:text-red-600">Về Chúng Tôi</a>
+            <a href="#why-vietnam" class="text-2xl font-bold text-gray-800 hover:text-red-600">Lợi Thế Việt</a>
+            <a href="#services" class="text-2xl font-bold text-gray-800 hover:text-red-600">Dịch Vụ</a>
+            <a href="#brands" class="text-2xl font-bold text-gray-800 hover:text-red-600">Thương Hiệu</a>
+            <a href="https://calendar.app.google/dp8t9Kaof4e6BzBMA" class="bg-red-600 text-white font-bold py-4 px-10 rounded-full text-xl hover:bg-red-700 transition-all shadow-xl">
+                Bắt Đầu Ngay
+            </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section id="home" class="relative h-screen flex items-center justify-center text-center text-white overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full bg-black/60 z-10"></div>
+            <video autoplay loop muted playsinline class="absolute z-0 w-auto min-w-full min-h-full max-w-none object-cover scale-110">
+                <source src="https://videos.pexels.com/video-files/3209828/3209828-hd_1920_1080_25fps.mp4" type="video/mp4" />
+            </video>
+            <div class="relative z-20 container mx-auto px-4">
+                <h1 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-none mb-6">
+                    Kết Nối <br class="hidden sm:block"> Thương Hiệu <span class="text-red-600">Việt</span> Tầm Cỡ
+                </h1>
+                <p class="text-lg md:text-2xl max-w-2xl mx-auto text-gray-300 mb-10 leading-relaxed font-light">
+                    Cầu nối đưa sản phẩm "Made in Vietnam" chất lượng cao đến thị trường Hoa Kỳ. Đồng hành bởi <span class="font-bold border-b border-red-600">Ready2US</span>.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#brands" class="bg-red-600 text-white font-bold py-4 px-10 rounded-full text-lg hover:bg-red-700 transition-all shadow-2xl hover:scale-105 active:scale-95">
+                        Xem Danh Mục
+                    </a>
+                    <a href="#lead-magnet" class="bg-white/10 backdrop-blur-md text-white font-bold py-4 px-10 rounded-full text-lg hover:bg-white/20 transition-all border border-white/30">
+                        Nhận Cẩm Nang Sourcing
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="py-24 bg-white">
+            <div class="container mx-auto px-6 max-w-7xl">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+                    <div class="relative group">
+                        <div class="absolute -inset-4 bg-red-600/10 rounded-2xl scale-95 group-hover:scale-100 transition-transform duration-500"></div>
+                        <div class="relative aspect-video rounded-xl overflow-hidden shadow-2xl">
+                            <iframe class="w-full h-full" src="https://www.youtube.com/embed/z5o_dI0s_J4" title="Ready2US Introduction" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="text-red-600 font-bold tracking-widest uppercase mb-4 block">Nguồn Gốc</span>
+                        <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-8 leading-tight">Hơn Cả Danh Mục, Một Cuộc Cách Mạng <span class="text-red-600">Sourcing.</span></h2>
+                        <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                            <strong>VietnamMade</strong> là nền tảng trưng bày ưu tú thuộc chương trình <strong>Ready2US</strong>, chuyên tìm kiếm và nuôi dưỡng các doanh nghiệp Việt Nam xuất sắc nhất.
+                        </p>
+                        <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                            Chúng tôi kết nối những thương hiệu tâm huyết về chất lượng và sự bền vững này trực tiếp tới các đối tác Hoa Kỳ, loại bỏ mọi rào cản trung gian.
+                        </p>
+                        <div class="grid grid-cols-2 gap-8">
+                            <div><h4 class="font-bold text-2xl text-red-600 mb-1">100%</h4><p class="text-sm text-gray-500 uppercase font-black">Xác Thực</p></div>
+                            <div><h4 class="font-bold text-2xl text-red-600 mb-1">24/7</h4><p class="text-sm text-gray-500 uppercase font-black">Hỗ Trợ</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY VIETNAM -->
+        <section id="why-vietnam" class="py-24 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6 uppercase tracking-tighter">Tại Sao <span class="text-red-600">Việt Nam?</span></h2>
+                    <p class="text-gray-600 text-lg max-w-2xl mx-auto">Việt Nam đang trỗi dậy mạnh mẽ như một trung tâm sản xuất chiến lược của thế giới.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-12 rounded-3xl shadow-sm border border-gray-100 hover:shadow-2xl transition-all">
+                        <div class="text-4xl mb-6">🎯</div>
+                        <h3 class="text-2xl font-bold mb-4">Chi Phí Tối Ưu</h3>
+                        <p class="text-gray-500 leading-relaxed">Cung cấp lợi thế cạnh tranh về chi phí vận hành mà không ảnh hưởng đến tiêu chuẩn chất lượng quốc tế.</p>
+                    </div>
+                    <div class="bg-white p-12 rounded-3xl shadow-sm border border-gray-100 hover:shadow-2xl transition-all">
+                        <div class="text-4xl mb-6">⚡</div>
+                        <h3 class="text-2xl font-bold mb-4">Tốc Độ Linh Hoạt</h3>
+                        <p class="text-gray-500 leading-relaxed">Khả năng thích ứng nhanh với các xu hướng thị trường và quy mô sản xuất đa dạng.</p>
+                    </div>
+                    <div class="bg-white p-12 rounded-3xl shadow-sm border border-gray-100 hover:shadow-2xl transition-all">
+                        <div class="text-4xl mb-6">🌿</div>
+                        <h3 class="text-2xl font-bold mb-4">Phát Triển Bền Vững</h3>
+                        <p class="text-gray-500 leading-relaxed">Cam kết ngày càng tăng đối với các quy trình sản xuất xanh và trách nhiệm xã hội.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services" class="py-24 bg-gray-900 text-white">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-black mb-10 leading-tight">Giải Pháp <span class="text-red-600 underline">Toàn Diện</span> Cho Doanh Nghiệp.</h2>
+                        <div class="space-y-10">
+                            <div class="flex gap-6">
+                                <div class="text-4xl font-bold text-red-600/30">01</div>
+                                <div><h4 class="text-xl font-bold mb-2">Thẩm Định Nhà Máy</h4><p class="text-gray-400">Đảm bảo đối tác của bạn đáp ứng các tiêu chuẩn khắt khe nhất về kỹ thuật và đạo đức kinh doanh.</p></div>
+                            </div>
+                            <div class="flex gap-6">
+                                <div class="text-4xl font-bold text-red-600/30">02</div>
+                                <div><h4 class="text-xl font-bold mb-2">Kiểm Soát Chất Lượng</h4><p class="text-gray-400">Kiểm tra nghiêm ngặt từng lô hàng ngay tại xưởng trước khi xuất khẩu.</p></div>
+                            </div>
+                            <div class="flex gap-6">
+                                <div class="text-4xl font-bold text-red-600/30">03</div>
+                                <div><h4 class="text-xl font-bold mb-2">Logistics Trọn Gói</h4><p class="text-gray-400">Xử lý toàn bộ quy trình vận chuyển và thủ tục hải quan từ Việt Nam sang Hoa Kỳ.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800" class="rounded-3xl shadow-2xl grayscale hover:grayscale-0 transition-all duration-1000">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BRAND SHOWCASE -->
+        <section id="brands" class="py-24 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-20">
+                    <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6 uppercase tracking-tighter">Trưng Bày <span class="text-red-600">Thương Hiệu</span></h2>
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                        <input type="text" id="search-bar" placeholder="Tìm kiếm thương hiệu..." class="w-full sm:max-w-xs px-6 py-4 bg-gray-100 rounded-2xl outline-none focus:ring-2 focus:ring-red-600">
+                        <select id="category-filter" class="w-full sm:w-auto px-6 py-4 bg-gray-100 rounded-2xl outline-none focus:ring-2 focus:ring-red-600 font-bold uppercase text-xs tracking-widest">
+                            <option value="Tất cả">Tất cả danh mục</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="brand-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Cards via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- LEAD MAGNET -->
+        <section id="lead-magnet" class="py-24 bg-white">
+            <div class="container mx-auto px-6 max-w-6xl">
+                <div class="bg-gray-900 rounded-[3rem] overflow-hidden flex flex-col md:flex-row shadow-2xl">
+                    <div class="bg-red-600 p-12 md:p-20 text-white md:w-5/12 flex flex-col justify-center">
+                        <h2 class="text-4xl font-black mb-6 leading-tight uppercase">Bí Quyết Sourcing <br> Hoa Kỳ 2026</h2>
+                        <p class="text-red-100 mb-10 text-lg font-light">Tải ngay bản kế hoạch chi tiết giúp bạn thâm nhập thị trường Mỹ an toàn và hiệu quả.</p>
+                        <ul class="space-y-4 font-bold text-sm">
+                            <li>✅ Luật FDA & Tiêu chuẩn Hải quan</li>
+                            <li>✅ Top 5 ngành hàng tiềm năng</li>
+                            <li>✅ Danh mục thẩm định đối tác</li>
+                        </ul>
+                    </div>
+                    <div class="p-12 md:p-20 md:w-7/12 bg-white flex flex-col justify-center">
+                        <form id="lead-form" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <input type="text" id="lead-name" placeholder="Họ và tên" required class="w-full px-6 py-4 bg-gray-100 rounded-xl outline-none focus:ring-1 focus:ring-red-600 border-none shadow-inner">
+                                <input type="email" id="lead-email" placeholder="Email công việc" required class="w-full px-6 py-4 bg-gray-100 rounded-xl outline-none focus:ring-1 focus:ring-red-600 border-none shadow-inner">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <input type="tel" id="lead-phone" placeholder="Số điện thoại" required class="w-full px-6 py-4 bg-gray-100 rounded-xl outline-none focus:ring-1 focus:ring-red-600 border-none shadow-inner">
+                                <input type="text" id="lead-company" placeholder="Tên công ty" required class="w-full px-6 py-4 bg-gray-100 rounded-xl outline-none focus:ring-1 focus:ring-red-600 border-none shadow-inner">
+                            </div>
+                            <div id="form-error" class="hidden text-red-600 font-bold text-sm uppercase"></div>
+                            <div id="form-success" class="hidden text-green-600 font-bold bg-green-50 p-8 rounded-2xl border border-green-200 text-center">
+                                🎉 Thành công! Chúng tôi đã gửi link tải qua email của bạn.
+                            </div>
+                            <button type="submit" id="lead-submit-btn" class="w-full bg-gray-900 text-white font-black py-5 rounded-xl hover:bg-black transition-all shadow-xl hover:-translate-y-1 uppercase tracking-widest text-sm">
+                                <span id="btn-text">Gửi Cẩm Nang Cho Tôi</span>
+                                <span id="btn-loading" class="hidden animate-pulse">Đang Xử Lý...</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section id="contact" class="py-32 bg-red-600 text-white text-center">
+            <div class="container mx-auto px-6">
+                <h2 class="text-5xl md:text-8xl font-black mb-12 uppercase tracking-tighter leading-none">Bắt Đầu <br> Hành Trình?</h2>
+                <a href="https://calendar.app.google/dp8t9Kaof4e6BzBMA" class="bg-white text-red-600 font-black py-6 px-16 rounded-full text-2xl hover:bg-gray-100 transition-all shadow-2xl inline-block hover:scale-110 active:scale-95 uppercase tracking-widest">
+                    ĐẶT LỊCH HẸN NGAY
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-black text-gray-500 py-24 px-6">
+        <div class="container mx-auto max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-20 mb-20">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="text-3xl font-black text-white mb-8 tracking-tighter">Vietnam<span class="text-red-600">Made</span></div>
+                    <p class="max-w-md text-lg leading-relaxed text-gray-400">Cầu nối uy tín nhất thế giới giúp các doanh nghiệp quốc tế khai mở sức mạnh sản xuất của Việt Nam.</p>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-8 uppercase tracking-widest text-xs">Pháp Lý</h5>
+                    <ul class="space-y-4 text-sm font-medium">
+                        <li><a href="#" class="hover:text-red-600">Chính sách Bảo mật</a></li>
+                        <li><a href="#" class="hover:text-red-600">Điều khoản Dịch vụ</a></li>
+                        <li><a href="#" class="hover:text-red-600">Quy chuẩn Đạo đức</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-8 uppercase tracking-widest text-xs">Liên Hệ</h5>
+                    <p class="text-sm leading-loose text-gray-400">Houston, Texas, USA<br>info@ready2us.com</p>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-12 text-center text-[10px] uppercase tracking-[0.3em]">
+                &copy; 2026 READY2US. GLOBAL EXPORT EXCELLENCE.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+      const CAMPAIGN_CONFIG = {
+        campaignName: 'VietnamMade_VI',
+        webAppUrl: 'https://script.google.com/macros/s/AKfycbzlPiUSW_v-GW2Z5fmxX_gTBjrhkCJedhrZzbJNjqxrd6BEFT2xhONYlcfyJEZWNkWopA/exec'
+      };
+
+      document.addEventListener('DOMContentLoaded', function() {
+        // Sticky Header & Mobile Menu
+        const header = document.getElementById('page-header');
+        const menuBtn = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+        const logoText = document.getElementById('logo-text');
+
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 10) {
+            header.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-xl', 'py-2');
+            header.classList.remove('bg-transparent', 'py-4');
+            logoText.classList.replace('text-white', 'text-gray-900');
+            menuBtn.classList.replace('text-white', 'text-gray-900');
+            document.querySelectorAll('.header-link').forEach(l => l.classList.replace('text-white', 'text-gray-600'));
+          } else {
+            header.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-xl', 'py-2');
+            header.classList.add('bg-transparent', 'py-4');
+            logoText.classList.replace('text-gray-900', 'text-white');
+            if (mobileMenu.classList.contains('hidden')) menuBtn.classList.replace('text-gray-900', 'text-white');
+            document.querySelectorAll('.header-link').forEach(l => l.classList.replace('text-gray-600', 'text-white'));
+          }
+        });
+
+        menuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.contains('hidden');
+          if (isHidden) {
+            mobileMenu.classList.remove('hidden');
+            menuIcon.classList.add('hidden');
+            closeIcon.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            menuBtn.classList.replace('text-white', 'text-gray-900');
+          } else {
+            mobileMenu.classList.add('hidden');
+            menuIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+            document.body.style.overflow = '';
+            if (window.scrollY <= 10) menuBtn.classList.replace('text-gray-900', 'text-white');
+          }
+        });
+
+        // Form Handling
+        const leadForm = document.getElementById('lead-form');
+        if (leadForm) {
+          leadForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btnText = document.getElementById('btn-text');
+            const btnLoading = document.getElementById('btn-loading');
+            const errEl = document.getElementById('form-error');
+            const submitBtn = document.getElementById('lead-submit-btn');
+
+            errEl.classList.add('hidden');
+            btnText.classList.add('hidden');
+            btnLoading.classList.remove('hidden');
+            submitBtn.disabled = true;
+
+            const payload = {
+              fullName: document.getElementById('lead-name').value,
+              email: document.getElementById('lead-email').value,
+              phone: document.getElementById('lead-phone').value,
+              company: document.getElementById('lead-company').value,
+              campaign: CAMPAIGN_CONFIG.campaignName
+            };
+
+            try {
+              await fetch(CAMPAIGN_CONFIG.webAppUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: JSON.stringify(payload)
+              });
+              leadForm.classList.add('hidden');
+              document.getElementById('form-success').classList.remove('hidden');
+            } catch (err) {
+              errEl.textContent = '❌ Lỗi kết nối. Vui lòng thử lại.';
+              errEl.classList.remove('hidden');
+              btnText.classList.remove('hidden');
+              btnLoading.classList.add('hidden');
+              submitBtn.disabled = false;
+            }
+          });
+        }
+
+        // Brands Logic
+        const brands = [
+            { name: 'Vina Threads', category: 'Thời trang', description: 'Trang phục hiện đại, bền vững mang hồn Việt.', imageUrl: 'https://images.pexels.com/photos/4210866/pexels-photo-4210866.jpeg?auto=compress&cs=tinysrgb&w=600' },
+            { name: 'Saigon Wares', category: 'Gia dụng', description: 'Gốm sứ cao cấp thiết kế tối giản cho không gian Mỹ.', imageUrl: 'https://images.pexels.com/photos/6434622/pexels-photo-6434622.jpeg?auto=compress&cs=tinysrgb&w=600' },
+            { name: 'Mekong Bites', category: 'Thực phẩm', description: 'Đồ ăn nhẹ hữu cơ 100% từ nông sản Việt Nam.', imageUrl: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=600' },
+            { name: 'Hanoi Tech', category: 'Công nghệ', description: 'Thiết bị thông minh được nghiên cứu & phát triển tại Việt Nam.', imageUrl: 'https://images.pexels.com/photos/356079/pexels-photo-356079.jpeg?auto=compress&cs=tinysrgb&w=600' }
+        ];
+
+        const grid = document.getElementById('brand-grid');
+        const catSelect = document.getElementById('category-filter');
+        if (grid && catSelect) {
+          const uniqueCats = ['Tất cả', ...new Set(brands.map(b => b.category))];
+          catSelect.innerHTML = uniqueCats.map(c => `<option value="${c}">${c}</option>`).join('');
+
+          const render = () => {
+              const filter = catSelect.value;
+              const query = document.getElementById('search-bar').value.toLowerCase();
+              
+              grid.innerHTML = brands
+                .filter(b => (filter === 'Tất cả' || b.category === filter) && (b.name.toLowerCase().includes(query) || b.description.toLowerCase().includes(query)))
+                .map(b => `
+                  <div class="bg-gray-50 rounded-2xl overflow-hidden hover:shadow-2xl transition-all border border-gray-100 group">
+                      <img src="${b.imageUrl}" class="w-full h-48 object-cover grayscale group-hover:grayscale-0 transition-all duration-700 hover:scale-110">
+                      <div class="p-8">
+                          <span class="text-[10px] font-bold uppercase text-red-600 tracking-widest">${b.category}</span>
+                          <h4 class="font-black text-gray-900 mt-2 text-xl">${b.name}</h4>
+                          <p class="text-sm text-gray-500 mt-4 leading-relaxed">${b.description}</p>
+                      </div>
+                  </div>
+              `).join('');
+          };
+
+          catSelect.addEventListener('change', render);
+          document.getElementById('search-bar').addEventListener('input', render);
+          render();
+        }
+      });
+    </script>
+</body>
+</html>

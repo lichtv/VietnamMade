@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VietnamMade by Ready2US</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Be Vietnam Pro', sans-serif;
+      }
+    </style>
+
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <!-- HEADER -->
+    <header id="page-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
+      <div class="container mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+          <div id="logo-text" class="text-2xl font-bold text-white">
+            <a href="#home">Vietnam<span class="text-red-600">Made</span></a>
+          </div>
+          
+          <nav class="hidden lg:flex items-center space-x-8">
+            <a href="#about" class="text-white hover:text-red-600 transition-colors duration-300 font-medium header-link">About</a>
+            <a href="#why-vietnam" class="text-white hover:text-red-600 transition-colors duration-300 font-medium header-link">Why VietnamMade</a>
+            <a href="#services" class="text-white hover:text-red-600 transition-colors duration-300 font-medium header-link">Services</a>
+            <a href="#brands" class="text-white hover:text-red-600 transition-colors duration-300 font-medium header-link">Brands</a>
+            <a href="#contact" class="text-white hover:text-red-600 transition-colors duration-300 font-medium header-link">Contact</a>
+          </nav>
+
+          <a href="https://calendar.app.google/dp8t9Kaof4e6BzBMA" class="hidden lg:inline-block bg-red-600 text-white font-bold py-2 px-6 rounded-full hover:bg-red-700 transition-all duration-300 transform hover:scale-105 shadow-md">
+            Get Started
+          </a>
+
+          <!-- Mobile Toggle -->
+          <div class="lg:hidden">
+            <button id="menu-button" class="text-white focus:outline-none p-2 rounded-md hover:bg-white/10 transition-colors">
+              <svg id="menu-icon" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+              </svg>
+              <svg id="close-icon" class="h-8 w-8 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu (Full Screen Overlay) -->
+      <div id="mobile-menu" class="hidden fixed inset-0 z-40 bg-white md:hidden">
+        <div class="flex flex-col items-center justify-center h-full space-y-8">
+            <a href="#about" class="text-2xl font-bold text-gray-800 hover:text-red-600">About</a>
+            <a href="#why-vietnam" class="text-2xl font-bold text-gray-800 hover:text-red-600">Why VietnamMade</a>
+            <a href="#services" class="text-2xl font-bold text-gray-800 hover:text-red-600">Services</a>
+            <a href="#brands" class="text-2xl font-bold text-gray-800 hover:text-red-600">Brands</a>
+            <a href="#contact" class="text-2xl font-bold text-gray-800 hover:text-red-600 border-b-2 border-red-600 pb-1">Contact</a>
+            
+            <a href="https://calendar.app.google/dp8t9Kaof4e6BzBMA" class="bg-red-600 text-white font-bold py-4 px-10 rounded-full text-xl hover:bg-red-700 transition-all shadow-xl">
+                Get Started
+            </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section id="home" class="relative h-screen flex items-center justify-center text-center text-white overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full bg-black/60 z-10"></div>
+            <video autoplay loop muted playsinline class="absolute z-0 w-auto min-w-full min-h-full max-w-none object-cover scale-110">
+                <source src="https://videos.pexels.com/video-files/3209828/3209828-hd_1920_1080_25fps.mp4" type="video/mp4" />
+            </video>
+            <div class="relative z-20 container mx-auto px-4">
+                <h1 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tighter leading-none mb-6">
+                    Discover <br class="hidden sm:block"> Premium <span class="text-red-600">Vietnam</span> Brands
+                </h1>
+                <p class="text-lg md:text-2xl max-w-2xl mx-auto text-gray-300 mb-10 leading-relaxed font-light">
+                    Your bridge to authentic "Made in Vietnam" products, vetted for the US market. Powered by <span class="font-bold border-b border-red-600">Ready2US</span>.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#brands" class="bg-red-600 text-white font-bold py-4 px-10 rounded-full text-lg hover:bg-red-700 transition-all shadow-2xl hover:scale-105 active:scale-95">
+                        Explore Directory
+                    </a>
+                    <a href="#lead-magnet" class="bg-white/10 backdrop-blur-md text-white font-bold py-4 px-10 rounded-full text-lg hover:bg-white/20 transition-all border border-white/30">
+                        Get Sourcing Guide
+                    </a>
+                </div>
+            </div>
+            <div class="absolute bottom-10 z-20 w-full flex justify-center animate-bounce">
+                <div class="w-10 h-16 border-2 border-white/30 rounded-full p-2 flex justify-center">
+                    <div class="w-1 h-3 bg-red-600 rounded-full"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="py-16 md:py-32 bg-white overflow-hidden">
+            <div class="container mx-auto px-6 max-w-7xl">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+                    <!-- Video Column -->
+                    <div class="relative group">
+                        <div class="absolute -inset-4 bg-red-600/10 rounded-2xl scale-95 group-hover:scale-100 transition-transform duration-500"></div>
+                        <div class="relative aspect-video rounded-xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.2)]">
+                            <iframe 
+                                class="w-full h-full"
+                                src="https://www.youtube.com/embed/z5o_dI0s_J4" 
+                                title="Why VietnamMade" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+        
+                    <!-- Text Column -->
+                    <div class="text-left">
+                        <span class="text-red-600 font-bold tracking-widest uppercase mb-4 block">Our Origin</span>
+                        <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-8 leading-tight">Beyond a Directory, <br class="hidden md:block"> A Sourcing <span class="text-red-600">Revolution.</span></h2>
+                        
+                        <div class="space-y-6 text-lg text-gray-600 leading-relaxed">
+                            <p>
+                                <strong>VietnamMade</strong> is the premier showcase for the <strong>Ready2US</strong> program, dedicated to identifying and nurturing the best Vietnamese businesses.
+                            </p>
+                            <p>
+                                Small and Medium Enterprises (SMEs) in Vietnam are the heartbeat of global innovation. We connect these exceptional brands—focused on quality and sustainability—directly to US stakeholders.
+                            </p>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-6 mt-12">
+                            <div class="flex items-start gap-4">
+                                <div class="bg-red-50 p-3 rounded-lg"><svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg></div>
+                                <div><h4 class="font-bold text-gray-900 leading-none mb-1">Vetted</h4><p class="text-sm text-gray-500">Verified Quality</p></div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="bg-red-50 p-3 rounded-lg"><svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg></div>
+                                <div><h4 class="font-bold text-gray-900 leading-none mb-1">Market-Ready</h4><p class="text-sm text-gray-500">Fast-Track Entry</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY VIETNAM (Modern Grid) -->
+        <section id="why-vietnam" class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                    <div class="max-w-2xl">
+                        <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-4">The Strategic Advantage</h2>
+                        <p class="text-gray-600 text-lg">Vietnam has emerged as the most critical node in the global manufacturing ecosystem. Here's why.</p>
+                    </div>
+                    <a href="#contact" class="text-red-600 font-bold hover:gap-4 flex items-center gap-2 transition-all">Schedule Consultation <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg></a>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white p-10 rounded-2xl shadow-sm border border-gray-100 group hover:border-red-600 transition-colors">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Skilled Workforce</h3>
+                        <p class="text-gray-600">A young, highly motivated demographic proficient in advanced manufacturing and precision techniques.</p>
+                    </div>
+                    <div class="bg-white p-10 rounded-2xl shadow-sm border border-gray-100 group hover:border-red-600 transition-colors">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Pro-Business Hub</h3>
+                        <p class="text-gray-600">Stability and government incentives that facilitate foreign investment and streamlined trade.</p>
+                    </div>
+                    <div class="bg-white p-10 rounded-2xl shadow-sm border border-gray-100 group hover:border-red-600 transition-colors">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Global Trade Agility</h3>
+                        <p class="text-gray-600">Leverage a vast network of Free Trade Agreements (FTAs) including CPTPP and EVFTA.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Brand Showcase (Responsive Grid) -->
+        <section id="brands" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <span class="bg-red-50 text-red-600 px-4 py-1 rounded-full text-sm font-bold mb-4 inline-block">Curated Directory</span>
+                    <h2 class="text-4xl md:text-5xl font-black text-gray-900 mb-6">Explore the <span class="text-red-600 text-shadow">Showcase</span></h2>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
+                        <input type="text" id="search-bar" placeholder="Filter by brand..." class="w-full sm:max-w-xs px-6 py-3 bg-gray-100 border-none rounded-xl focus:ring-2 focus:ring-red-600 outline-none">
+                        <select id="category-filter" class="w-full sm:w-auto px-6 py-3 bg-gray-100 border-none rounded-xl focus:ring-2 focus:ring-red-600 outline-none font-medium">
+                            <!-- Populated JS -->
+                        </select>
+                    </div>
+                </div>
+
+                <div id="brand-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                    <!-- Cards via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES (Responsive) -->
+        <section id="services" class="py-20 bg-gray-900 text-white">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-black mb-8 leading-tight">Total Sourcing <br> <span class="text-red-600 underline">Simplified.</span></h2>
+                        <div class="space-y-8">
+                            <div class="flex gap-6">
+                                <div class="text-4xl font-bold text-red-600/30">01</div>
+                                <div><h4 class="text-xl font-bold mb-2">Vetting & Audit</h4><p class="text-gray-400">We don't just find suppliers; we build trust through rigorous on-site factory audits.</p></div>
+                            </div>
+                            <div class="flex gap-6">
+                                <div class="text-4xl font-bold text-red-600/30">02</div>
+                                <div><h4 class="text-xl font-bold mb-2">Quality Control</h4><p class="text-gray-400">Real-time inspection reporting so you never have to guess the status of your order.</p></div>
+                            </div>
+                            <div class="flex gap-6">
+                                <div class="text-4xl font-bold text-red-600/30">03</div>
+                                <div><h4 class="text-xl font-bold mb-2">Logistics Command</h4><p class="text-gray-400">From the Mekong Delta to any port in the US – managed end-to-end.</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/5 p-8 rounded-3xl border border-white/10">
+                        <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Sourcing Image" class="rounded-2xl shadow-2xl grayscale hover:grayscale-0 transition-all duration-700">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LEAD MAGNET (Mobile Optimized) -->
+        <section id="lead-magnet" class="py-10 md:py-24 bg-white px-4">
+            <div class="container mx-auto max-w-6xl">
+                <div class="bg-gray-100 rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row">
+                    <div class="bg-red-600 text-white p-8 md:p-16 md:w-5/12 flex flex-col justify-center">
+                        <span class="uppercase font-extrabold text-xs tracking-widest opacity-80 mb-4 block">Exclusive Guide</span>
+                        <h2 class="text-3xl md:text-4xl font-black mb-6 leading-tight">Mastering Vietnam <br> Sourcing in 2026</h2>
+                        <p class="text-red-100 mb-8 font-light">Download our 40-page blueprint on navigating complexity, finding the right partners, and scaling your imports.</p>
+                        <div class="space-y-4 text-sm font-medium">
+                            <div class="flex items-center gap-3"><span>✅</span> FDA & Customs Compliance</div>
+                            <div class="flex items-center gap-3"><span>✅</span> Vetting Checklist</div>
+                            <div class="flex items-center gap-3"><span>✅</span> Logistics Optimization</div>
+                        </div>
+                    </div>
+                    <div class="p-8 md:p-16 md:w-7/12 bg-white">
+                        <form id="lead-form" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="text-xs font-black uppercase text-gray-400">Full Name</label>
+                                    <input type="text" id="lead-name" name="fullName" required class="w-full px-5 py-4 bg-gray-50 rounded-xl outline-none focus:ring-1 focus:ring-red-600 transition border-none shadow-inner" placeholder="John Doe">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-xs font-black uppercase text-gray-400">Business Email</label>
+                                    <input type="email" id="lead-email" name="email" required class="w-full px-5 py-4 bg-gray-50 rounded-xl outline-none focus:ring-1 focus:ring-red-600 transition border-none shadow-inner" placeholder="john@company.com">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="text-xs font-black uppercase text-gray-400">Phone Number</label>
+                                    <input type="tel" id="lead-phone" name="phone" required class="w-full px-5 py-4 bg-gray-50 rounded-xl outline-none focus:ring-1 focus:ring-red-600 transition border-none shadow-inner" placeholder="+1 ...">
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="text-xs font-black uppercase text-gray-400">Company Name</label>
+                                    <input type="text" id="lead-company" name="company" required class="w-full px-5 py-4 bg-gray-50 rounded-xl outline-none focus:ring-1 focus:ring-red-600 transition border-none shadow-inner" placeholder="Acme Inc">
+                                </div>
+                            </div>
+                            <div id="form-error" class="hidden text-red-600 font-bold text-sm"></div>
+                            <div id="form-success" class="hidden text-green-600 font-bold bg-green-50 p-6 rounded-xl border border-green-200">
+                                🚀 Success! Link sent to your inbox.
+                            </div>
+                            <button type="submit" id="lead-submit-btn" class="w-full bg-gray-900 text-white font-black py-5 rounded-xl hover:bg-black transition-all shadow-xl hover:-translate-y-1">
+                                <span id="btn-text">SEND ME THE GUIDE</span>
+                                <span id="btn-loading" class="hidden">PROCESSING...</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section id="contact" class="py-24 bg-red-600 text-white text-center">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl md:text-6xl font-black mb-10 leading-none">Ready to scale?</h2>
+                <a href="https://calendar.app.google/dp8t9Kaof4e6BzBMA" class="bg-white text-red-600 font-black py-6 px-16 rounded-full text-2xl hover:bg-gray-100 transition-all shadow-2xl inline-block hover:scale-105 active:scale-95">
+                    SCHEDULE A MEETING
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-gray-500 py-20 px-6">
+        <div class="container mx-auto max-w-7xl">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="text-3xl font-black text-white mb-6">Vietnam<span class="text-red-600">Made</span></div>
+                    <p class="max-w-md text-lg leading-relaxed mb-10">An end-to-end sourcing ecosystem connecting US brands with verified Vietnamese manufacturers.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="p-3 bg-white/5 rounded-full hover:bg-red-600 hover:text-white transition-colors"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                    </div>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">Explore</h5>
+                    <ul class="space-y-4 font-medium">
+                        <li><a href="#about" class="hover:text-red-600 transition-colors">Origins</a></li>
+                        <li><a href="#why-vietnam" class="hover:text-red-600 transition-colors">Advantage</a></li>
+                        <li><a href="#brands" class="hover:text-red-600 transition-colors">Directory</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-bold mb-6 uppercase tracking-widest text-xs">HQ</h5>
+                    <p class="text-sm leading-loose">6418 Wilcrest Dr., Ste B<br>Houston, TX 77072, USA<br>info@ready2us.com</p>
+                </div>
+            </div>
+            <div class="border-t border-white/5 pt-10 text-center text-xs uppercase tracking-widest">
+                &copy; 2026 READY2US. ALL RIGHTS RESERVED.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+      // CONFIG
+      const CAMPAIGN_CONFIG = {
+        campaignName: 'VietnamMade_EN',
+        fileLink: 'https://ready2us.com/portal/space/kho-tai-nguyen/post/sach-huong-dan-tiep-can-thi',
+        webAppUrl: 'https://script.google.com/macros/s/AKfycbzlPiUSW_v-GW2Z5fmxX_gTBjrhkCJedhrZzbJNjqxrd6BEFT2xhONYlcfyJEZWNkWopA/exec'
+      };
+
+      // MOBILE MENU LOGIC
+      document.addEventListener('DOMContentLoaded', function() {
+        const header = document.getElementById('page-header');
+        const menuBtn = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+        const logoText = document.getElementById('logo-text');
+
+        menuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.contains('hidden');
+          if (isHidden) {
+            mobileMenu.classList.remove('hidden');
+            menuIcon.classList.add('hidden');
+            closeIcon.classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Lock scroll
+            menuBtn.classList.replace('text-white', 'text-gray-900');
+          } else {
+            mobileMenu.classList.add('hidden');
+            menuIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+            document.body.style.overflow = ''; // Unlock scroll
+            if (window.scrollY <= 10) menuBtn.classList.replace('text-gray-900', 'text-white');
+          }
+        });
+
+        // Close on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+                document.body.style.overflow = '';
+                if (window.scrollY <= 10) menuBtn.classList.replace('text-gray-900', 'text-white');
+            });
+        });
+
+        // STICKY HEADER SCROLL
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 10) {
+            header.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-xl', 'py-2');
+            header.classList.remove('bg-transparent', 'py-4');
+            logoText.classList.replace('text-white', 'text-gray-900');
+            menuBtn.classList.replace('text-white', 'text-gray-900');
+            document.querySelectorAll('.header-link').forEach(l => l.classList.replace('text-white', 'text-gray-600'));
+          } else {
+            header.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-xl', 'py-2');
+            header.classList.add('bg-transparent', 'py-4');
+            logoText.classList.replace('text-gray-900', 'text-white');
+            if (!!mobileMenu.classList.contains('hidden')) menuBtn.classList.replace('text-gray-900', 'text-white');
+            document.querySelectorAll('.header-link').forEach(l => l.classList.replace('text-gray-600', 'text-white'));
+          }
+        });
+
+        // LEAD FORM
+        const leadForm = document.getElementById('lead-form');
+        leadForm.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          const btnText = document.getElementById('btn-text');
+          const btnLoading = document.getElementById('btn-loading');
+          const errEl = document.getElementById('form-error');
+          const submitBtn = document.getElementById('lead-submit-btn');
+
+          errEl.classList.add('hidden');
+          btnText.classList.add('hidden');
+          btnLoading.classList.remove('hidden');
+          submitBtn.disabled = true;
+
+          const data = {
+            fullName: document.getElementById('lead-name').value,
+            email: document.getElementById('lead-email').value,
+            phone: document.getElementById('lead-phone').value,
+            company: document.getElementById('lead-company').value,
+            campaign: CAMPAIGN_CONFIG.campaignName
+          };
+
+          try {
+            await fetch(CAMPAIGN_CONFIG.webAppUrl, {
+              method: 'POST',
+              mode: 'no-cors',
+              body: JSON.stringify(data)
+            });
+            leadForm.classList.add('hidden');
+            document.getElementById('form-success').classList.remove('hidden');
+          } catch (err) {
+            errEl.textContent = 'Connection error. Please try again.';
+            errEl.classList.remove('hidden');
+            btnText.classList.remove('hidden');
+            btnLoading.classList.add('hidden');
+            submitBtn.disabled = false;
+          }
+        });
+
+        // BRANDS (Dynamic Grid)
+        const brands = [
+            { id: 1, name: 'Vina Threads', category: 'Fashion', description: 'Sustainable modern apparel.', imageUrl: 'https://images.pexels.com/photos/4210866/pexels-photo-4210866.jpeg?auto=compress&cs=tinysrgb&w=600' },
+            { id: 2, name: 'Saigon Wares', category: 'Home', description: 'Handcrafted ceramic home decor.', imageUrl: 'https://images.pexels.com/photos/6434622/pexels-photo-6434622.jpeg?auto=compress&cs=tinysrgb&w=600' },
+            { id: 3, name: 'Mekong Bites', category: 'Food', description: 'Organic Vietnamese snacks.', imageUrl: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=600' },
+            { id: 4, name: 'Hanoi Tech', category: 'Tech', description: 'Innovative consumer electronics.', imageUrl: 'https://images.pexels.com/photos/356079/pexels-photo-356079.jpeg?auto=compress&cs=tinysrgb&w=600' }
+        ];
+
+        const grid = document.getElementById('brand-grid');
+        const catFilter = document.getElementById('category-filter');
+        const categories = ['All', ...new Set(brands.map(b => b.category))];
+        
+        catFilter.innerHTML = categories.map(c => `<option value="${c}">${c}</option>`).join('');
+
+        const render = (f) => {
+            grid.innerHTML = brands.filter(b => f === 'All' || b.category === f).map(b => `
+                <div class="bg-gray-50 rounded-2xl overflow-hidden hover:shadow-xl transition-all border border-gray-100 group">
+                    <img src="${b.imageUrl}" class="w-full h-40 object-cover grayscale group-hover:grayscale-0 transition-all">
+                    <div class="p-6">
+                        <span class="text-[10px] font-black uppercase text-red-600 tracking-widest">${b.category}</span>
+                        <h4 class="font-bold text-gray-900 mt-1">${b.name}</h4>
+                        <p class="text-sm text-gray-500 mt-2">${b.description}</p>
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        catFilter.addEventListener('change', (e) => render(e.target.value));
+        render('All');
+      });
+    </script>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // --- Sticky Header Logic ---
+        const header = document.getElementById('page-header');
+        const logoText = document.getElementById('logo-text');
+        const navLinks = document.querySelectorAll('#page-header nav a');
+        const menuButton = document.getElementById('menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+        const mobileNavLinks = mobileMenu.querySelectorAll('a');
+
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 10) {
+            header.classList.add('bg-white/90', 'backdrop-blur-sm', 'shadow-lg');
+            header.classList.remove('bg-transparent');
+            logoText.classList.replace('text-white', 'text-gray-900');
+            navLinks.forEach(link => link.classList.replace('text-gray-300', 'text-gray-600'));
+            menuButton.classList.replace('text-white', 'text-gray-900');
+          } else {
+            header.classList.remove('bg-white/90', 'backdrop-blur-sm', 'shadow-lg');
+            header.classList.add('bg-transparent');
+            logoText.classList.replace('text-gray-900', 'text-white');
+            navLinks.forEach(link => link.classList.replace('text-gray-600', 'text-gray-300'));
+            menuButton.classList.replace('text-gray-900', 'text-white');
+          }
+        });
+
+        menuButton.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+          menuIcon.classList.toggle('hidden');
+          closeIcon.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+          });
+        });
+
+        // --- Brand Showcase Logic ---
+        const brands = [
+            { id: 1, name: 'Vina Threads', category: 'Fashion', description: 'Sustainable and ethically sourced modern apparel for the conscious consumer.', imageUrl: 'https://images.pexels.com/photos/4210866/pexels-photo-4210866.jpeg?auto=compress&cs=tinysrgb&w=600' },
+            { id: 2, name: 'Saigon Wares', category: 'Home Goods', description: 'Handcrafted ceramic and wooden home decor with a minimalist aesthetic.', imageUrl: 'https://images.pexels.com/photos/6434622/pexels-photo-6434622.jpeg?auto=compress&cs=tinysrgb&w=600' },
+            { id: 3, name: 'Mekong Bites', category: 'Food & Bev', description: 'Authentic Vietnamese snacks and pantry staples made from organic ingredients.', imageUrl: 'https://images.pexels.com/photos/262959/pexels-photo-262959.jpeg?auto=compress&cs=tinysrgb&w=600' },
+            { id: 4, name: 'Hanoi Tech', category: 'Tech', description: 'Innovative consumer electronics and smart home devices designed in Vietnam.', imageUrl: 'https://images.pexels.com/photos/356079/pexels-photo-356079.jpeg?auto=compress&cs=tinysrgb&w=600' },
+            { id: 5, name: 'Dalat Chic', category: 'Fashion', description: 'High-end, elegant fashion combining traditional silk with contemporary design.', imageUrl: 'https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=600' },
+            { id: 6, name: 'Hue Pottery', category: 'Home Goods', description: 'Artisanal pottery that brings centuries of imperial craftsmanship to your home.', imageUrl: 'https://images.pexels.com/photos/8603613/pexels-photo-8603613.jpeg?auto=compress&cs=tinysrgb&w=600' },
+            { id: 7, name: 'Pho Real', category: 'Food & Bev', description: 'Premium, restaurant-quality Pho kits for an authentic taste experience at home.', imageUrl: 'https://images.pexels.com/photos/12737656/pexels-photo-12737656.jpeg?auto=compress&cs=tinysrgb&w=600' },
+        ];
+
+        const searchBar = document.getElementById('search-bar');
+        const categoryFilter = document.getElementById('category-filter');
+        const brandGrid = document.getElementById('brand-grid');
+        const noResults = document.getElementById('no-results');
+
+        const populateCategories = () => {
+            const categories = [...new Set(brands.map(brand => brand.category))];
+            categoryFilter.innerHTML = '<option value="all">All Categories</option>';
+            categories.sort().forEach(category => {
+                const option = document.createElement('option');
+                option.value = category;
+                option.textContent = category;
+                categoryFilter.appendChild(option);
+            });
+        };
+
+        const renderBrands = (brandsToRender) => {
+            brandGrid.innerHTML = '';
+            if (brandsToRender.length === 0) {
+                noResults.classList.remove('hidden');
+            } else {
+                noResults.classList.add('hidden');
+                brandsToRender.forEach(brand => {
+                    const card = `
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden transform hover:-translate-y-2 transition-transform duration-300 flex flex-col">
+                            <img src="${brand.imageUrl}" alt="${brand.name}" class="w-full h-48 object-cover">
+                            <div class="p-6 flex flex-col flex-grow">
+                                <span class="text-sm font-semibold text-red-600 uppercase">${brand.category}</span>
+                                <h3 class="text-xl font-bold text-gray-900 mt-2 mb-3">${brand.name}</h3>
+                                <p class="text-gray-600 text-base flex-grow">${brand.description}</p>
+                                <div class="mt-4 pt-4 border-t border-gray-200 flex justify-end">
+                                    <a href="#" class="font-semibold text-red-600 hover:text-red-800 transition-colors duration-300 inline-flex items-center">
+                                        More detail
+                                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    brandGrid.innerHTML += card;
+                });
+            }
+        };
+        
+        const filterAndRender = () => {
+            const searchTerm = searchBar.value.toLowerCase();
+            const selectedCategory = categoryFilter.value;
+
+            const filteredBrands = brands.filter(brand => {
+                const matchesCategory = selectedCategory === 'all' || brand.category === selectedCategory;
+                const matchesSearch = brand.name.toLowerCase().includes(searchTerm) || brand.description.toLowerCase().includes(searchTerm);
+                return matchesCategory && matchesSearch;
+            });
+
+            renderBrands(filteredBrands);
+        };
+
+        // Initial Load
+        populateCategories();
+        renderBrands(brands);
+
+        // Event Listeners
+        searchBar.addEventListener('input', filterAndRender);
+        categoryFilter.addEventListener('change', filterAndRender);
+      });
+    </script>
+
+</body>
+</html>
