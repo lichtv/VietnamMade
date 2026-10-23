@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VietnamMade - Bộ Câu Hỏi & Báo Cáo Thẩm Định Chiến Lược</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- AGOS Inbound Tracker -->
+    <script src="agos-tracker.js"></script>
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* Custom Styles */
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn { animation: fadeIn 0.45s ease-out forwards; }
+        
+        input[type="checkbox"]:checked + span {
+            font-weight: 600;
+        }
+
+        /* Định dạng tối ưu khi in ấn / xuất file PDF */
+        @media print {
+            body {
+                background: white;
+                color: black;
+                padding-bottom: 0;
+            }
+            header, .no-print, button, #nav-indicator-container {
+                display: none !important;
+            }
+            .print-card {
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin-bottom: 2rem !important;
+            }
+            .print-page-break {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 font-sans text-slate-800 pb-20">
+
+    <!-- Header -->
+    <header class="bg-slate-900 text-white py-6 shadow-md sticky top-0 z-50 no-print">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl font-bold tracking-tight">Ready<span class="text-red-500">2</span>US</span>
+                <span class="text-slate-500">|</span>
+                <span class="text-xl font-semibold text-red-500 uppercase tracking-wider">VietnamMade</span>
+            </div>
+            <div class="text-sm font-medium text-slate-300 flex items-center gap-2 bg-slate-800 px-4 py-2 rounded-full">
+                <i data-lucide="shield-alert" class="w-4 h-4 text-amber-500"></i>
+                Bảo mật Thông tin (Confidential)
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 mt-10" id="main-content">
+        <!-- Title Section -->
+        <div class="text-center mb-10 no-print" id="header-title">
+            <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Bộ Câu Hỏi Thẩm Định Chiến Lược</h1>
+            <p class="text-slate-600 max-w-2xl mx-auto">
+                Dữ liệu cung cấp sẽ được bảo mật tuyệt đối và sử dụng độc quyền bởi đội ngũ chuyên gia để xây dựng lộ trình thâm nhập thị trường Mỹ phù hợp nhất cho doanh nghiệp.
+            </p>
+        </div>
+
+        <!-- BÁO CÁO KẾT QUẢ ĐỘNG (Hidden by default, shown after submit) -->
+        <div id="report-screen" class="hidden animate-fadeIn space-y-8">
+            <!-- Thank you and intro bar -->
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-200 print-card">
+                <div class="flex flex-col md:flex-row items-center gap-6 justify-between border-b border-slate-100 pb-6 mb-6">
+                    <div class="flex items-center gap-4 text-center md:text-left flex-col md:flex-row w-full">
+                        <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center shrink-0">
+                            <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-red-600 uppercase tracking-wider">Báo cáo đánh giá sơ bộ</span>
+                            <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-1" id="report-company-title">Doanh nghiệp của bạn</h2>
+                        </div>
+                    </div>
+                    <div class="flex gap-3 shrink-0 no-print">
+                        <button onclick="window.print()" class="bg-slate-950 text-white px-6 py-2.5 rounded-full font-bold hover:bg-slate-800 transition flex items-center gap-2 text-sm shadow-md">
+                            <i data-lucide="printer" class="w-4 h-4"></i> In / Lưu PDF
+                        </button>
+                        <button onclick="window.location.reload()" class="bg-slate-100 text-slate-700 hover:bg-slate-200 px-6 py-2.5 rounded-full font-bold transition text-sm">
+                            Thực hiện lại
+                        </button>
+                    </div>
+                </div>
+                
+                <p class="text-slate-600 leading-relaxed text-base">
+                    Hệ thống phân tích tự động Ready2US đã tiếp nhận thông tin đăng ký của quý doanh nghiệp. Dưới đây là kết quả phân tích, đánh giá điểm số năng lực thâm nhập thị trường Mỹ dựa trên mô hình cấu trúc **McKinsey 7S** và **Chuỗi Giá Trị Xuất Khẩu (Export Value Chain)**.
+                </p>
+            </div>
+
+            <!-- Two Column Layout: McKinsey 7S vs Value Chain -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- Left: McKinsey 7S Radar -->
+                <div class="lg:col-span-5 bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between print-card">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                            <i data-lucide="bar-chart-3" class="text-red-600"></i> Mô Hình McKinsey 7S
+                        </h3>
+                        <p class="text-xs text-slate-500 mb-6">Đo lường mức độ sẵn sàng nội lực doanh nghiệp (Thang điểm 100)</p>
+                    </div>
+                    
+                    <div class="w-full max-w-[320px] mx-auto mb-6">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-100">
+                        <h4 class="text-sm font-bold text-slate-900 mb-2">Nhận định chung về Nội lực:</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed" id="7s-summary-text">
+                            Đang tính toán dữ liệu của bạn...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Export Value Chain Timeline -->
+                <div class="lg:col-span-7 bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200 print-card">
+                    <h3 class="text-xl font-bold text-slate-900 mb-2 flex items-center gap-2">
+                        <i data-lucide="git-commit" class="text-red-600"></i> Trạng Thái Chuỗi Giá Trị Thâm Nhập Mỹ
+                    </h3>
+                    <p class="text-xs text-slate-500 mb-6">Kiểm tra các thắt nút cổ chai (Bottlenecks) trong lộ trình đưa hàng vào Mỹ</p>
+
+                    <!-- Interactive Value Chain Timeline -->
+                    <div class="space-y-6 relative before:absolute before:inset-0 before:left-6 before:w-0.5 before:bg-slate-200 before:z-0">
+                        <!-- Step 1: Compliance -->
+                        <div class="flex gap-4 relative z-10" id="chain-step-1">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center shrink-0 border-4 border-white shadow-md text-white bg-slate-300" id="chain-icon-1">
+                                <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            </div>
+                            <div class="pt-1">
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-bold text-slate-900">1. Đạt chuẩn Quy định & Pháp lý (Compliance)</h4>
+                                    <span id="chain-badge-1" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">Đang quét</span>
+                                </div>
+                                <p class="text-sm text-slate-500 mt-1" id="chain-desc-1">Kiểm tra các chứng nhận tiêu chuẩn Hoa Kỳ (FDA, CPSC, UL...)</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Logistics & Operations -->
+                        <div class="flex gap-4 relative z-10" id="chain-step-2">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center shrink-0 border-4 border-white shadow-md text-white bg-slate-300" id="chain-icon-2">
+                                <i data-lucide="ship" class="w-5 h-5"></i>
+                            </div>
+                            <div class="pt-1">
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-bold text-slate-900">2. Chuỗi cung ứng & Kho bãi (Logistics 3PL)</h4>
+                                    <span id="chain-badge-2" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">Đang quét</span>
+                                </div>
+                                <p class="text-sm text-slate-500 mt-1" id="chain-desc-2">Kiểm tra hạ tầng phân phối, xử lý đơn hàng tại cảng và kho bãi Mỹ.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Go-to-Market Strategy -->
+                        <div class="flex gap-4 relative z-10" id="chain-step-3">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center shrink-0 border-4 border-white shadow-md text-white bg-slate-300" id="chain-icon-3">
+                                <i data-lucide="globe-2" class="w-5 h-5"></i>
+                            </div>
+                            <div class="pt-1">
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-bold text-slate-900">3. Thiết lập Cấu trúc Kênh bán (Go-To-Market)</h4>
+                                    <span id="chain-badge-3" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">Đang quét</span>
+                                </div>
+                                <p class="text-sm text-slate-500 mt-1" id="chain-desc-3">Xác lập các kênh tiếp cận tối ưu: B2B Sỉ, Amazon Store hay D2C Shopify.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Brand Protection (IP) -->
+                        <div class="flex gap-4 relative z-10" id="chain-step-4">
+                            <div class="w-12 h-12 rounded-full flex items-center justify-center shrink-0 border-4 border-white shadow-md text-white bg-slate-300" id="chain-icon-4">
+                                <i data-lucide="award" class="w-5 h-5"></i>
+                            </div>
+                            <div class="pt-1">
+                                <div class="flex items-center gap-2">
+                                    <h4 class="font-bold text-slate-900">4. Bảo hộ Sở hữu trí tuệ & Phát triển bền vững</h4>
+                                    <span id="chain-badge-4" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600">Đang quét</span>
+                                </div>
+                                <p class="text-sm text-slate-500 mt-1" id="chain-desc-4">Kiểm tra bảo hộ Thương hiệu (Trademark) và Đăng ký bản quyền chống hàng nhái.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to action footer in report -->
+            <div class="bg-gradient-to-r from-red-600 to-amber-600 text-white p-8 rounded-2xl shadow-lg text-center no-print print-page-break">
+                <h3 class="text-2xl font-bold mb-2">Thực Hiện Buổi Tư Vấn Chiến Lược Khớp Năng Lực Sâu</h3>
+                <p class="text-red-100 max-w-2xl mx-auto mb-6 text-sm">
+                    Để nhận các giải pháp, kế hoạch hành động cụ thể và định vị thương hiệu chi tiết dựa trên điểm số đánh giá này, chuyên viên Ready2US và tổ chức bảo trợ VISIA đã chuẩn bị sẵn một lịch làm việc chuyên sâu 1-1 miễn phí dành riêng cho quý doanh nghiệp.
+                </p>
+                <a href="https://ready2us.com/vi/meeting" target="_blank" class="bg-white text-red-600 px-8 py-3.5 rounded-full font-bold text-base hover:bg-slate-100 transition shadow-lg inline-flex items-center gap-2">
+                    <i data-lucide="calendar" class="w-5 h-5"></i> Đặt lịch hẹn nhận khuyến nghị tư vấn 1-1 ngay
+                </a>
+            </div>
+        </div>
+
+        <!-- Form Container -->
+        <div id="form-container" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden no-print">
+            <!-- Progress Bar -->
+            <div class="bg-slate-100 flex overflow-x-auto hide-scrollbar border-b border-slate-200" id="nav-indicator-container">
+                <div id="nav-step-1" class="flex-1 flex items-center justify-center gap-2 py-4 px-4 min-w-[160px] text-sm font-bold transition-colors relative text-red-600 bg-white">
+                    <i data-lucide="building-2" class="w-5 h-5"></i> <span class="hidden sm:inline">Tổng quan Doanh nghiệp</span>
+                    <div id="nav-indicator-1" class="absolute bottom-0 left-0 w-full h-1 bg-red-600 block"></div>
+                </div>
+                <div id="nav-step-2" class="flex-1 flex items-center justify-center gap-2 py-4 px-4 min-w-[160px] text-sm font-bold transition-colors relative text-slate-400">
+                    <i data-lucide="box" class="w-5 h-5"></i> <span class="hidden sm:inline">Sản phẩm & Năng lực</span>
+                    <div id="nav-indicator-2" class="absolute bottom-0 left-0 w-full h-1 bg-red-600 hidden"></div>
+                </div>
+                <div id="nav-step-3" class="flex-1 flex items-center justify-center gap-2 py-4 px-4 min-w-[160px] text-sm font-bold transition-colors relative text-slate-400">
+                    <i data-lucide="globe-2" class="w-5 h-5"></i> <span class="hidden sm:inline">Thị trường & Pháp lý</span>
+                    <div id="nav-indicator-3" class="absolute bottom-0 left-0 w-full h-1 bg-red-600 hidden"></div>
+                </div>
+                <div id="nav-step-4" class="flex-1 flex items-center justify-center gap-2 py-4 px-4 min-w-[160px] text-sm font-bold transition-colors relative text-slate-400">
+                    <i data-lucide="target" class="w-5 h-5"></i> <span class="hidden sm:inline">Mục tiêu & Kỳ vọng</span>
+                    <div id="nav-indicator-4" class="absolute bottom-0 left-0 w-full h-1 bg-red-600 hidden"></div>
+                </div>
+            </div>
+
+            <!-- The Form -->
+            <form id="survey-form" class="p-6 md:p-10" onsubmit="event.preventDefault();">
+                
+                <!-- STEP 1: CORPORATE OVERVIEW -->
+                <div id="step-1" class="space-y-6 animate-fadeIn block">
+                    <h2 class="text-2xl font-bold text-slate-900 border-b pb-2 mb-6">Phần 1: Tổng quan Doanh nghiệp</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Tên pháp lý doanh nghiệp *</label>
+                            <input required type="text" id="companyName" name="companyName" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition" placeholder="VD: Công ty CP Thực phẩm Trường Phúc" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Năm thành lập</label>
+                            <input type="text" name="establishedYear" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition" placeholder="YYYY" />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Lĩnh vực hoạt động (Industry)</label>
+                            <input type="text" name="industry" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition" placeholder="VD: Dệt may, Thực phẩm, Đồ gỗ..." />
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Website doanh nghiệp</label>
+                            <input type="url" name="website" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none transition" placeholder="https://" />
+                        </div>
+                        <div class="md:col-span-2 mt-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                            <h3 class="font-bold text-slate-800 mb-4">Đại diện Liên hệ Trực tiếp</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">Email công việc *</label>
+                                    <input required type="email" id="company-email" name="email" class="w-full p-3 border border-slate-300 bg-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none transition" placeholder="VD: ceo@company.com" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-bold text-slate-700 mb-2">Số điện thoại / Zalo *</label>
+                                    <input required type="tel" id="company-phone" name="phone" class="w-full p-3 border border-slate-300 bg-white rounded-lg focus:ring-2 focus:ring-red-500 outline-none transition" placeholder="VD: 090..." />
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm text-slate-700 mb-2">Họ và Tên</label>
+                                    <input type="text" name="contactName" class="w-full p-3 border border-slate-300 rounded-lg" />
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-slate-700 mb-2">Chức vụ (Role/Title)</label>
+                                    <input type="text" name="contactRole" class="w-full p-3 border border-slate-300 rounded-lg" placeholder="VD: CEO, Giám đốc Vận hành..." />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 2: PRODUCTS & SERVICES -->
+                <div id="step-2" class="space-y-6 animate-fadeIn hidden">
+                    <h2 class="text-2xl font-bold text-slate-900 border-b pb-2 mb-6">Phần 2: Sản phẩm & Năng lực Sản xuất</h2>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Sản phẩm / Dịch vụ cốt lõi</label>
+                        <textarea name="coreProducts" rows="3" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none" placeholder="Mô tả ngắn gọn danh mục sản phẩm chủ lực dự kiến mang sang Mỹ..."></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-2">Lợi thế cạnh tranh (Unique Selling Proposition - USP)</label>
+                        <textarea name="usp" rows="3" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none" placeholder="Điều gì làm sản phẩm của bạn khác biệt so với đối thủ (Đặc biệt so với hàng Trung Quốc, Ấn Độ)?"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-3">Chứng nhận tiêu chuẩn Mỹ (Mức độ sẵn sàng)</label>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+                            <label class="flex items-center gap-2 p-3 border rounded-lg cursor-pointer hover:bg-red-50 hover:border-red-200 transition">
+                                <input type="checkbox" name="certifications" value="FDA" class="w-4 h-4 text-red-600 rounded focus:ring-red-500" />
+                                <span class="text-sm font-medium text-slate-700">FDA</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-3 border rounded-lg cursor-pointer hover:bg-red-50 hover:border-red-200 transition">
+                                <input type="checkbox" name="certifications" value="FCC" class="w-4 h-4 text-red-600 rounded focus:ring-red-500" />
+                                <span class="text-sm font-medium text-slate-700">FCC</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-3 border rounded-lg cursor-pointer hover:bg-red-50 hover:border-red-200 transition">
+                                <input type="checkbox" name="certifications" value="UL" class="w-4 h-4 text-red-600 rounded focus:ring-red-500" />
+                                <span class="text-sm font-medium text-slate-700">UL</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-3 border rounded-lg cursor-pointer hover:bg-red-50 hover:border-red-200 transition">
+                                <input type="checkbox" name="certifications" value="ASTM" class="w-4 h-4 text-red-600 rounded focus:ring-red-500" />
+                                <span class="text-sm font-medium text-slate-700">ASTM</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-3 border rounded-lg cursor-pointer hover:bg-red-50 hover:border-red-200 transition">
+                                <input type="checkbox" name="certifications" value="USDA" class="w-4 h-4 text-red-600 rounded focus:ring-red-500" />
+                                <span class="text-sm font-medium text-slate-700">USDA</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-3 border rounded-lg cursor-pointer hover:bg-red-50 hover:border-red-200 transition">
+                                <input type="checkbox" name="certifications" value="Prop 65" class="w-4 h-4 text-red-600 rounded focus:ring-red-500" />
+                                <span class="text-sm font-medium text-slate-700">Prop 65</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-3 border rounded-lg cursor-pointer hover:bg-red-50 hover:border-red-200 transition">
+                                <input type="checkbox" name="certifications" value="Chưa có" class="w-4 h-4 text-red-600 rounded focus:ring-red-500" />
+                                <span class="text-sm font-medium text-slate-700">Chưa có</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-3 border rounded-lg cursor-pointer hover:bg-red-50 hover:border-red-200 transition">
+                                <input type="checkbox" name="certifications" value="Khác" class="w-4 h-4 text-red-600 rounded focus:ring-red-500" />
+                                <span class="text-sm font-medium text-slate-700">Khác</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 3: MARKET & COMPLIANCE -->
+                <div id="step-3" class="space-y-6 animate-fadeIn hidden">
+                    <h2 class="text-2xl font-bold text-slate-900 border-b pb-2 mb-6">Phần 3: Trạng thái Thị trường & Pháp lý</h2>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-3">Sự hiện diện hiện tại tại Mỹ (Đã có những gì?)</label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="flex items-center gap-2 p-3 border rounded-lg cursor-pointer hover:bg-amber-50 hover:border-amber-200 transition">
+                                <input type="checkbox" name="usPresence" value="Đã có Khách hàng Mỹ" class="w-4 h-4 text-amber-500 rounded focus:ring-amber-500" />
+                                <span class="text-sm font-medium text-slate-700">Đã có Khách hàng Mỹ (US Customers)</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-3 border rounded-lg cursor-pointer hover:bg-amber-50 hover:border-amber-200 transition">
+                                <input type="checkbox" name="usPresence" value="Đã có Nhà phân phối" class="w-4 h-4 text-amber-500 rounded focus:ring-amber-500" />
+                                <span class="text-sm font-medium text-slate-700">Đã có Nhà phân phối (US Distributors)</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-3 border rounded-lg cursor-pointer hover:bg-amber-50 hover:border-amber-200 transition">
+                                <input type="checkbox" name="usPresence" value="Đã có Kho bãi" class="w-4 h-4 text-amber-500 rounded focus:ring-amber-500" />
+                                <span class="text-sm font-medium text-slate-700">Đã có Kho bãi (US Warehouse)</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-3 border rounded-lg cursor-pointer hover:bg-amber-50 hover:border-amber-200 transition">
+                                <input type="checkbox" name="usPresence" value="Đang bán trên Amazon/Shopify" class="w-4 h-4 text-amber-500 rounded focus:ring-amber-500" />
+                                <span class="text-sm font-medium text-slate-700">Đang bán trên Amazon/Shopify</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-3 border rounded-lg cursor-pointer hover:bg-amber-50 hover:border-amber-200 transition">
+                                <input type="checkbox" name="usPresence" value="Chưa có hiện diện nào" class="w-4 h-4 text-amber-500 rounded focus:ring-amber-500" />
+                                <span class="text-sm font-medium text-slate-700">Chưa có hiện diện nào</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Pháp nhân tại Mỹ (Legal Entity)</label>
+                            <select name="usEntity" id="usEntity" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none">
+                                <option value="">-- Chọn trạng thái --</option>
+                                <option value="Đã thành lập">Đã thành lập (LLC/C-Corp)</option>
+                                <option value="Đang tiến hành">Đang tiến hành thủ tục</option>
+                                <option value="Chưa có, cần tư vấn">Chưa có, cần tư vấn thiết lập</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-700 mb-2">Quy mô Doanh thu 3 năm gần nhất</label>
+                            <input type="text" name="revenue" class="w-full p-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-red-500 outline-none" placeholder="VD: 50-100 tỷ VNĐ" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 4: GOALS & EXPECTATIONS -->
+                <div id="step-4" class="space-y-6 animate-fadeIn hidden">
+                    <h2 class="text-2xl font-bold text-slate-900 border-b pb-2 mb-6">Phần 4: Kỳ vọng từ Ready2US & VISIA</h2>
+                    <div>
+                        <label class="block text-sm font-bold text-slate-700 mb-3">Phạm vi Tư vấn & Hỗ trợ mong muốn nhất</label>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:border-red-600 transition bg-slate-50 hover:bg-white">
+                                <input type="checkbox" name="consultingScope" value="Chiến lược Thâm nhập Thị trường Mỹ" class="mt-1 w-4 h-4 text-red-600 rounded focus:ring-red-500" />
+                                <span class="text-sm font-medium text-slate-700 leading-tight">Chiến lược Thâm nhập Thị trường Mỹ</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:border-red-600 transition bg-slate-50 hover:bg-white">
+                                <input type="checkbox" name="consultingScope" value="Thiết lập Cấu trúc Doanh nghiệp & Pháp lý" class="mt-1 w-4 h-4 text-red-600 rounded focus:ring-red-500" />
+                                <span class="text-sm font-medium text-slate-700 leading-tight">Thiết lập Cấu trúc Doanh nghiệp & Pháp lý</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:border-red-600 transition bg-slate-50 hover:bg-white">
+                                <input type="checkbox" name="consultingScope" value="Xây dựng Kênh bán lẻ" class="mt-1 w-4 h-4 text-red-600 rounded focus:ring-red-500" />
+                                <span class="text-sm font-medium text-slate-700 leading-tight">Xây dựng Kênh bán lẻ (Amazon, D2C)</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:border-red-600 transition bg-slate-50 hover:bg-white">
+                                <input type="checkbox" name="consultingScope" value="Kết nối Đối tác B2B" class="mt-1 w-4 h-4 text-red-600 rounded focus:ring-red-500" />
+                                <span class="text-sm font-medium text-slate-700 leading-tight">Kết nối Đối tác B2B & Phân phối Sỉ</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:border-red-600 transition bg-slate-50 hover:bg-white">
+                                <input type="checkbox" name="consultingScope" value="Bảo hộ Sở hữu Trí tuệ" class="mt-1 w-4 h-4 text-red-600 rounded focus:ring-red-500" />
+                                <span class="text-sm font-medium text-slate-700 leading-tight">Bảo hộ Sở hữu Trí tuệ (Trademark)</span>
+                            </label>
+                            <label class="flex items-start gap-3 p-4 border rounded-lg cursor-pointer hover:border-red-600 transition bg-slate-50 hover:bg-white">
+                                <input type="checkbox" name="consultingScope" value="Gọi vốn đầu tư" class="mt-1 w-4 h-4 text-red-600 rounded focus:ring-red-500" />
+                                <span class="text-sm font-medium text-slate-700 leading-tight">Gọi vốn đầu tư (Fundraising)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="bg-red-50 border border-red-100 p-5 rounded-xl mt-6">
+                        <div class="flex gap-4">
+                            <i data-lucide="save" class="w-6 h-6 text-red-600 shrink-0"></i>
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-1">Chuẩn bị Hồ sơ đính kèm (Bước tiếp theo)</h4>
+                                <p class="text-sm text-slate-600">
+                                    Sau khi gửi form này, cố vấn của chúng tôi sẽ yêu cầu chuẩn bị các tài liệu như: <em>Catalogue sản phẩm, Báo cáo tài chính, Giấy chứng nhận kinh doanh</em> để hoàn thiện Hồ sơ Đánh giá Nội lực.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex justify-between items-center mt-10 pt-6 border-t border-slate-200">
+                    <button type="button" id="btn-prev" onclick="handlePrev()" class="flex items-center gap-2 px-6 py-3 rounded-full font-bold transition opacity-0 cursor-default" disabled>
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i> Quay lại
+                    </button>
+
+                    <button type="button" id="btn-next" onclick="handleNext()" class="flex items-center gap-2 bg-slate-900 text-white px-8 py-3 rounded-full font-bold hover:bg-slate-800 transition shadow-md">
+                        Tiếp tục <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+
+                    <button type="button" id="btn-submit" onclick="submitSurvey()" class="hidden flex items-center gap-2 bg-red-600 text-white px-10 py-3 rounded-full font-bold hover:bg-red-700 transition shadow-xl hover:shadow-red-600/30">
+                        Gửi Yêu Cầu Tư Vấn <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Script for Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        let currentStep = 1;
+        const totalSteps = 4;
+        let myRadarChart = null; // Biến lưu trữ đối tượng biểu đồ để destroy khi vẽ lại
+
+        function updateUI() {
+            // Update Navigation Bar
+            for (let i = 1; i <= totalSteps; i++) {
+                const navStep = document.getElementById(`nav-step-${i}`);
+                const navIndicator = document.getElementById(`nav-indicator-${i}`);
+                const stepContent = document.getElementById(`step-${i}`);
+
+                // Reset styles
+                navStep.className = 'flex-1 flex items-center justify-center gap-2 py-4 px-4 min-w-[160px] text-sm font-bold transition-colors relative';
+                navIndicator.classList.add('hidden');
+                stepContent.classList.add('hidden');
+                stepContent.classList.remove('block');
+
+                if (i === currentStep) {
+                    // Active Step
+                    navStep.classList.add('text-red-600', 'bg-white');
+                    navIndicator.classList.remove('hidden');
+                    stepContent.classList.remove('hidden');
+                    stepContent.classList.add('block');
+                } else if (i < currentStep) {
+                    // Passed Step
+                    navStep.classList.add('text-slate-700', 'bg-white/50');
+                } else {
+                    // Future Step
+                    navStep.classList.add('text-slate-400');
+                }
+            }
+
+            // Update Buttons
+            const btnPrev = document.getElementById('btn-prev');
+            const btnNext = document.getElementById('btn-next');
+            const btnSubmit = document.getElementById('btn-submit');
+
+            if (currentStep === 1) {
+                btnPrev.classList.add('opacity-0', 'cursor-default');
+                btnPrev.classList.remove('text-slate-600', 'hover:bg-slate-100');
+                btnPrev.disabled = true;
+            } else {
+                btnPrev.classList.remove('opacity-0', 'cursor-default');
+                btnPrev.classList.add('text-slate-600', 'hover:bg-slate-100');
+                btnPrev.disabled = false;
+            }
+
+            if (currentStep === totalSteps) {
+                btnNext.classList.add('hidden');
+                btnSubmit.classList.remove('hidden');
+                btnSubmit.classList.add('flex');
+            } else {
+                btnNext.classList.remove('hidden');
+                btnNext.classList.add('flex');
+                btnSubmit.classList.add('hidden');
+                btnSubmit.classList.remove('flex');
+            }
+        }
+
+        function handleNext() {
+            const currentStepDiv = document.getElementById(`step-${currentStep}`);
+            const inputs = currentStepDiv.querySelectorAll('input[required], select[required], textarea[required]');
+            let isValid = true;
+            
+            inputs.forEach(input => {
+                if (!input.checkValidity()) {
+                    input.reportValidity();
+                    isValid = false;
+                }
+            });
+
+            if (isValid && currentStep < totalSteps) {
+                currentStep++;
+                updateUI();
+                window.scrollTo({ top: document.getElementById('form-container').offsetTop - 100, behavior: 'smooth' });
+            }
+        }
+
+        function handlePrev() {
+            if (currentStep > 1) {
+                currentStep--;
+                updateUI();
+                window.scrollTo({ top: document.getElementById('form-container').offsetTop - 100, behavior: 'smooth' });
+            }
+        }
+
+        // Logic Phân tích dữ liệu Động để Tạo Báo Cáo
+        function generateInteractiveReport(data) {
+            const certCount = data.certifications ? data.certifications.length : 0;
+            const presenceCount = data.usPresence ? data.usPresence.length : 0;
+            const scopeCount = data.consultingScope ? data.consultingScope.length : 0;
+            
+            // Tính toán từng trụ cột (Thang điểm tối đa 100)
+            const systemsScore = Math.min(30 + (certCount * 15), 100);
+            
+            let structureScore = 30;
+            if (data.usEntity === "Đã thành lập") structureScore = 95;
+            else if (data.usEntity === "Đang tiến hành") structureScore = 65;
+            
+            const strategyScore = Math.min(40 + (presenceCount * 20), 100);
+            const skillsScore = data.usp && data.usp.length > 20 ? 80 : 50;
+            const staffScore = data.contactName && data.contactRole ? 85 : 45;
+            const styleScore = Math.min(50 + (scopeCount * 10), 95);
+            const sharedValuesScore = 85; // Chuẩn sáng kiến VietnamMade mặc định là 85
+
+            const setInlineMessage = (element, parts) => {
+                element.replaceChildren();
+                parts.forEach(part => {
+                    if (typeof part === "string") {
+                        element.append(document.createTextNode(part));
+                        return;
+                    }
+                    const node = document.createElement(part.tag || "span");
+                    if (part.className) node.className = part.className;
+                    node.textContent = part.text || "";
+                    element.append(node);
+                });
+            };
+
+            // Hiển thị Nhận định chung
+            const summaryBox = document.getElementById("7s-summary-text");
+            if (systemsScore < 60 || structureScore < 60) {
+                setInlineMessage(summaryBox, [
+                    "Nội lực ở mức ",
+                    { tag: "strong", text: "Khởi động (Baseline)" },
+                    ". Doanh nghiệp sở hữu sản phẩm tốt nhưng hệ thống kiểm định pháp lý (FDA/CPSC) và cấu trúc pháp nhân tại Mỹ chưa hoàn thiện. Đây là hai rào cản chí mạng dễ khiến dòng sản phẩm bị giữ lại ở biên giới Hoa Kỳ."
+                ]);
+            } else {
+                setInlineMessage(summaryBox, [
+                    "Nội lực ở mức ",
+                    { tag: "strong", text: "Tương đối sẵn sàng (High Potential)" },
+                    ". Doanh nghiệp đã thiết lập được các nền tảng căn bản và hệ thống tuân thủ. Tập trung tối ưu chuỗi logistics 3PL và liên kết phân phối B2B để bứt phá sản lượng."
+                ]);
+            }
+
+            // Vẽ Biểu Đồ Radar
+            try {
+                if (myRadarChart) {
+                    myRadarChart.destroy(); // Xóa biểu đồ cũ tránh lỗi chồng lấn canvas
+                }
+                const ctx = document.getElementById('radarChart').getContext('2d');
+                myRadarChart = new Chart(ctx, {
+                    type: 'radar',
+                    data: {
+                        labels: ['Strategy (C.Lược)', 'Structure (C.Trúc)', 'Systems (H.Thống)', 'Staff (Nhân sự)', 'Skills (K.Năng)', 'Style (P.Cách)', 'Shared Values'],
+                        datasets: [{
+                            label: 'Doanh nghiệp của bạn',
+                            data: [strategyScore, structureScore, systemsScore, staffScore, skillsScore, styleScore, sharedValuesScore],
+                            fill: true,
+                            backgroundColor: 'rgba(220, 38, 38, 0.2)', // Red
+                            borderColor: 'rgb(220, 38, 38)',
+                            pointBackgroundColor: 'rgb(220, 38, 38)',
+                            pointBorderColor: '#fff',
+                            pointHoverBackgroundColor: '#fff',
+                            pointHoverBorderColor: 'rgb(220, 38, 38)'
+                        }, {
+                            label: 'Chuẩn Thâm Nhập Mỹ',
+                            data: [80, 80, 85, 75, 80, 75, 85],
+                            fill: true,
+                            backgroundColor: 'rgba(15, 23, 42, 0.05)', // Slate
+                            borderColor: 'rgba(15, 23, 42, 0.3)',
+                            pointBackgroundColor: 'rgba(15, 23, 42, 0.5)'
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10 } } }
+                        },
+                        scales: {
+                            r: {
+                                angleLines: { display: true },
+                                suggestedMin: 0,
+                                suggestedMax: 100,
+                                ticks: { display: false }
+                            }
+                        }
+                    }
+                });
+            } catch (err) {
+                console.error("Chart.js rendering failed:", err);
+            }
+
+            // 2. Cấu hình trạng thái Chuỗi Giá Trị (Value Chain Status)
+            // Bước 1: Compliance
+            const step1Badge = document.getElementById("chain-badge-1");
+            const step1Icon = document.getElementById("chain-icon-1");
+            const step1Desc = document.getElementById("chain-desc-1");
+            if (certCount > 0 && !data.certifications.includes("Chưa có")) {
+                step1Badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-700 animate-pulse";
+                step1Badge.textContent = "Đã tích lũy";
+                step1Icon.className = "w-12 h-12 rounded-full flex items-center justify-center shrink-0 border-4 border-white shadow-md text-white bg-green-600";
+                setInlineMessage(step1Desc, [
+                    "Sở hữu chứng nhận: ",
+                    { tag: "strong", className: "text-slate-800", text: data.certifications.join(", ") },
+                    ". Tiếp tục rà soát tính hiệu lực."
+                ]);
+            } else {
+                step1Badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-700";
+                step1Badge.textContent = "Thiếu chứng nhận";
+                step1Icon.className = "w-12 h-12 rounded-full flex items-center justify-center shrink-0 border-4 border-white shadow-md text-white bg-red-600";
+                setInlineMessage(step1Desc, [
+                    { className: "text-red-600 font-medium", text: "Cảnh báo rủi ro cao:" },
+                    " Chưa khai báo chứng nhận pháp lý Hoa Kỳ phù hợp. Dễ rủi ro ách tắc hải quan."
+                ]);
+            }
+
+            // Bước 2: Logistics 3PL
+            const step2Badge = document.getElementById("chain-badge-2");
+            const step2Icon = document.getElementById("chain-icon-2");
+            const step2Desc = document.getElementById("chain-desc-2");
+            if (data.usPresence && data.usPresence.includes("Đã có Kho bãi")) {
+                step2Badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-700";
+                step2Badge.textContent = "Đã thiết lập";
+                step2Icon.className = "w-12 h-12 rounded-full flex items-center justify-center shrink-0 border-4 border-white shadow-md text-white bg-green-600";
+                step2Desc.textContent = "Hạ tầng lưu kho 3PL đã sẵn sàng để xử lý đơn hàng cục bộ.";
+            } else {
+                step2Badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-700";
+                step2Badge.textContent = "Cần tối ưu 3PL";
+                step2Icon.className = "w-12 h-12 rounded-full flex items-center justify-center shrink-0 border-4 border-white shadow-md text-white bg-amber-500";
+                setInlineMessage(step2Desc, [
+                    { className: "text-amber-700 font-medium", text: "Đề xuất:" },
+                    " Cần kết nối hệ thống kho bãi 3PL chặng cuối tại bờ Đông/Tây Hoa Kỳ để phân phối D2C/B2B mượt mà."
+                ]);
+            }
+
+            // Bước 3: Go-to-market
+            const step3Badge = document.getElementById("chain-badge-3");
+            const step3Icon = document.getElementById("chain-icon-3");
+            const step3Desc = document.getElementById("chain-desc-3");
+            if (data.usPresence && (data.usPresence.includes("Đang bán trên Amazon/Shopify") || data.usPresence.includes("Đã có Khách hàng Mỹ"))) {
+                step3Badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-700";
+                step3Badge.textContent = "Đã khởi động";
+                step3Icon.className = "w-12 h-12 rounded-full flex items-center justify-center shrink-0 border-4 border-white shadow-md text-white bg-green-600";
+                step3Desc.textContent = "Doanh nghiệp đã có vết thương mại tại thị trường Mỹ.";
+            } else {
+                step3Badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-700";
+                step3Badge.textContent = "Chưa kích hoạt";
+                step3Icon.className = "w-12 h-12 rounded-full flex items-center justify-center shrink-0 border-4 border-white shadow-md text-white bg-amber-500";
+                step3Desc.textContent = "Chưa tối ưu hóa kênh tiếp cận. Ready2US & ITS sẽ tư vấn thiết lập và phân phối sỉ/lẻ.";
+            }
+
+            // Bước 4: IP Protection
+            const step4Badge = document.getElementById("chain-badge-4");
+            const step4Icon = document.getElementById("chain-icon-4");
+            const step4Desc = document.getElementById("chain-desc-4");
+            if (data.consultingScope && data.consultingScope.includes("Bảo hộ Sở hữu Trí tuệ")) {
+                step4Badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-700";
+                step4Badge.textContent = "Ưu tiên tư vấn";
+                step4Icon.className = "w-12 h-12 rounded-full flex items-center justify-center shrink-0 border-4 border-white shadow-md text-white bg-amber-500";
+                step4Desc.textContent = "Ưu tiên đăng ký bảo hộ nhãn hiệu (Trademark) với USPTO để tránh nguy cơ bị sao chép thương hiệu.";
+            } else {
+                step4Badge.className = "px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600";
+                step4Badge.textContent = "Khuyến nghị bổ sung";
+                step4Icon.className = "w-12 h-12 rounded-full flex items-center justify-center shrink-0 border-4 border-white shadow-md text-white bg-slate-400";
+                step4Desc.textContent = "Cần lên phương án đăng ký nhãn hiệu sớm để bảo vệ tài sản doanh nghiệp tại Mỹ.";
+            }
+
+            lucide.createIcons();
+        }
+
+        // Thay đổi cơ chế submit thủ công, chặn triệt để xung đột reload trang
+        function submitSurvey() {
+            const submitBtn = document.getElementById('btn-submit');
+            if (submitBtn.disabled) return;
+
+            // Kiểm tra tính hợp lệ của các trường bắt buộc
+            const companyNameInput = document.getElementById('companyName');
+            const emailInput = document.getElementById('company-email');
+            const phoneInput = document.getElementById('company-phone');
+            
+            if (!companyNameInput.checkValidity() || !emailInput.checkValidity() || !phoneInput.checkValidity()) {
+                currentStep = 1; // Đưa về step 1 để hiển thị lỗi
+                updateUI();
+                if (!companyNameInput.checkValidity()) companyNameInput.reportValidity();
+                else if (!emailInput.checkValidity()) emailInput.reportValidity();
+                else phoneInput.reportValidity();
+                return;
+            }
+
+            const companyNameValue = companyNameInput.value;
+            document.getElementById('report-company-title').textContent = companyNameValue;
+
+            // Khởi tạo và thu thập dữ liệu bằng JavaScript thuần
+            const form = document.getElementById('survey-form');
+            const formData = new FormData(form);
+            const data = {};
+            
+            const arrayKeys = ['certifications', 'usPresence', 'consultingScope'];
+            arrayKeys.forEach(key => data[key] = []);
+
+            formData.forEach((value, key) => {
+                if (arrayKeys.includes(key)) {
+                    data[key].push(value);
+                } else {
+                    data[key] = value;
+                }
+            });
+
+            // Gộp thông tin UTM tracking
+            const tracking = window.AgosTracker ? window.AgosTracker.getTrackingData() : {};
+            data.utm_source = tracking.utm_source || '';
+            data.utm_medium = tracking.utm_medium || '';
+            data.utm_campaign = tracking.utm_campaign || '';
+            data.utm_content = tracking.utm_content || '';
+            data.utm_term = tracking.utm_term || '';
+            data.action = 'submit_survey';
+            data.campaign = data.utm_campaign || data.campaign || 'VietnamMade_Strategic_Survey';
+            data.source_page = 'vietnam-made-survey.html';
+            data.package_label = data.package_label || 'Strategic Survey Intake';
+            data.tags = data.tags || 'Strategic_Survey';
+            localStorage.setItem('user_email', data.email || '');
+            localStorage.setItem('user_phone', data.phone || '');
+            localStorage.setItem('user_name', data.contactName || data.fullName || '');
+            localStorage.setItem('user_company', data.companyName || data.company || '');
+
+            // Thiết lập trạng thái loading
+            submitBtn.replaceChildren(document.createTextNode('Đang phân tích & gửi dữ liệu... '));
+            const loadingIcon = document.createElement('i');
+            loadingIcon.setAttribute('data-lucide', 'loader');
+            loadingIcon.className = 'w-5 h-5 animate-spin inline ml-1';
+            submitBtn.appendChild(loadingIcon);
+            submitBtn.disabled = true;
+            lucide.createIcons();
+
+            const GOOGLE_SHEETS_URL = "https://script.google.com/macros/s/AKfycbwjo_T_y__2eOwbr6vi4ynnUxEAx1Bg6C5IR4GwIEwqSvSQDV4HyqWFUB6_6PZKVog/exec";
+
+            // Thực hiện gửi dữ liệu an toàn
+            fetch(GOOGLE_SHEETS_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'text/plain'
+                },
+                body: JSON.stringify(data)
+            })
+            .then(() => {
+                try {
+                    generateInteractiveReport(data);
+                } catch (reportError) {
+                    console.error("Report generation failed:", reportError);
+                }
+                showSuccessScreen();
+            })
+            .catch(error => {
+                console.error("Lỗi gửi dữ liệu:", error);
+                // Trường hợp ngoại lệ mạng/offline vẫn cố gắng dựng báo cáo tại chỗ để cải thiện tối đa UX
+                try {
+                    generateInteractiveReport(data);
+                } catch (reportError) {
+                    console.error("Fallback report generation failed:", reportError);
+                }
+                showSuccessScreen();
+            });
+        }
+
+        function showSuccessScreen() {
+            // Ẩn form chính và tiêu đề
+            document.getElementById('form-container').classList.add('hidden');
+            document.getElementById('header-title').classList.add('hidden');
+            
+            // Hiển thị báo cáo kết quả động
+            document.getElementById('report-screen').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initial setup
+        updateUI();
+    </script>
+</body>
+</html>

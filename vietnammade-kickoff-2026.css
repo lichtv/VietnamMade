@@ -1,0 +1,98 @@
+.kickoff-page {
+  font-family: 'Lexend', sans-serif;
+  scroll-behavior: smooth;
+}
+
+.kickoff-page .hero-bg {
+  background-image:
+    linear-gradient(rgba(17, 25, 49, 0.85), rgba(17, 25, 49, 0.85)),
+    url('https://placehold.co/1920x1080/1E40AF/FFFFFF?text=VietnamMade+2026');
+  background-size: cover;
+  background-position: center;
+}
+
+.kickoff-page .cta-button {
+  transition: all 0.3s ease;
+}
+
+.kickoff-page .cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(220, 38, 38, 0.3);
+}
+
+.kickoff-page .hero-overlay {
+  background: rgba(30, 58, 138, 0.3);
+  backdrop-filter: blur(2px);
+}
+
+.kickoff-page .cta-pattern {
+  opacity: 0.2;
+  background-image: url('https://placehold.co/1920x1080/000000/FFFFFF?text=Pattern');
+  background-size: cover;
+  background-position: center;
+}
+
+.kickoff-page .kickoff-alert-badge {
+  background: rgba(220, 38, 38, 0.2);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.kickoff-page .kickoff-form-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.kickoff-page .speaker-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.kickoff-page .speaker-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Guest Modal Custom Styling to guarantee scrolling and premium layout */
+#guest-modal {
+  max-height: 90vh !important;
+  width: 91.666667% !important;
+  max-width: 42rem !important;
+  border-radius: 1rem !important;
+  border: 1px solid #f3f4f6 !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  background: white !important;
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#guest-modal.opacity-100 {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+
+#guest-modal .modal-wrapper {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  max-height: 90vh !important;
+  width: 100% !important;
+  background: white !important;
+}
+
+#guest-modal .modal-content-body {
+  padding: 1.5rem !important;
+  overflow-y: auto !important;
+  flex: 1 1 0% !important;
+  max-height: calc(90vh - 130px) !important; /* Account for header/footer */
+}
+
+@media (min-width: 768px) {
+  #guest-modal .modal-content-body {
+    padding: 2rem !important;
+  }
+}
+

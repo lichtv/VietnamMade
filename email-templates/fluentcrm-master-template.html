@@ -1,0 +1,204 @@
+<!--
+  MẪU EMAIL TEMPLATE CHỦ ĐẠO CHO FLUENT CRM - READY2US & VIETNAMMADE
+  ================================================================
+  Mục đích: Sử dụng làm template cơ sở (Master Template) để import vào Fluent CRM.
+  Đặc điểm: Đã tích hợp sẵn các merge tags chuẩn của Fluent CRM (WordPress).
+  
+  MÃ MERGE TAGS SỬ DỤNG TRONG FLUENT CRM:
+  - Tên khách hàng: {{contact.first_name}}
+  - Email khách hàng: {{contact.email}}
+  - Link hủy đăng ký: {{subscription.unsubscribe_url}}
+  - Link xem trên web: {{subscription.web_view_url}}
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="vi">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VietnamMade & Ready2US Master Template</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style type="text/css">
+    body, table, td, a {
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+    table, td {
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+    img {
+      -ms-interpolation-mode: bicubic;
+      border: 0;
+      height: auto;
+      line-height: 100%;
+      outline: none;
+      text-decoration: none;
+    }
+    table {
+      border-collapse: collapse !important;
+    }
+    body {
+      height: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+    }
+    a[x-apple-data-detectors] {
+      color: inherit !important;
+      text-decoration: none !important;
+      font-size: inherit !important;
+      font-family: inherit !important;
+      font-weight: inherit !important;
+      line-height: inherit !important;
+    }
+    @media screen and (max-width: 600px) {
+      .email-container {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .mobile-padding {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+      }
+      .button-wrapper {
+        width: 100% !important;
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body style="background-color: #f1f5f9; font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0;">
+
+  <!-- Preheader text (Preview text in inbox) -->
+  <div style="display: none; max-height: 0px; overflow: hidden;">
+    Thông tin cập nhật mới nhất từ chương trình VietnamMade và giải pháp tăng trưởng xuất khẩu Ready2US.
+  </div>
+
+  <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+    <tr>
+      <td align="center" style="background-color: #f1f5f9; padding: 40px 10px;">
+
+        <!-- Main Container (600px width) -->
+        <table border="0" cellpadding="0" cellspacing="0" width="600" class="email-container" style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); overflow: hidden; max-width: 600px;" role="presentation">
+
+          <!-- HEADER: BRANDING LOGO -->
+          <tr>
+            <td align="center" style="background-color: #0f172a; padding: 24px 40px; border-bottom: 3px solid #dc2626;" class="mobile-padding">
+              <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                <tr>
+                  <td align="center">
+                    <a href="https://ready2us.com" target="_blank" style="text-decoration: none;">
+                      <span style="font-family: 'Be Vietnam Pro', sans-serif; font-size: 24px; font-weight: 900; color: #ffffff; letter-spacing: -0.5px;">
+                        Vietnam<span style="color: #dc2626;">Made</span>
+                        <span style="font-weight: 300; font-size: 18px; color: #94a3b8; margin-left: 8px; border-left: 1px solid #334155; padding-left: 10px;">Ready2US</span>
+                      </span>
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- MAIN CONTENT SECTION -->
+          <tr>
+            <td style="padding: 40px 40px 30px 40px; background-color: #ffffff;" class="mobile-padding">
+              <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                
+                <!-- Welcome Greeting -->
+                <tr>
+                  <td style="font-size: 16px; line-height: 1.6; color: #334155; padding-bottom: 20px;">
+                    Xin chào <strong style="color: #0f172a;">{{contact.first_name}}</strong>,
+                  </td>
+                </tr>
+
+                <!-- Email Subject Header / Headline -->
+                <tr>
+                  <td style="padding-bottom: 20px;">
+                    <h2 style="font-size: 22px; line-height: 1.4; font-weight: 800; color: #0f172a; margin: 0; letter-spacing: -0.5px;">
+                      Giải pháp Tự động hóa Tìm kiếm & Xuất khẩu B2B thị trường Hoa Kỳ 2026
+                    </h2>
+                  </td>
+                </tr>
+
+                <!-- Content Area -->
+                <tr>
+                  <td style="font-size: 15px; line-height: 1.6; color: #475569; padding-bottom: 24px;">
+                    Chúng tôi xin gửi đến anh/chị bản tin chiến lược và cập nhật từ Ready2US. Dưới bối cảnh biến động kinh tế và thay đổi chính sách thuế quan từ thị trường Hoa Kỳ năm 2026, các doanh nghiệp xuất khẩu Việt Nam cần trang bị một lộ trình bài bản và tối ưu hóa quy trình tiếp cận bằng công nghệ.
+                  </td>
+                </tr>
+
+                <!-- Dynamic CTA Button -->
+                <tr>
+                  <td align="left" style="padding-bottom: 30px;">
+                    <table border="0" cellpadding="0" cellspacing="0" class="button-wrapper" role="presentation">
+                      <tr>
+                        <td align="center" style="background-color: #dc2626; border-radius: 8px;" bgcolor="#dc2626">
+                          <a href="https://ready2us.com/global-sale.html?utm_source=email&utm_medium=email_marketing&utm_campaign=fluentcrm_template&email={{contact.email}}" target="_blank" style="display: inline-block; padding: 15px 30px; font-family: 'Be Vietnam Pro', Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 700; color: #ffffff; text-decoration: none; border-radius: 8px; text-transform: uppercase; letter-spacing: 0.5px;">
+                            Tìm hiểu giải pháp Global Sale &rarr;
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- Closing Text -->
+                <tr>
+                  <td style="font-size: 15px; line-height: 1.6; color: #475569; padding-bottom: 10px;">
+                    Nếu anh/chị cần hỗ trợ thêm thông tin hoặc muốn đặt lịch tư vấn 1-1 trực tiếp cùng đội ngũ chuyên gia cố vấn của Ready2US tại Houston, Texas, xin vui lòng phản hồi lại email này.
+                  </td>
+                </tr>
+
+                <tr>
+                  <td style="font-size: 15px; line-height: 1.6; color: #334155; padding-top: 15px; border-top: 1px solid #f1f5f9;">
+                    Trân trọng,<br />
+                    <strong>Đội ngũ chuyên gia Ready2US & VietnamMade</strong>
+                  </td>
+                </tr>
+
+              </table>
+            </td>
+          </tr>
+
+          <!-- FOOTER SECTION -->
+          <tr>
+            <td style="background-color: #0f172a; padding: 40px; color: #94a3b8; font-size: 12px; line-height: 1.6;" class="mobile-padding">
+              <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                <tr>
+                  <td align="center" style="padding-bottom: 20px;">
+                    <span style="font-family: 'Be Vietnam Pro', sans-serif; font-size: 18px; font-weight: 900; color: #ffffff;">
+                      Vietnam<span style="color: #dc2626;">Made</span>
+                    </span>
+                    <div style="font-size: 11px; color: #64748b; margin-top: 4px; letter-spacing: 0.5px;">READY2US GLOBAL GTM HUB</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="color: #64748b; border-top: 1px solid #1e293b; padding-top: 20px; font-size: 11px;">
+                    Email này được gửi tự động từ hệ thống quản trị FluentCRM của Ready2US.<br />
+                    Địa chỉ văn phòng đại diện tại Mỹ: Houston, Texas, Hoa Kỳ.
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding-top: 16px;">
+                    <a href="{{subscription.unsubscribe_url}}" target="_blank" style="color: #94a3b8; text-decoration: underline;">Hủy đăng ký nhận tin</a>
+                    <span style="color: #475569; margin: 0 8px;">&bull;</span>
+                    <a href="{{subscription.web_view_url}}" target="_blank" style="color: #94a3b8; text-decoration: underline;">Xem trên trình duyệt</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding-top: 20px; color: #475569; font-size: 10px;">
+                    &copy; 2026 VietnamMade & Ready2US. All rights reserved.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

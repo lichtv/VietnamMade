@@ -1,0 +1,230 @@
+<!--
+  BỘ EMAIL TEMPLATE CHUẨN - READY2US & VIETNAMMADE
+  ================================================
+  Mục đích: Email nhắc nhở giờ chót (FOMO) gửi trước thềm sự kiện 12 tiếng.
+  Tương thích: Outlook (2007+), Gmail, Yahoo, Apple Mail, di động và desktop.
+  
+  HƯỚNG DẪN TÍCH HỢP HỆ THỐNG GỬI MAIL (CRM):
+  1. Số ghế còn lại: Đang dùng biến {{seats_left|default:"3"}}.
+  2. Tên Khách Hàng: Đang dùng biến {{contact.first_name|default:"Anh/Chị"}}.
+  3. Đường link Hủy Đăng Ký (Unsubscribe): Đang dùng {{unsubscribe_url}}.
+  4. Đường link Đăng ký chốt vị trí: Thay thế href bằng route sự kiện kickoff đang publish thật.
+-->
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="vi">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>⏳ Chỉ còn 12 giờ: Cánh cửa vươn ra toàn cầu sắp đóng lại</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style type="text/css">
+    body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+    table { border-collapse: collapse !important; }
+    body { height: 100% !important; margin: 0 !important; padding: 0 !important; width: 100% !important; }
+
+    a[x-apple-data-detectors] {
+      color: inherit !important;
+      text-decoration: none !important;
+      font-size: inherit !important;
+      font-family: inherit !important;
+      font-weight: inherit !important;
+      line-height: inherit !important;
+    }
+
+    @media screen and (max-width: 600px) {
+      .email-container {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+      .mobile-padding {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+      }
+      .hero-title {
+        font-size: 20px !important;
+        line-height: 1.3 !important;
+      }
+      .button-wrapper {
+        width: 100% !important;
+        display: block !important;
+      }
+      .fomo-countdown {
+        padding: 16px !important;
+      }
+    }
+  </style>
+</head>
+<body style="background-color: #f1f5f9; font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0;">
+  
+  <div style="display: none; max-height: 0px; overflow: hidden;">
+    Cổng đăng ký Kickoff VietnamMade 2026 và ưu đãi Pre-sale AGOS sẽ đóng lại trong 12 giờ tới. Chỉ còn lại rất ít ghế trống.
+  </div>
+  <div style="display: none; max-height: 0px; overflow: hidden;">
+    &zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;
+  </div>
+
+  <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+    <tr>
+      <td align="center" style="background-color: #f1f5f9; padding: 40px 10px;">
+        
+        <table border="0" cellpadding="0" cellspacing="0" width="600" class="email-container" style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); overflow: hidden; max-width: 600px;" role="presentation">
+          
+          <!-- HEADER: BRANDING LOGO -->
+          <tr>
+            <td align="center" style="background-color: #0f172a; padding: 24px 40px; border-bottom: 3px solid #dc2626;" class="mobile-padding">
+              <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                <tr>
+                  <td align="center">
+                    <span style="font-family: 'Be Vietnam Pro', sans-serif; font-size: 24px; font-weight: 900; color: #ffffff; letter-spacing: -0.5px;">
+                      Vietnam<span style="color: #dc2626;">Made</span>
+                      <span style="font-weight: 300; font-size: 18px; color: #94a3b8; margin-left: 8px; border-left: 1px solid #334155; padding-left: 10px;">Ready2US</span>
+                    </span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- MAIN CONTENT -->
+          <tr>
+            <td style="padding: 40px 40px 24px 40px; background-color: #ffffff;" class="mobile-padding">
+              <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                
+                <!-- Tag khẩn cấp -->
+                <tr>
+                  <td style="padding-bottom: 16px;">
+                    <table border="0" cellpadding="0" cellspacing="0" role="presentation">
+                      <tr>
+                        <td style="background-color: #fee2e2; border-radius: 4px; padding: 4px 8px;">
+                          <span style="font-size: 11px; font-weight: 800; color: #dc2626; text-transform: uppercase; letter-spacing: 1px;">⚠️ THÔNG BÁO KHẨN CẤP</span>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- Tiêu đề khẩn cấp -->
+                <tr>
+                  <td style="padding-bottom: 24px;">
+                    <h1 class="hero-title" style="font-size: 26px; line-height: 1.3; font-weight: 800; color: #0f172a; margin: 0; letter-spacing: -0.5px;">
+                      Cơ hội cuối cùng tham dự <span style="color: #dc2626;">Kickoff 2026</span> và nhận ưu đãi <span style="color: #dc2626;">AGOS</span>
+                    </h1>
+                  </td>
+                </tr>
+
+                <!-- Nội dung lời chào -->
+                <tr>
+                  <td style="font-size: 15px; line-height: 1.6; color: #334155; padding-bottom: 20px;">
+                    Chào <strong style="color: #0f172a;">{{contact.first_name|default:"Anh/Chị"}}</strong>,
+                  </td>
+                </tr>
+
+                <!-- Thân bài và Thuyết FOMO -->
+                <tr>
+                  <td style="font-size: 15px; line-height: 1.6; color: #475569; padding-bottom: 24px;">
+                    Hệ thống của chúng tôi sẽ chính thức <strong>ĐÓNG CỔNG đăng ký</strong> tham gia sự kiện Kickoff VietnamMade 2026 và kết thúc chương trình ưu đãi Pre-sale hệ điều hành AGOS trong đúng **12 giờ nữa**.
+                  </td>
+                </tr>
+
+                <!-- Khối đếm ngược (Visual Countdown Box) -->
+                <tr>
+                  <td style="padding-bottom: 32px;">
+                    <table class="fomo-countdown" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color: #fef3c7; border: 2px solid #f59e0b; border-radius: 12px; padding: 24px; text-align: center;" role="presentation">
+                      <tr>
+                        <td>
+                          <div style="font-size: 36px; font-weight: 900; color: #b45309; line-height: 1; padding-bottom: 4px; font-family: monospace;">⏳ 12:00:00</div>
+                          <div style="font-size: 12px; font-weight: 800; color: #d97706; text-transform: uppercase; letter-spacing: 1px; padding-bottom: 12px;">THỜI GIAN CÒN LẠI</div>
+                          <div style="font-size: 15px; line-height: 1.5; color: #78350f; font-weight: 700;">
+                            Hiện tại hệ thống chỉ ghi nhận còn trống đúng <span style="background-color: #fca5a5; color: #991b1b; padding: 2px 8px; border-radius: 4px; font-family: monospace;">{{seats_left|default:"3"}}</span> ghế chiến lược cuối cùng!
+                          </div>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- Phân tích FOMO -->
+                <tr>
+                  <td style="font-size: 15px; line-height: 1.6; color: #475569; padding-bottom: 28px;">
+                    Đây là cơ hội cuối cùng để bạn sở hữu "tấm vé" đưa thương hiệu của mình vươn tầm thế giới bài bản và "vũ khí công nghệ AGOS" giúp tối ưu hóa 30% chi phí vận hành, bứt phá doanh số trực tiếp tại thị trường Mỹ trước khi các đối thủ của bạn làm điều đó.
+                  </td>
+                </tr>
+
+                <!-- Nút Đăng ký (CTA) -->
+                <tr>
+                  <td align="center" style="padding-bottom: 20px;">
+                    <table border="0" cellpadding="0" cellspacing="0" class="button-wrapper" role="presentation">
+                      <tr>
+                        <td align="center" style="background-color: #dc2626; border-radius: 8px; box-shadow: 0 4px 10px rgba(220, 38, 38, 0.3);" bgcolor="#dc2626">
+                          <a href="https://ready2us.com/vietnammade-kickoff-2026.html?utm_source=email&utm_medium=email_marketing&utm_campaign=kickoff_lastcall&utm_content=btn_lastcall&email={{contact.email}}" target="_blank" style="display: inline-block; padding: 18px 36px; font-family: 'Be Vietnam Pro', Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 900; color: #ffffff; text-decoration: none; border-radius: 8px; text-transform: uppercase; letter-spacing: 0.5px;">
+                            Đăng ký & chốt vị trí ngay &rarr;
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+                <!-- Khuyến cáo tốc độ -->
+                <tr>
+                  <td style="font-size: 13px; font-style: italic; color: #64748b; text-align: center; padding-bottom: 28px;">
+                    Tốc độ quyết định vận mệnh. Hệ thống sẽ khóa hoàn toàn khi đủ số lượng.
+                  </td>
+                </tr>
+
+                <!-- Ký tên -->
+                <tr>
+                  <td style="font-size: 15px; line-height: 1.6; color: #334155; border-top: 1px solid #f1f5f9; padding-top: 24px;">
+                    Hẹn gặp bạn ở một vị thế mới,<br />
+                    <strong style="color: #0f172a;">Ban tổ chức Ready2US & VietnamMade</strong>
+                  </td>
+                </tr>
+
+              </table>
+            </td>
+          </tr>
+
+          <!-- FOOTER -->
+          <tr>
+            <td style="background-color: #0f172a; padding: 40px; color: #94a3b8; font-size: 12px; line-height: 1.6;" class="mobile-padding">
+              <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                <tr>
+                  <td align="center" style="padding-bottom: 24px;">
+                    <span style="font-family: 'Be Vietnam Pro', sans-serif; font-size: 18px; font-weight: 900; color: #ffffff;">
+                      Vietnam<span style="color: #dc2626;">Made</span>
+                    </span>
+                    <div style="font-size: 11px; color: #64748b; margin-top: 4px; letter-spacing: 0.5px;">READY2US GLOBAL GTM HUB</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="color: #64748b; border-top: 1px solid #1e293b; padding-top: 24px; font-size: 11px;">
+                    Thư này được gửi đến bạn để cập nhật thông tin khẩn cấp về sự kiện Kickoff VietnamMade 2026.<br />
+                    Văn phòng điều phối: Houston, Texas & Hồ Chí Minh, Việt Nam.
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding-top: 16px;">
+                    <a href="{{unsubscribe_url}}" target="_blank" style="color: #94a3b8; text-decoration: underline;">Hủy đăng ký nhận tin</a>
+                    <span style="color: #475569; margin: 0 8px;">&bull;</span>
+                    <a href="{{view_in_browser_url}}" target="_blank" style="color: #94a3b8; text-decoration: underline;">Xem trên trình duyệt</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding-top: 24px; color: #475569; font-size: 10px;">
+                    &copy; 2026 VietnamMade & Ready2US. Bảo lưu mọi quyền.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+        
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

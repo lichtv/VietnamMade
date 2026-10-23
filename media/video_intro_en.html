@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1920, height=1080, initial-scale=1.0">
+    <title>VietnamMade Intro Video</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; margin: 0; padding: 0; background: #000; overflow: hidden; width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .scene { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+        .bg-img { position: absolute; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+        .scale-wrapper { width: 1920px; height: 1080px; position: absolute; transform-origin: center center; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        
+        @keyframes fadeInOut {
+            0% { opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        @keyframes zoomSlow {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); }
+        }
+        @keyframes slideUp {
+            0% { transform: translateY(50px); opacity: 0; }
+            10% { transform: translateY(0); opacity: 1; }
+            90% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-50px); opacity: 0; }
+        }
+
+        #scene-intro { animation: fadeInOut 8s linear forwards; }
+        #scene-1 { animation: fadeInOut 8s linear 8s forwards; }
+        #scene-1 .bg-img { animation: zoomSlow 8s linear 8s forwards; }
+        
+        #scene-2 { animation: fadeInOut 8s linear 16s forwards; }
+        #scene-2 .bg-img { animation: zoomSlow 8s linear 16s forwards; }
+        
+        #scene-3 { animation: fadeInOut 8s linear 24s forwards; }
+        #scene-3 .bg-img { animation: zoomSlow 8s linear 24s forwards; }
+        
+        #scene-outro { animation: fadeInOut 8s linear 32s forwards; }
+
+        .text-animate { animation: slideUp 8s linear forwards; }
+        .delay-8 { animation-delay: 8s !important; }
+        .delay-16 { animation-delay: 16s !important; }
+        .delay-24 { animation-delay: 24s !important; }
+        .delay-32 { animation-delay: 32s !important; }
+        
+        .overlay {
+            position: absolute; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scene 0: Intro -->
+    <div id="scene-intro" class="scene">
+        <div class="scale-wrapper">
+            <div class="text-animate flex flex-col items-center">
+                <h1 class="text-8xl font-black tracking-tighter mb-6 text-white">Vietnam<span class="text-red-600">Made</span></h1>
+                <h2 class="text-3xl font-light tracking-widest text-gray-300 uppercase mb-12">Premium "Made in Vietnam" Brands for Global Growth</h2>
+                <div class="mt-8 text-xl text-gray-400 font-medium">Powered by <span class="text-white font-bold">VISIA</span> & <span class="text-white font-bold">Ready2US</span> - Ready to U.S Market</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scene 1 -->
+    <div id="scene-1" class="scene flex items-center justify-center">
+        <img src="../images/hero-option-1.png" class="bg-img" />
+        <div class="overlay"></div>
+        <div class="scale-wrapper">
+            <div class="text-animate delay-8 text-center text-white z-10 px-20">
+                <h2 class="text-6xl font-bold mb-6">Artisanal Excellence</h2>
+                <p class="text-3xl font-light text-gray-200">Vietnamese craftsmanship, conquering the US market</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scene 2 -->
+    <div id="scene-2" class="scene flex items-center justify-center">
+        <img src="../images/hero-option-2.png" class="bg-img" />
+        <div class="overlay"></div>
+        <div class="scale-wrapper">
+            <div class="text-animate delay-16 text-center text-white z-10 px-20">
+                <h2 class="text-6xl font-bold mb-6">Modern Technology & Logistics</h2>
+                <p class="text-3xl font-light text-gray-200">Professional processes, international operational standards</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scene 3 -->
+    <div id="scene-3" class="scene flex items-center justify-center">
+        <img src="../images/hero-option-3.png" class="bg-img" />
+        <div class="overlay"></div>
+        <div class="scale-wrapper">
+            <div class="text-animate delay-24 text-center text-white z-10 px-20">
+                <h2 class="text-6xl font-bold mb-6">Ready for the World</h2>
+                <p class="text-3xl font-light text-gray-200">Empowering Vietnamese businesses for global growth</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scene 4 -->
+    <div id="scene-outro" class="scene flex flex-col items-center justify-center bg-red-700 text-white">
+        <div class="scale-wrapper">
+            <div class="text-animate delay-32 flex flex-col items-center">
+                <h2 class="text-7xl font-black mb-10 text-center leading-tight">Start your export journey <br>today!</h2>
+                <p class="text-2xl font-light mb-16 text-red-100">Join the VietnamMade ecosystem</p>
+                <div class="bg-white text-red-700 text-4xl font-bold py-6 px-16 rounded-full shadow-2xl">
+                    Visit: ready2us.com/VietnamMade
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button id="fs-btn" onclick="toggleFullScreen()" class="absolute bottom-6 right-6 z-50 bg-black/60 text-white px-5 py-3 rounded-xl hover:bg-black/90 transition flex items-center gap-2 text-base font-medium backdrop-blur-md border border-white/30 cursor-pointer shadow-2xl">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+        Fullscreen
+    </button>
+
+    <script>
+        function resizeScenes() {
+            const wrappers = document.querySelectorAll('.scale-wrapper');
+            const scaleX = window.innerWidth / 1920;
+            const scaleY = window.innerHeight / 1080;
+            const scale = Math.min(scaleX, scaleY);
+            wrappers.forEach(w => { w.style.transform = `scale(${scale})`; });
+        }
+        window.addEventListener('resize', resizeScenes);
+        resizeScenes();
+        function toggleFullScreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VietnamMade by VISIA and Ready2US — Sẵn sàng cho thị trường Mỹ</title>
+    
+    <!-- SEO & Social Sharing Meta Tags -->
+    <meta name="description" content="VietnamMade by VISIA and Ready2US — Connecting US Businesses with Premium 'Made in Vietnam' Brands for Global Growth.">
+    <meta property="og:title" content="VietnamMade bởi VISIA và Ready2US — Sẵn sàng cho thị trường Mỹ">
+    <meta property="og:description" content="Premium 'Made in Vietnam' Brands for the Global Growth. Kết nối tinh hoa sản xuất Việt Nam với thị trường quốc tế.">
+    <meta property="og:image" content="https://ready2us.com/images/og-image.jpg">
+    <meta property="og:url" content="https://ready2us.com/VietnamMade/">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="VietnamMade bởi VISIA và Ready2US">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+
+    <link rel="stylesheet" href="site-tailwind.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+    </style>
+    <link rel="stylesheet" href="/index.css">
+    <script src="/config/agos_config.js"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-800 overflow-x-hidden">
+
+    <!-- TOP BAR -->
+    <div class="bg-gray-900 text-gray-300 py-2 text-xs border-b border-gray-800">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-2">
+            <!-- SEO Tagline -->
+            <div class="font-medium text-center md:text-left">
+                VietnamMade by Ready2US — Premium 'Made in Vietnam' Brands for the Global Growth
+            </div>
+
+            <!-- Utilities -->
+            <div class="flex items-center space-x-6">
+                <a href="tel:+84981270222" class="flex items-center hover:text-white transition-colors">
+                    <svg class="w-3.5 h-3.5 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z">
+                        </path>
+                    </svg>
+                    +84981 270 222
+                </a>
+
+                <!-- Social Icons -->
+                <div class="flex items-center space-x-3 border-x border-gray-700 px-4">
+                    <a href="https://www.facebook.com/groups/ready2us" target="_blank" class="hover:text-white transition-colors" title="Facebook Group">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="https://www.youtube.com/@Ready2US" target="_blank" class="hover:text-white transition-colors" title="YouTube">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
+                    <a href="https://www.linkedin.com/in/lich-tran/" target="_blank" class="hover:text-white transition-colors" title="LinkedIn">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.763z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/jamestran.ready2us/" target="_blank" class="hover:text-white transition-colors" title="Instagram">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 1.366.062 2.633.332 3.608 1.308.975.975 1.245 2.242 1.308 3.608.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.063 1.366-.333 2.633-1.308 3.608-.975.975-2.242 1.245-3.608 1.308-1.266.058-1.646.07-4.85.07s-3.584-.012-4.85-.07c-1.366-.063-2.633-.333-3.608-1.308-.975-.975-1.245-2.242-1.308-3.608-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.063-1.366.333-2.633 1.308-3.608.975-.975 2.242-1.245 3.608-1.308 1.266-.058 1.646-.07 4.85-.07zm0-2.163c-3.259 0-3.667.014-4.947.072-1.643.075-2.766.333-3.749 1.316-.983.983-1.241 2.106-1.316 3.749-.058 1.28-.072 1.688-.072 4.947s.014 3.668.072 4.947c.075 1.643.333 2.766 1.316 3.749.983.983 2.106 1.241 3.749 1.316 1.28.058 1.688.072 4.947.072s3.668-.014 4.948-.072c1.642-.075 2.766-.333 3.748-1.316.983-.983 1.241-2.106 1.316-3.749.058-1.28.072-1.688.072-4.947s-.014-3.668-.072-4.947c-.075-1.643-.333-2.766-1.316-3.749-.983-.983-2.106-1.241-3.749-1.316-1.28-.058-1.688-.072-4.948-.072zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="https://x.com/tran_lich" target="_blank" class="hover:text-white transition-colors" title="X (Twitter)">
+                        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932 6.064-6.932zm-1.292 19.494h2.039L6.486 3.24H4.298l13.311 17.407z"/></svg>
+                    </a>
+                </div>
+
+                <!-- Language Switcher -->
+                <div class="font-bold flex items-center space-x-1">
+                    <span class="text-white">EN</span>
+                    <span class="text-gray-600">|</span>
+                    <a href="/VietnamMade/vi/" class="hover:text-white transition-colors">VN</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header id="page-header" class="sticky top-0 left-0 right-0 z-50 transition-all duration-300 bg-white shadow-md">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div id="logo-text" class="text-2xl font-bold text-gray-900">
+                    <a href="#home">Vietnam<span class="text-red-600">Made</span></a>
+                </div>
+
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#about"
+                        class="text-gray-600 hover:text-red-600 transition-colors duration-300 font-medium">About</a>
+                    <a href="#why-vietnam"
+                        class="text-gray-600 hover:text-red-600 transition-colors duration-300 font-medium">Why
+                        VietnamMade</a>
+                    <a href="#services"
+                        class="text-gray-600 hover:text-red-600 transition-colors duration-300 font-medium">Services</a>
+                    <a href="#brands"
+                        class="text-gray-600 hover:text-red-600 transition-colors duration-300 font-medium">Brand
+                        Showcase</a>
+                    <a href="#contact"
+                        class="text-gray-600 hover:text-red-600 transition-colors duration-300 font-medium">Contact</a>
+                </nav>
+
+                <a href="#contact"
+                    class="hidden md:inline-block bg-red-600 text-white font-bold py-2 px-6 rounded-full hover:bg-red-700 transition-all duration-300 transform hover:scale-105">
+                    Get Started
+                </a>
+
+                <div class="md:hidden">
+                    <button id="menu-button" class="text-gray-900 focus:outline-none">
+                        <svg id="menu-icon" class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16m-7 6h7" />
+                        </svg>
+                        <svg id="close-icon" class="h-6 w-6 hidden" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="hidden fixed inset-0 z-[60] bg-white pt-24 overflow-y-auto h-screen w-full">
+            <!-- Close Button inside Menu -->
+            <button id="mobile-menu-close" class="absolute top-6 right-6 text-gray-900 hover:text-red-600 p-2 focus:outline-none">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            <div class="flex flex-col items-center justify-start min-h-full py-8 space-y-6">
+                <a href="#about"
+                    class="text-lg text-gray-700 hover:text-red-600 transition-colors duration-300">About</a>
+                <a href="#why-vietnam"
+                    class="text-lg text-gray-700 hover:text-red-600 transition-colors duration-300">Why VietnamMade</a>
+                <a href="#services"
+                    class="text-lg text-gray-700 hover:text-red-600 transition-colors duration-300">Services</a>
+                <a href="#brands" class="text-lg text-gray-700 hover:text-red-600 transition-colors duration-300">Brand
+                    Showcase</a>
+                <a href="#contact"
+                    class="text-lg text-gray-700 hover:text-red-600 transition-colors duration-300">Contact</a>
+                <a href="#contact"
+                    class="bg-red-600 text-white font-bold py-3 px-8 rounded-full hover:bg-red-700 transition-all duration-300 mt-4">
+                    Get Started
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO -->
+        <section id="home"
+            class="relative h-screen flex items-center justify-center text-center text-white overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full bg-black opacity-50 z-10"></div>
+            <img src="images/hero-option-1.png" alt="VietnamMade Hero"
+                class="absolute z-0 w-full h-full object-cover" />
+            <div class="relative z-20 container mx-auto px-6">
+                <h1 class="text-3xl md:text-6xl lg:text-7xl font-black uppercase tracking-tighter leading-tight">
+                    Discover Authentic <span class="text-red-600">Vietnamese</span> Brands
+                </h1>
+                <p class="mt-4 text-base md:text-xl max-w-3xl mx-auto text-gray-200">
+                    Curated "Made in Vietnam" products ready for the US market. Powered by <span class="font-bold">VISIA & Ready2US</span>.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mt-8">
+                    <a href="#brands"
+                        class="bg-red-600 text-white font-bold py-3.5 px-8 rounded-full text-base sm:text-lg hover:bg-red-700 transition-all shadow-2xl">
+                        Explore Brands
+                    </a>
+                    <a href="#lead-magnet"
+                        class="bg-white/10 backdrop-blur-md text-white font-bold py-3.5 px-8 rounded-full text-base sm:text-lg hover:bg-white/20 transition-all border border-white/30">
+                        Get Sourcing Guide
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section id="about" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6 max-w-7xl">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 items-center">
+                    <!-- Video Column -->
+                    <div class="hidden md:block aspect-video rounded-lg overflow-hidden shadow-2xl ring-1 ring-gray-900/5">
+                        <iframe class="w-full h-full" src="media/video_intro_en.html"
+                            title="VietnamMade Intro Video" frameborder="0">
+                        </iframe>
+                    </div>
+
+                    <!-- Text Column -->
+                    <div class="text-center lg:text-left">
+                        <h2 class="text-2xl md:text-4xl font-bold text-gray-900 mb-8">Why <span
+                                class="text-red-600">VietnamMade?</span></h2>
+
+                        <div class="prose prose-base mx-auto lg:mx-0 text-gray-600">
+                            <p>
+                                <strong>VietnamMade</strong> is the premier showcase for the <strong>Ready2US</strong> program, nurturing top Vietnamese businesses for international growth.
+                            </p>
+                            <p>
+                                We connect exceptional Vietnamese brands with partners, investors, and consumers in the United States.
+                            </p>
+                        </div>
+                        <ul class="mt-8 space-y-4 inline-flex flex-col items-start text-left max-w-md mx-auto lg:mx-0">
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-red-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="text-base text-gray-700">Vetted & verified quality</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <svg class="w-5 h-5 text-red-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd"
+                                        d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                        clip-rule="evenodd"></path>
+                                </svg>
+                                <span class="text-base text-gray-700">Ready to U.S market</span>
+                            </li>
+                        </ul>
+                        <div class="mt-10">
+                            <a href="#brands"
+                                class="inline-block bg-red-600 text-white font-bold py-3 px-8 rounded-full text-base sm:text-lg hover:bg-red-700 transition-all shadow-lg">
+                                Download Guide
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHY VIETNAM -->
+        <section id="why-vietnam" class="py-20 md:py-32 bg-gray-100">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-2xl md:text-4xl font-black text-slate-900 mb-6 uppercase tracking-tighter">Why Choose <span class="text-red-600">Vietnam?</span></h2>
+                    <p class="text-slate-600 text-base mt-4 max-w-2xl mx-auto">Discover the strategic advantages that make Vietnam a global manufacturing powerhouse.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div
+                        class="bg-white p-8 rounded-lg shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex justify-center items-center mb-6">
+                            <div class="bg-gray-200 p-4 rounded-full text-red-600"><svg class="h-8 w-8"
+                                    xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                </svg></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Skilled Workforce</h3>
+                        <p class="text-gray-600">Access a young, educated, and highly motivated workforce adept in
+                            modern manufacturing techniques.</p>
+                    </div>
+                    <!-- Feature 2 -->
+                    <div
+                        class="bg-white p-8 rounded-lg shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex justify-center items-center mb-6">
+                            <div class="bg-gray-200 p-4 rounded-full text-red-600"><svg class="h-8 w-8"
+                                    xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2h10a2 2 0 002-2v-1a2 2 0 012-2h1.945M7.707 4.293l.586.586M11 20.945V19a2 2 0 012-2h0a2 2 0 012 2v1.945M16.293 4.293l-.586.586M12 21a9 9 0 110-18 9 9 0 010 18z" />
+                                </svg></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Strategic Location</h3>
+                        <p class="text-gray-600">Benefit from Vietnam's key position in global trade routes,
+                            facilitating efficient supply chains.</p>
+                    </div>
+                    <!-- Feature 3 -->
+                    <div
+                        class="bg-white p-8 rounded-lg shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex justify-center items-center mb-6">
+                            <div class="bg-gray-200 p-4 rounded-full text-red-600"><svg class="h-8 w-8"
+                                    xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v.01" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 18h.01M12 6h.01M12 18V5" />
+                                </svg></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Competitive Costs</h3>
+                        <p class="text-gray-600">Achieve significant cost savings with competitive labor and operational
+                            expenses without compromising quality.</p>
+                    </div>
+                    <!-- Feature 4 -->
+                    <div
+                        class="bg-white p-8 rounded-lg shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex justify-center items-center mb-6">
+                            <div class="bg-gray-200 p-4 rounded-full text-red-600"><svg class="h-8 w-8"
+                                    xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 4h5m-5 4h5" />
+                                </svg></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Growing Infrastructure</h3>
+                        <p class="text-gray-600">Leverage rapidly developing infrastructure, including ports, highways,
+                            and industrial parks.</p>
+                    </div>
+                    <!-- Feature 5 -->
+                    <div
+                        class="bg-white p-8 rounded-lg shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex justify-center items-center mb-6">
+                            <div class="bg-gray-200 p-4 rounded-full text-red-600"><svg class="h-8 w-8"
+                                    xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                </svg></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Stable Environment</h3>
+                        <p class="text-gray-600">Operate with confidence in a politically stable country with a
+                            pro-business government.</p>
+                    </div>
+                    <!-- Feature 6 -->
+                    <div
+                        class="bg-white p-8 rounded-lg shadow-lg text-center transform hover:-translate-y-2 transition-transform duration-300">
+                        <div class="flex justify-center items-center mb-6">
+                            <div class="bg-gray-200 p-4 rounded-full text-red-600"><svg class="h-8 w-8"
+                                    xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 4h5m-5 4h5" />
+                                    <path d="M14 21v-2a2 2 0 00-2-2H5a2 2 0 00-2 2v2" />
+                                    <path d="M15 5v.01M15 12v.01M15 19v.01" />
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M10 9a2 2 0 012-2h0a2 2 0 012 2v2a2 2 0 01-2 2h0a2 2 0 01-2-2v-2z" />
+                                </svg></div>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-3">Trade Agreements</h3>
+                        <p class="text-gray-600">Take advantage of numerous free trade agreements that reduce tariffs
+                            and streamline exports.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section id="how-it-works" class="py-20 md:py-32 bg-white">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">How It <span
+                            class="text-red-600">Works</span></h2>
+                    <p class="text-gray-600 mt-4 max-w-2xl mx-auto">A streamlined process to bring your product from
+                        concept to reality.</p>
+                </div>
+                <div class="relative">
+                    <div
+                        class="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gray-300 transform -translate-y-1/2">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+                        <div class="relative text-center p-6 bg-white rounded-lg shadow-xl border border-gray-200">
+                            <div
+                                class="absolute -top-6 left-1/2 transform -translate-x-1/2 flex items-center justify-center h-12 w-12 rounded-full bg-red-600 text-white font-bold text-xl">
+                                01</div>
+                            <h3 class="mt-8 text-xl font-bold text-gray-900 mb-3">Submit Your Request</h3>
+                            <p class="text-gray-600">Provide us with your detailed product specifications, quantity, and
+                                target price. The more details, the better!</p>
+                        </div>
+                        <div class="relative text-center p-6 bg-white rounded-lg shadow-xl border border-gray-200">
+                            <div
+                                class="absolute -top-6 left-1/2 transform -translate-x-1/2 flex items-center justify-center h-12 w-12 rounded-full bg-red-600 text-white font-bold text-xl">
+                                02</div>
+                            <h3 class="mt-8 text-xl font-bold text-gray-900 mb-3">We Connect You</h3>
+                            <p class="text-gray-600">Our team vets and shortlists the most suitable factories from our
+                                trusted network, providing you with quotes and samples.</p>
+                        </div>
+                        <div class="relative text-center p-6 bg-white rounded-lg shadow-xl border border-gray-200">
+                            <div
+                                class="absolute -top-6 left-1/2 transform -translate-x-1/2 flex items-center justify-center h-12 w-12 rounded-full bg-red-600 text-white font-bold text-xl">
+                                03</div>
+                            <h3 class="mt-8 text-xl font-bold text-gray-900 mb-3">Finalize & Produce</h3>
+                            <p class="text-gray-600">You select the best partner. We assist with contract negotiation,
+                                quality control, and oversee the production process.</p>
+                        </div>
+                        <div class="relative text-center p-6 bg-white rounded-lg shadow-xl border border-gray-200">
+                            <div
+                                class="absolute -top-6 left-1/2 transform -translate-x-1/2 flex items-center justify-center h-12 w-12 rounded-full bg-red-600 text-white font-bold text-xl">
+                                04</div>
+                            <h3 class="mt-8 text-xl font-bold text-gray-900 mb-3">Deliver to the US</h3>
+                            <p class="text-gray-600">We manage the logistics, ensuring your products are delivered
+                                safely and on-time to your door in the United States.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section id="services" class="py-20 md:py-32 bg-gray-100">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-2xl md:text-4xl font-black text-slate-900 mb-6 uppercase tracking-tighter">Our Comprehensive <span class="text-red-600">Services</span></h2>
+                    <p class="text-slate-600 text-base mt-4 max-w-2xl mx-auto">We offer end-to-end solutions to ensure your sourcing journey is seamless and successful.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div
+                        class="bg-white rounded-lg p-6 group transition-all duration-300 hover:bg-blue-700 hover:shadow-2xl">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-white">Supplier Sourcing &
+                            Vetting</h3>
+                        <p class="text-gray-600 group-hover:text-gray-200">We identify and rigorously vet potential
+                            manufacturing partners to meet your specific quality and capacity needs.</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg p-6 group transition-all duration-300 hover:bg-blue-700 hover:shadow-2xl">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-white">Price Negotiation</h3>
+                        <p class="text-gray-600 group-hover:text-gray-200">Our local expertise allows us to negotiate
+                            the best possible terms and pricing on your behalf.</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg p-6 group transition-all duration-300 hover:bg-blue-700 hover:shadow-2xl">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-white">Quality Control &
+                            Inspection</h3>
+                        <p class="text-gray-600 group-hover:text-gray-200">On-site inspections at every stage of
+                            production to ensure your standards are met without compromise.</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg p-6 group transition-all duration-300 hover:bg-blue-700 hover:shadow-2xl">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-white">Prototyping & Sampling
+                        </h3>
+                        <p class="text-gray-600 group-hover:text-gray-200">We manage the sample development process to
+                            ensure the final product matches your vision perfectly.</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg p-6 group transition-all duration-300 hover:bg-blue-700 hover:shadow-2xl">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-white">Logistics & Shipping
+                        </h3>
+                        <p class="text-gray-600 group-hover:text-gray-200">Full-service logistics management, from
+                            factory floor to your US warehouse, including customs clearance.</p>
+                    </div>
+                    <div
+                        class="bg-white rounded-lg p-6 group transition-all duration-300 hover:bg-blue-700 hover:shadow-2xl">
+                        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-white">IP Protection</h3>
+                        <p class="text-gray-600 group-hover:text-gray-200">We assist in implementing strategies and
+                            legal agreements to protect your intellectual property in Vietnam.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BRAND SHOWCASE -->
+        <!-- VISIA & READY2US -->
+        <section id="brands" class="py-16 sm:py-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-5xl font-bold text-gray-900 leading-tight">
+                        <span class="text-red-600">VISIA</span> and <span class="text-blue-900">Ready2US</span>
+                    </h2>
+                    <p class="text-2xl font-light text-gray-600 mt-4 max-w-3xl mx-auto uppercase tracking-widest">
+                        Ready for the US Market
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mt-16">
+                    <div class="bg-gray-50 p-10 rounded-2xl shadow-lg border border-gray-100 text-center hover:-translate-y-2 transition-transform duration-300">
+                        <div class="text-red-600 mb-6">
+                            <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Empowering Excellence</h3>
+                        <p class="text-gray-600 leading-relaxed">Elevating premium 'Made in Vietnam' brands to meet and exceed rigorous international standards.</p>
+                    </div>
+
+                    <div class="bg-gray-50 p-10 rounded-2xl shadow-lg border border-gray-100 text-center hover:-translate-y-2 transition-transform duration-300">
+                        <div class="text-red-600 mb-6">
+                            <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Seamless Integration</h3>
+                        <p class="text-gray-600 leading-relaxed">Providing end-to-end logistics, legal, and operational frameworks for a smooth entry into the US.</p>
+                    </div>
+
+                    <div class="bg-gray-50 p-10 rounded-2xl shadow-lg border border-gray-100 text-center hover:-translate-y-2 transition-transform duration-300">
+                        <div class="text-red-600 mb-6">
+                            <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-4">Sustainable Growth</h3>
+                        <p class="text-gray-600 leading-relaxed">Fostering long-term partnerships and scalable business models for sustained global success.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section id="testimonials" class="py-20 md:py-32 bg-gray-100">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-900">What Our <span
+                            class="text-red-600">Partners Say</span></h2>
+                    <p class="text-gray-600 mt-4 max-w-2xl mx-auto">Success stories from businesses we've helped thrive.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-white p-8 rounded-lg shadow-lg flex flex-col items-center text-center">
+                        <img src="https://picsum.photos/id/64/200/200" alt="John Doe"
+                            class="w-20 h-20 rounded-full mb-4 border-2 border-red-600 object-cover" />
+                        <blockquote class="text-gray-700 italic mb-4">"Ready2US and their VietnamMade program
+                            transformed our supply chain. The quality and professionalism are second to none. Truly a
+                            game-changer for our business."</blockquote>
+                        <div class="font-bold text-gray-900">John Doe</div>
+                        <div class="text-red-600 text-sm">CEO, Innovate Inc.</div>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg flex flex-col items-center text-center">
+                        <img src="https://picsum.photos/id/433/200/200" alt="Jane Smith"
+                            class="w-20 h-20 rounded-full mb-4 border-2 border-red-600 object-cover" />
+                        <blockquote class="text-gray-700 italic mb-4">"Navigating the manufacturing landscape in Vietnam
+                            was daunting until we partnered with VietnamMade. Their team on the ground is invaluable."
+                        </blockquote>
+                        <div class="font-bold text-gray-900">Jane Smith</div>
+                        <div class="text-red-600 text-sm">Founder, TechGadgets Co.</div>
+                    </div>
+                    <div class="bg-white p-8 rounded-lg shadow-lg flex flex-col items-center text-center">
+                        <img src="https://picsum.photos/id/56/200/200" alt="Sam Wilson"
+                            class="w-20 h-20 rounded-full mb-4 border-2 border-red-600 object-cover" />
+                        <blockquote class="text-gray-700 italic mb-4">"The cost savings and quality improvements have
+                            been remarkable. We couldn't have done it without their expert guidance and support."
+                        </blockquote>
+                        <div class="font-bold text-gray-900">Sam Wilson</div>
+                        <div class="text-red-600 text-sm">Supply Chain Manager, StyleWear</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LEAD MAGNET -->
+        <section id="lead-magnet" class="py-24 bg-white">
+            <div class="container mx-auto px-6 max-w-6xl">
+                <div class="bg-gray-900 rounded-[3rem] overflow-hidden flex flex-col md:flex-row shadow-2xl border border-gray-800">
+                    <div class="bg-red-600 p-12 md:p-20 text-white md:w-5/12 flex flex-col justify-center">
+                        <h2 class="text-4xl font-black mb-6 leading-tight uppercase">Vietnam Sourcing <br> Guide 2026</h2>
+                        <p class="text-red-100 mb-10 text-lg font-light">Download our comprehensive guide to navigating the Vietnamese manufacturing landscape and connecting with vetted partners.</p>
+                        <ul class="space-y-4 font-bold text-sm">
+                            <li>✅ FDA Compliance & Customs Standards</li>
+                            <li>✅ Top 5 Growth Industries in Vietnam</li>
+                            <li>✅ Partner Auditing Checklist</li>
+                        </ul>
+                    </div>
+                    <div class="p-12 md:p-20 md:w-7/12 bg-white flex flex-col justify-center">
+                        <form id="lead-form" class="space-y-6">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <input type="text" id="lead-name" placeholder="Full Name" required
+                                    class="w-full px-6 py-4 bg-gray-100 rounded-xl outline-none focus:ring-1 focus:ring-red-600 border-none shadow-inner">
+                                <input type="email" id="lead-email" placeholder="Work Email" required
+                                    class="w-full px-6 py-4 bg-gray-100 rounded-xl outline-none focus:ring-1 focus:ring-red-600 border-none shadow-inner">
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <input type="tel" id="lead-phone" placeholder="Phone Number" required
+                                    class="w-full px-6 py-4 bg-gray-100 rounded-xl outline-none focus:ring-1 focus:ring-red-600 border-none shadow-inner">
+                                <input type="text" id="lead-company" placeholder="Company Name" required
+                                    class="w-full px-6 py-4 bg-gray-100 rounded-xl outline-none focus:ring-1 focus:ring-red-600 border-none shadow-inner">
+                            </div>
+                            <div id="form-error" class="hidden text-red-600 font-bold text-sm uppercase"></div>
+                            <div id="form-success"
+                                class="hidden text-green-600 font-bold bg-green-50 p-8 rounded-2xl border border-green-200 text-center">
+                                🎉 Success! We've sent the guide to your email.
+                            </div>
+                            <button type="submit" id="lead-submit-btn"
+                                class="w-full bg-gray-900 text-white font-black py-5 rounded-xl hover:bg-black transition-all shadow-xl hover:-translate-y-1 uppercase tracking-widest text-sm">
+                                <span id="btn-text">Send Me the Guide</span>
+                                <span id="btn-loading" class="hidden animate-pulse">Processing...</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section id="contact" class="py-20 md:py-32 bg-blue-900">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-2xl md:text-4xl font-black text-white mb-6 uppercase tracking-tighter leading-none">Ready to Start Your Sourcing Journey in Vietnam?</h2>
+                <p class="text-gray-300 text-base max-w-3xl mx-auto mb-8">
+                    Let's connect. Our team is ready to help you unlock the full potential of Vietnamese manufacturing for your business.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#lead-magnet"
+                        class="bg-red-600 text-white font-bold py-4 px-10 rounded-full text-lg hover:bg-red-700 transition-all shadow-2xl hover:scale-105 active:scale-95 uppercase">
+                        Get Full Brochure
+                    </a>
+                    <a href="mailto:contact@ready2us.com"
+                        class="bg-white/10 backdrop-blur-md text-white font-bold py-4 px-10 rounded-full text-lg hover:bg-white/20 transition-all border border-white/30">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+  <footer class="bg-slate-950 text-slate-500 py-10 text-center text-sm">
+    <div class="container mx-auto px-6">
+        <p>© 2026 Ready2US - Một sáng kiến từ VISIA. Sứ mệnh VietnamMade. All rights reserved.</p>
+    </div>
+  </footer>
+
+    <!-- STICKY BUTTONS -->
+    <div class="fixed bottom-32 right-6 z-50 flex flex-col gap-3">
+        <!-- Back to Top -->
+        <button id="back-to-top" class="w-14 h-14 bg-white text-gray-900 rounded-full shadow-2xl flex items-center justify-center hover:bg-red-600 hover:text-white transition-all transform hover:scale-110 opacity-0 invisible">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+        </button>
+        <!-- Share -->
+        <button id="share-btn" class="w-14 h-14 bg-gray-900 text-white rounded-full shadow-2xl flex items-center justify-center hover:bg-red-600 transition-all transform hover:scale-110">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
+        </button>
+    </div>Ready2US. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Sticky Header Logic ---
+            const header = document.getElementById('page-header');
+            const logoText = document.getElementById('logo-text');
+            const navLinks = document.querySelectorAll('#page-header nav a');
+            const menuButton = document.getElementById('menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+            const mobileNavLinks = mobileMenu.querySelectorAll('a');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 10) {
+                    header.classList.add('shadow-lg');
+                    header.classList.remove('shadow-sm');
+                } else {
+                    header.classList.remove('shadow-lg');
+                    header.classList.add('shadow-sm');
+                }
+            });
+
+            menuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                menuIcon.classList.toggle('hidden');
+                closeIcon.classList.toggle('hidden');
+            });
+
+            // Close button inside menu
+            const closeBtnInside = document.getElementById('mobile-menu-close');
+            if (closeBtnInside) {
+                closeBtnInside.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                });
+            }
+
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                });
+            });
+
+            // --- Back to Top Logic ---
+            const backToTopBtn = document.getElementById('back-to-top');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    backToTopBtn.classList.remove('opacity-0', 'invisible');
+                    backToTopBtn.classList.add('opacity-100', 'visible');
+                } else {
+                    backToTopBtn.classList.add('opacity-0', 'invisible');
+                    backToTopBtn.classList.remove('opacity-100', 'visible');
+                }
+            });
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // --- Share Logic ---
+            const shareBtn = document.getElementById('share-btn');
+            shareBtn.addEventListener('click', async () => {
+                if (navigator.share) {
+                    try {
+                        await navigator.share({
+                            title: 'VietnamMade by Ready2US',
+                            text: 'Check out premium Made in Vietnam brands for global growth.',
+                            url: window.location.href
+                        });
+                    } catch (err) {
+                        console.log('Error sharing:', err);
+                    }
+                } else {
+                    // Fallback: Copy to clipboard
+                    const dummy = document.createElement('input');
+                    document.body.appendChild(dummy);
+                    dummy.value = window.location.href;
+                    dummy.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(dummy);
+                    alert('Link copied to clipboard!');
+                }
+            });
+
+            // --- Lead Form Handling ---
+            const leadForm = document.getElementById('lead-form');
+            const CAMPAIGN_CONFIG = {
+                campaignName: 'VietnamMade_EN_Brochure',
+                webAppUrl: (window.AGOS_CONFIG && window.AGOS_CONFIG.endpoints && window.AGOS_CONFIG.endpoints.core)
+                    || 'https://script.google.com/macros/s/AKfycbz79_Yw6cFtCgdXOe7qjVdF-YEKx5ykB-BVtLh1Zo-YtcFzc0p-tUaXxP4YzSquxcyp/exec'
+            };
+
+            if (leadForm) {
+                leadForm.addEventListener('submit', async function (e) {
+                    e.preventDefault();
+                    const btnText = document.getElementById('btn-text');
+                    const btnLoading = document.getElementById('btn-loading');
+                    const errEl = document.getElementById('form-error');
+                    const submitBtn = document.getElementById('lead-submit-btn');
+
+                    errEl.classList.add('hidden');
+                    btnText.classList.add('hidden');
+                    btnLoading.classList.remove('hidden');
+                    submitBtn.disabled = true;
+
+                    const payload = {
+                        fullName: document.getElementById('lead-name').value,
+                        email: document.getElementById('lead-email').value,
+                        phone: document.getElementById('lead-phone').value,
+                        company: document.getElementById('lead-company').value,
+                        campaign: CAMPAIGN_CONFIG.campaignName
+                    };
+
+                    try {
+                        await fetch(CAMPAIGN_CONFIG.webAppUrl, {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            body: JSON.stringify(payload)
+                        });
+                        leadForm.classList.add('hidden');
+                        document.getElementById('form-success').classList.remove('hidden');
+                    } catch (err) {
+                        errEl.textContent = '❌ Connection error. Please try again.';
+                        errEl.classList.remove('hidden');
+                        btnText.classList.remove('hidden');
+                        btnLoading.classList.add('hidden');
+                        submitBtn.disabled = false;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

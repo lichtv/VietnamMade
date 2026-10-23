@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Ready2US Global Sale - Thực Hành Tìm Kiếm Khách Hàng Quốc Tế & Hệ Thống AGOS</title>
+    <meta name="description"
+        content="Workshop thực chiến dựa trên dữ liệu và AI giúp doanh nghiệp Việt Nam xây dựng hệ thống Global Sale và thâm nhập thị trường Mỹ bài bản.">
+    <meta name="keywords"
+        content="Ready2US, AGOS, Global Sale, xuất khẩu Mỹ, buyer quốc tế, AI sales, dữ liệu xuất nhập khẩu">
+    <meta name="author" content="Ready2US">
+    <link rel="icon" type="image/png"
+        href="https://ready2us.com/wp-content/uploads/2023/08/cropped-favicon-192x192.png">
+
+    <link rel="stylesheet" href="../site-tailwind.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" referrerpolicy="no-referrer" crossorigin="anonymous"></script>
+    <script src="../agos-tracker.js"></script>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../global-sale.css">
+</head>
+
+<body class="navy-dark-bg min-h-screen text-slate-100">
+    <header class="bg-slate-950/80 backdrop-blur-md border-b border-slate-900 sticky top-0 z-50">
+        <div class="container mx-auto flex items-center justify-between px-6 py-4">
+            <div class="flex items-center gap-3">
+                <a href="https://ready2us.com" class="heading-font text-2xl font-bold text-white">
+                    Ready2US<span class="text-red-500">.</span>
+                </a>
+                <span
+                    class="hidden rounded-full border border-red-500/20 bg-red-600/10 px-2 py-0.5 text-xs font-bold uppercase tracking-wider text-red-500 sm:inline-block">Global
+                    Sale</span>
+            </div>
+
+            <nav class="hidden items-center gap-8 md:flex">
+                <a href="https://ready2us.com/global-sale.html"
+                    class="text-sm font-medium text-gray-300 transition-colors hover:text-white">Trang Chủ</a>
+                <a href="https://ready2us.com/#about"
+                    class="text-sm font-medium text-gray-300 transition-colors hover:text-white">Về Chúng Tôi</a>
+                <a href="#pricing" class="text-sm font-medium text-gray-300 transition-colors hover:text-white">Giải Pháp Go-To-Market</a>
+                <a href="#faq" class="text-sm font-medium text-gray-300 transition-colors hover:text-white">Hỏi Đáp</a>
+                <button type="button" data-open-modal data-package="Chung"
+                    class="shine-button btn-glow rounded-lg bg-red-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-red-900/20 transition-all">
+                    Đăng Ký MIỄN PHÍ
+                </button>
+            </nav>
+
+            <button id="mobile-menu-toggle" type="button" class="rounded p-2 text-gray-300 md:hidden"
+                aria-expanded="false" aria-controls="mobile-menu" aria-label="Mở menu">
+                <svg class="h-6 w-6 menu-icon-open" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7">
+                    </path>
+                </svg>
+                <svg class="hidden h-6 w-6 menu-icon-close" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12">
+                    </path>
+                </svg>
+            </button>
+        </div>
+
+        <div id="mobile-menu" class="hidden border-t border-slate-900 bg-slate-950 shadow-xl md:hidden">
+            <a href="https://ready2us.com/global-sale.html"
+                class="block px-6 py-3 text-sm font-medium text-gray-300 hover:bg-slate-900">Trang Chủ</a>
+            <a href="https://ready2us.com/#about"
+                class="block px-6 py-3 text-sm font-medium text-gray-300 hover:bg-slate-900">Về Chúng Tôi</a>
+            <a href="#pricing" class="block px-6 py-3 text-sm font-medium text-gray-300 hover:bg-slate-900">Giải
+                Pháp</a>
+            <a href="#faq" class="block px-6 py-3 text-sm font-medium text-gray-300 hover:bg-slate-900">Hỏi Đáp</a>
+            <div class="p-4">
+                <button type="button" data-open-modal data-package="Chung"
+                    class="block w-full rounded-lg bg-red-600 px-6 py-3 text-sm font-bold text-white hover:bg-red-700">
+                    Đăng Ký MIỄN PHÍ
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="overflow-hidden">
+        <section id="workshop" class="relative border-b border-slate-900/50 px-4 pb-28 pt-24">
+            <div class="pointer-events-none absolute inset-0 z-0">
+                <div class="absolute left-[-10%] top-[-20%] h-[60%] w-[50%] rounded-full bg-blue-900/10 blur-[120px]">
+                </div>
+                <div
+                    class="absolute bottom-[-10%] right-[-10%] h-[60%] w-[50%] rounded-full bg-red-900/10 blur-[120px]">
+                </div>
+                <div class="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-red-600 via-slate-800 to-blue-900">
+                </div>
+            </div>
+
+            <div class="container relative z-10 mx-auto max-w-7xl">
+                <div class="flex flex-col items-center gap-12 lg:flex-row">
+                    <div class="flex-1 text-left" data-aos="fade-right">
+                        <div
+                            class="heading-font mb-6 inline-flex items-center gap-2 rounded-full border border-red-500/20 bg-red-950/50 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-red-400">
+                            <span class="h-2 w-2 animate-pulse rounded-full bg-red-500"></span>
+                            Sự Kiện Workshop Chiến Lược 2026
+                        </div>
+
+                        <h1
+                            class="heading-font mb-6 text-4xl font-extrabold leading-tight text-white md:text-5xl lg:text-6xl">
+                            THỰC HÀNH TÌM KIẾM <br>KHÁCH HÀNG QUỐC TẾ & <br>
+                            <span
+                                class="bg-gradient-to-r from-red-400 via-red-500 to-amber-500 bg-clip-text text-transparent">
+                                HỆ THỐNG GLOBAL SALE
+                            </span>
+                        </h1>
+
+                        <p class="mb-8 max-w-2xl text-base font-light leading-relaxed text-gray-300 md:text-lg">
+                            Trong kỷ nguyên số, lợi thế cạnh tranh xuất khẩu không đến từ sự may mắn. Nó đến từ <strong
+                                class="font-semibold text-white">dữ liệu chuẩn xác</strong> và <strong
+                                class="font-semibold text-white">hệ thống sales tự trị</strong>.
+                            <br><br>
+                            Tham gia workshop thực hành tại chỗ để cuối buổi sở hữu tư duy và hệ thống tiếp cận thị trường Mỹ thông qua
+                            tự động hóa và AI thực chiến.
+                        </p>
+
+                        <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                            <button type="button" data-open-modal data-package="Chung"
+                                class="shine-button btn-glow flex items-center justify-center gap-2 rounded-lg bg-red-600 px-8 py-4 text-base font-bold uppercase tracking-wide text-white shadow-xl shadow-red-900/10 transition-all">
+                                <span>Tham Gia Thực Hành Ngay</span>
+                            </button>
+
+                            <div
+                                class="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/80 px-4 py-3.5 text-sm font-medium text-gray-400">
+                                <span class="text-red-500">Zalo Hỗ trợ:</span>
+                                <span class="font-mono text-white">+84 981 270 222</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full max-w-lg flex-1 lg:max-w-none" data-aos="fade-left">
+                        <div
+                            class="absolute inset-0 z-0 rounded-2xl bg-gradient-to-tr from-red-600/10 to-blue-600/10 blur-[40px]">
+                        </div>
+                        <div
+                            class="relative z-10 overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 p-2 shadow-2xl shadow-black/80">
+                            <div class="flex items-center gap-2 border-b border-slate-900 bg-slate-950 px-3 py-2">
+                                <div class="h-3 w-3 rounded-full bg-red-500/80"></div>
+                                <div class="h-3 w-3 rounded-full bg-yellow-500/80"></div>
+                                <div class="h-3 w-3 rounded-full bg-green-500/80"></div>
+                                <div class="mx-auto text-xs font-mono text-slate-500">agos-outbound-dashboard</div>
+                            </div>
+                            <img src="../images/hero-option-2.png" alt="AGOS Outbound Dashboard"
+                                class="h-auto w-full rounded-lg object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="border-b border-slate-900/50 bg-slate-950/20 px-4 py-20">
+            <div class="mx-auto max-w-4xl" data-aos="fade-up">
+                <div class="mb-12 text-center">
+                    <span
+                        class="heading-font mb-4 inline-block rounded-full border border-red-500/10 bg-red-500/5 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-red-500">Nội
+                        Dung Thực Chiến</span>
+                    <h2 class="heading-font mb-4 text-3xl font-extrabold uppercase text-white md:text-4xl">Làm Chủ Hệ
+                        Thống Global Sale</h2>
+                    <p class="mx-auto max-w-xl text-sm font-light text-gray-400 md:text-base">
+                        Workshop tự vận hành này cung cấp một chương trình huấn luyện theo lộ trình chuẩn hóa từ lý
+                        thuyết tới thực hành cụ thể.
+                    </p>
+                </div>
+
+                <div class="space-y-6 text-base font-light leading-relaxed text-gray-300 md:text-lg">
+                    <p>Bạn sẽ được hướng dẫn chi tiết cách áp dụng <strong class="font-medium text-white">Hệ thống
+                            Global Sale</strong> để chuẩn hóa quá trình tìm buyer, phân tích đối thủ và xây dựng
+                        outbound tự động.</p>
+
+                    <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+                        <article class="glass-card rounded-xl p-6 transition-all hover:border-red-500/20">
+                            <div
+                                class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-red-500/10 bg-red-950/50 text-red-500">
+                                01</div>
+                            <h3 class="heading-font mb-2 text-base font-semibold text-white">Định Vị Mục Tiêu</h3>
+                            <p class="text-xs font-light text-slate-400">Xác định buyer, phân khúc và nhu cầu thực của
+                                thị trường Mỹ dựa trên dữ liệu hải quan và tín hiệu giao dịch.</p>
+                        </article>
+                        <article class="glass-card rounded-xl p-6 transition-all hover:border-red-500/20">
+                            <div
+                                class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-blue-500/10 bg-blue-950/50 text-blue-400">
+                                02</div>
+                            <h3 class="heading-font mb-2 text-base font-semibold text-white">Phân Tích Dữ Liệu</h3>
+                            <p class="text-xs font-light text-slate-400">Quét đối thủ cạnh tranh, buyer hoạt động thật
+                                và cơ hội tiếp cận bằng dữ liệu thương mại quốc tế.</p>
+                        </article>
+                        <article class="glass-card rounded-xl p-6 transition-all hover:border-red-500/20">
+                            <div
+                                class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-amber-500/10 bg-amber-950/50 text-amber-500">
+                                03</div>
+                            <h3 class="heading-font mb-2 text-base font-semibold text-white">Vận Hành Tự Trị</h3>
+                            <p class="text-xs font-light text-slate-400">Thiết lập outbound, enrichment, verify và email
+                                cá nhân hóa để doanh nghiệp tự vận hành kênh tiếp cận quốc tế.</p>
+                        </article>
+                    </div>
+
+                    <div
+                        class="glass-card mt-10 flex flex-col items-start gap-6 rounded-xl border border-red-500/15 p-6 sm:flex-row sm:items-center">
+                        <div class="shrink-0 rounded-full border border-red-500/10 bg-red-950/60 p-3.5 text-red-500">★
+                        </div>
+                        <div>
+                            <h3 class="heading-font mb-1 text-lg font-bold text-red-400">Hỗ trợ đặc biệt cho học viên
+                            </h3>
+                            <p class="text-sm font-light text-gray-400">Hoàn tất đăng ký học để nhận ngay <strong
+                                    class="font-medium text-white">danh sách buyer tiềm năng chiến lược</strong> để thực
+                                hành và ứng dụng thử nghiệm ngay.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="relative border-b border-slate-900/50 bg-slate-950/40 px-4 py-24">
+            <div class="absolute right-[10%] top-[20%] h-[40%] w-[30%] rounded-full bg-blue-900/5 blur-[100px]"></div>
+            <div class="container relative z-10 mx-auto max-w-7xl">
+                <div class="mb-16 text-center" data-aos="fade-up">
+                    <span
+                        class="heading-font mb-4 inline-block rounded-full border border-red-500/10 bg-red-500/5 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-red-500">Các
+                        Gói Giải Pháp</span>
+                    <h2 class="heading-font text-3xl font-extrabold uppercase text-white md:text-4xl">Early Bird
+                    </h2>
+                    <p class="mx-auto mt-3 max-w-md text-sm font-light text-gray-400">Đăng ký tham gia ngay hôm nay để
+                        nhận ưu đãi Early Bird độc quyền.</p>
+                </div>
+
+                <div class="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-3">
+                    <article
+                        class="glass-card glass-card-hover relative z-10 flex h-full flex-col overflow-hidden rounded-xl"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex-1 p-8">
+                            <div class="mb-6 text-xs font-bold uppercase tracking-wider text-slate-400">Broker
+                                (Outsourcing)</div>
+                            <h3 class="heading-font mb-3 text-2xl font-bold text-white">Broker Sale Xuất Khẩu</h3>
+                            <p class="mb-8 text-xs font-light leading-relaxed text-slate-400">Ủy thác bán hàng toàn
+                                diện, hoạt động dựa trên cơ chế đại diện đàm phán hợp đồng xuất khẩu.</p>
+                            <div class="mb-8 rounded-lg border border-slate-800/80 bg-slate-900/60 p-4">
+                                <div class="text-3xl font-black text-white">0 VNĐ</div>
+                                <span
+                                    class="mt-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Phí
+                                    khởi tạo ban đầu</span>
+                            </div>
+                            <ul class="mb-8 space-y-4 text-sm font-light text-slate-300">
+                                <li>• Cơ chế hoa hồng dựa trên kết quả xuất khẩu thực tế.</li>
+                                <li>• Tận dụng mạng lưới broker quốc tế của Ready2US.</li>
+                                <li>• Không gánh nặng nhân sự và quản trị phòng sales.</li>
+                            </ul>
+                        </div>
+                        <div class="border-t border-slate-900 bg-slate-950/40 p-6">
+                            <button type="button" data-open-modal data-package="Broker Sale (Ủy thác)"
+                                class="block w-full rounded border border-slate-800 bg-slate-900 py-3.5 text-center text-xs font-semibold uppercase tracking-wider text-slate-300 transition-all hover:border-slate-700 hover:bg-slate-800 hover:text-white">
+                                Đăng Ký Broker
+                            </button>
+                        </div>
+                    </article>
+
+                    <article
+                        class="glass-card relative z-20 flex h-full scale-100 flex-col overflow-hidden rounded-xl border-2 border-red-600/60 shadow-xl shadow-red-950/10 lg:scale-105"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div
+                            class="heading-font absolute right-0 top-0 rounded-bl bg-red-600 px-3 py-1 text-[9px] font-bold uppercase tracking-widest text-white">
+                            Pre-sale Ưu Đãi</div>
+                        <div class="flex-1 p-8">
+                            <div class="mb-6 text-xs font-bold uppercase tracking-wider text-red-500">AGOS Pro (Tự Vận
+                                Hành)</div>
+                            <h3 class="heading-font mb-3 text-2xl font-bold text-white">Bản Quyền Phần Mềm</h3>
+                            <p class="mb-8 text-xs font-light leading-relaxed text-slate-400">Mở khóa toàn bộ dữ liệu
+                                outbound radar và cổng thông tin xuất nhập khẩu để tự chủ tìm kiếm đối tác.</p>
+                            <div class="relative mb-8 rounded-lg border border-red-900/30 bg-red-950/30 p-4">
+                                <div class="mb-1 text-xs text-slate-500 line-through">Giá gốc: 2.850.000 VNĐ / Tháng
+                                </div>
+                                <div class="flex items-baseline gap-1">
+                                    <span class="text-4xl font-black text-red-500">1.990.000 VNĐ</span>
+                                    <span class="text-xs font-bold text-red-400">/ Tháng</span>
+                                </div>
+                                <div class="mt-2 border-t border-red-900/20 pt-2 text-[10px] font-bold text-red-400">*
+                                    Đóng theo năm: 23.880.000 VNĐ / Năm</div>
+                            </div>
+                            <ul class="mb-8 space-y-4 text-sm font-light text-slate-350">
+                                <li>• Kết nối tự động với hệ thống <strong>Trade Data Intelligence - Dữ liệu XNK toàn cầu.</strong></li>
+                                <li>• Tự động quét đúng khách hàng mục tiêu ICP từ <strong>42 thị trường chiến lược.</strong></li>
+                                <li>• Hệ thống <strong>CRM inbound và outbound phát triển riêng cho doanh nghiệp xuất khẩu</strong></li>
+                                <li>• Tự động phân tích và <strong>sàng lọc đúng khách hàng mục tiêu ICP</strong></li>
+                                <li>• Tự động soạn email chuyên nghiệp. Người dùng chỉ phê duyệt lệnh gửi cuối cùng.</li>
+                                <li>• Tự động đo lường, chấm điểm và đề xuất kế hoạch chăm sóc khách hàng.</li>
+                                <li>• Hệ thống quản trị trực quan theo dõi toàn bộ hành trình khách hàng và đo lường hiệu quả kinh doanh.</li>
+                            </ul>
+                        </div>
+                        <div class="border-t border-slate-900 bg-red-950/15 p-6">
+                            <button type="button" data-open-modal data-package="AGOS Pro (Pre-sale)"
+                                class="block w-full animate-pulse rounded bg-red-600 py-3.5 text-center text-xs font-bold uppercase tracking-wider text-white shadow-md shadow-red-900/25 transition-all hover:bg-red-700">
+                                Đăng Ký Gói Pro
+                            </button>
+                        </div>
+                    </article>
+
+                    <article
+                        class="glass-card glass-card-hover relative z-10 flex h-full flex-col overflow-hidden rounded-xl"
+                        data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex-1 p-8">
+                            <div class="mb-6 text-xs font-bold uppercase tracking-wider text-slate-400">AGOS Enterprise
+                                (DFY)</div>
+                            <h3 class="heading-font mb-3 text-2xl font-bold text-white">Chuyển Giao Trọn Gói</h3>
+                            <p class="mb-8 text-xs font-light leading-relaxed text-slate-400">Thiết lập riêng biệt và
+                                chuyển giao 100% hệ thống BDR tăng trưởng tự trị cho doanh nghiệp.</p>
+                            <div class="mb-8 rounded-lg border border-slate-800/80 bg-slate-900/60 p-4">
+                                <div class="text-2xl font-extrabold text-white">Báo giá theo thiết kế</div>
+                                <span
+                                    class="mt-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">Khảo
+                                    sát và thiết kế theo nhu cầu</span>
+                            </div>
+                            <ul class="mb-8 space-y-4 text-sm font-light text-slate-300">
+                                <li>• Sở hữu 100% mã nguồn và hạ tầng riêng của doanh nghiệp. Bảo mật dữ liệu doanh
+                                    nghiệp</li>
+                                <li>• Không phí duy trì định kỳ hàng năm.</li>
+                                <li>• Sở hữu hệ thống AGOS AI Agent training riêng theo quy trình và kinh nghiệm của
+                                    Doanh nghiệp.</li>
+                                <li>• Đào tạo và bàn giao quy trình vận hành hệ thống cho nhân sự doanh nghiệp.</li>
+                            </ul>
+                        </div>
+                        <div class="border-t border-slate-900 bg-slate-950/40 p-6">
+                            <button type="button" data-open-modal data-package="Chuyển Giao Trọn Gói (Enterprise)"
+                                class="block w-full rounded border border-slate-800 bg-slate-900 py-3.5 text-center text-xs font-semibold uppercase tracking-wider text-slate-300 transition-all hover:border-red-600 hover:bg-red-600 hover:text-white">
+                                Yêu Cầu Đánh Giá & Thẩm Định
+                            </button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: ROI / BENEFITS -->
+        <section id="benefits" class="relative border-b border-slate-900/50 bg-slate-950/30 px-4 py-24">
+            <div class="pointer-events-none absolute inset-0 z-0">
+                <div class="absolute left-[-5%] top-[-10%] h-[50%] w-[40%] rounded-full bg-blue-900/8 blur-[120px]">
+                </div>
+                <div
+                    class="absolute bottom-[-10%] right-[-5%] h-[50%] w-[40%] rounded-full bg-green-900/8 blur-[120px]">
+                </div>
+            </div>
+            <div class="relative z-10 mx-auto max-w-6xl">
+                <div class="mb-16 text-center" data-aos="fade-up">
+                    <span
+                        class="heading-font mb-4 inline-block rounded-full border border-red-500/10 bg-red-500/5 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-red-500">Giá
+                        Trị Nhận Được</span>
+                    <h2 class="heading-font mb-4 text-3xl font-extrabold uppercase text-white md:text-4xl">Doanh Nghiệp
+                        Nhận Được Gì?</h2>
+                    <p class="mx-auto max-w-xl text-sm font-light text-gray-400">Tham gia Ready2US không chỉ là học — đó
+                        là bước đầu tiên trong hành trình chinh phục thị trường quốc tế một cách có hệ thống.</p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-12 items-center lg:grid-cols-2 mb-16" data-aos="fade-up">
+                    <div class="relative">
+                        <img src="https://images.pexels.com/photos/3183153/pexels-photo-3183153.jpeg?auto=compress&cs=tinysrgb&w=800&q=80"
+                            alt="Kết quả thành công"
+                            onerror="this.src='https://placehold.co/800x400/0f172a/475569?text=Success'"
+                            class="w-full h-80 object-cover rounded-2xl shadow-2xl shadow-black/50">
+                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-t from-slate-950/60 to-transparent">
+                        </div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <div
+                                class="glass-card rounded-xl border border-green-500/20 bg-green-950/40 p-4 backdrop-blur">
+                                <p class="heading-font text-sm font-bold text-green-400">🎯 Mục tiêu tối thượng</p>
+                                <p class="mt-1 text-xs font-light text-slate-300">Đạt thành công trong kinh doanh quốc
+                                    tế <strong class="text-white">một cách có hệ thống từng bước một</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Benefit 1 -->
+                        <div class="glass-card flex items-center rounded-xl border border-slate-800 p-4 transition hover:border-blue-500/30"
+                            data-aos="fade-left" data-aos-delay="50">
+                            <div
+                                class="mr-4 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-blue-500/20 bg-blue-950/60 text-xl">
+                                ✓</div>
+                            <p class="text-sm font-light text-slate-300">Một <strong class="font-semibold text-white">lộ
+                                    trình rõ ràng</strong> và cực kỳ thực tế.</p>
+                        </div>
+                        <!-- Benefit 2 -->
+                        <div class="glass-card flex items-center rounded-xl border border-slate-800 p-4 transition hover:border-blue-500/30"
+                            data-aos="fade-left" data-aos-delay="100">
+                            <div
+                                class="mr-4 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-blue-500/20 bg-blue-950/60 text-xl">
+                                ✓</div>
+                            <p class="text-sm font-light text-slate-300">Hệ thống <strong
+                                    class="font-semibold text-white">chuẩn bị kỹ lưỡng</strong> trước khi tốn kém đi thị
+                                trường.</p>
+                        </div>
+                        <!-- Benefit 3 -->
+                        <div class="glass-card flex items-center rounded-xl border border-slate-800 p-4 transition hover:border-blue-500/30"
+                            data-aos="fade-left" data-aos-delay="150">
+                            <div
+                                class="mr-4 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-blue-500/20 bg-blue-950/60 text-xl">
+                                ✓</div>
+                            <p class="text-sm font-light text-slate-300">Cơ hội tiếp cận đúng <strong
+                                    class="font-semibold text-white">đối tác bản địa</strong> phù hợp.</p>
+                        </div>
+                        <!-- Benefit 4 -->
+                        <div class="glass-card flex items-center rounded-xl border border-slate-800 p-4 transition hover:border-red-500/30"
+                            data-aos="fade-left" data-aos-delay="200">
+                            <div
+                                class="mr-4 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-red-500/20 bg-red-950/60 text-xl text-red-500">
+                                !</div>
+                            <p class="text-sm font-light text-slate-300">Giảm tối đa rủi ro <strong
+                                    class="font-semibold text-white">thử sai tốn kém</strong> (Tiền bạc &amp; Thời
+                                gian).</p>
+                        </div>
+                        <!-- Benefit 5 -->
+                        <div class="glass-card flex items-center rounded-xl border border-slate-800 p-4 transition hover:border-green-500/30"
+                            data-aos="fade-left" data-aos-delay="250">
+                            <div
+                                class="mr-4 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-green-500/20 bg-green-950/60 text-xl text-green-500">
+                                $</div>
+                            <p class="text-sm font-light text-slate-300">Tăng khả năng biến cơ hội tiềm năng thành
+                                <strong class="font-semibold text-white">doanh thu thật</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Benefits Row -->
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-3" data-aos="fade-up" data-aos-delay="100">
+                    <!-- Benefit 6: Tiết kiệm thời gian -->
+                    <article
+                        class="glass-card rounded-xl border border-slate-800 p-6 transition hover:border-amber-500/25">
+                        <div
+                            class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-amber-500/20 bg-amber-950/50 text-2xl">
+                            ⏱</div>
+                        <h3 class="heading-font mb-2 text-base font-bold text-white">Tiết Kiệm Thời Gian</h3>
+                        <p class="text-xs font-light leading-relaxed text-slate-400">Không mò mẫm một mình. Có <strong
+                                class="font-medium text-amber-400">người đồng hành hỗ trợ</strong> sát cánh xuyên suốt
+                            hành trình — từ chuẩn bị đến chốt đơn đầu tiên.</p>
+                    </article>
+
+                    <!-- Benefit 7: Cộng đồng -->
+                    <article
+                        class="glass-card rounded-xl border border-slate-800 p-6 transition hover:border-purple-500/25">
+                        <div
+                            class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-purple-500/20 bg-purple-950/50 text-2xl">
+                            🤝</div>
+                        <h3 class="heading-font mb-2 text-base font-bold text-white">Cộng Đồng Hợp Lực</h3>
+                        <p class="text-xs font-light leading-relaxed text-slate-400">Kết nối với <strong
+                                class="font-medium text-purple-400">cộng đồng doanh nghiệp cùng chí hướng</strong> —
+                            chia sẻ kinh nghiệm, hợp tác cơ hội và cùng nhau chinh phục thị trường quốc tế.</p>
+                    </article>
+
+                    <!-- Benefit 8: Thông tin thị trường & chuyên gia -->
+                    <article
+                        class="glass-card rounded-xl border border-slate-800 p-6 transition hover:border-blue-500/25">
+                        <div
+                            class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl border border-blue-500/20 bg-blue-950/50 text-2xl">
+                            💡</div>
+                        <h3 class="heading-font mb-2 text-base font-bold text-white">Insight Từ Chuyên Gia</h3>
+                        <p class="text-xs font-light leading-relaxed text-slate-400">Tiếp cận <strong
+                                class="font-medium text-blue-400">thông tin thị trường, insight thực tiễn</strong> và
+                            kinh nghiệm đúc kết từ chuyên gia lẫn các thành viên đã thành công trên thị trường quốc tế.
+                        </p>
+                    </article>
+                </div>
+
+                <!-- Ultimate Goal Banner -->
+                <div class="mt-12 glass-card rounded-2xl border border-green-500/20 bg-gradient-to-r from-green-950/30 to-slate-950/30 p-8 text-center"
+                    data-aos="fade-up" data-aos-delay="150">
+                    <div
+                        class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-green-500/20 bg-green-950/60 text-3xl">
+                        🏆</div>
+                    <p class="heading-font mb-2 text-xs font-bold uppercase tracking-widest text-green-500">Mục Tiêu
+                        Quan Trọng Nhất</p>
+                    <h3 class="heading-font text-xl font-extrabold text-white md:text-2xl">Đạt Thành Công Trong Kinh
+                        Doanh Quốc Tế</h3>
+                    <p class="mx-auto mt-3 max-w-2xl text-sm font-light text-slate-400">Một cách <strong
+                            class="font-semibold text-green-400">có hệ thống — từng bước một</strong>. Không rủi ro mò
+                        mẫm. Không lãng phí nguồn lực. Chỉ là con đường ngắn nhất từ tiềm năng đến doanh thu thật sự.
+                    </p>
+                    <div class="mt-8">
+                        <button type="button" data-open-modal data-package="Chung"
+                            class="shine-button btn-glow inline-flex items-center gap-2 rounded-lg bg-red-600 px-8 py-4 text-sm font-bold uppercase tracking-wide text-white shadow-xl shadow-red-900/15 transition-all">
+                            Bắt Đầu Hành Trình Ngay
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="relative overflow-hidden border-b border-slate-900/50 bg-slate-950/10 px-4 py-24">
+            <div
+                class="pointer-events-none absolute left-1/2 top-1/2 h-[60%] w-[60%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-red-950/5 blur-[120px]">
+            </div>
+            <div class="relative z-10 mx-auto max-w-4xl text-center" data-aos="fade-up">
+                <div class="mb-6 inline-block rounded-full border border-red-500/15 bg-red-950/40 p-4.5 text-red-500">★
+                </div>
+                <h2 class="heading-font mb-6 text-3xl font-bold uppercase tracking-tight text-white">Cam Kết Chất Lượng
+                    & Bảo Hành Rủi Ro</h2>
+                <div
+                    class="glass-card relative overflow-hidden rounded-2xl border border-red-900/20 p-8 text-left md:p-10">
+                    <div class="absolute right-0 top-0 -z-10 h-32 w-32 rounded-bl-full bg-red-950/20"></div>
+                    <div class="space-y-6 text-sm font-light leading-relaxed text-gray-300 md:text-base">
+                        <p>Để đảm bảo chất lượng sâu sát và hiệu quả chuyển giao thực tế, chúng tôi <strong
+                                class="font-medium text-white">chỉ hỗ trợ giới hạn 10 doanh nghiệp</strong> trong mỗi kỳ
+                            workshop cho giải pháp tự vận hành và chuyển giao.</p>
+                        <p
+                            class="rounded-r-lg border-l-4 border-red-600 bg-red-950/20 py-2 pl-6 font-serif italic text-gray-200">
+                            "Nếu sau khi tham gia workshop mà doanh nghiệp cảm thấy phương pháp hoặc hệ thống không đáp
+                            ứng được mục tiêu kỳ vọng, Ready2US cam kết <strong class="font-bold text-red-500">hoàn tiền
+                                100%</strong> và tặng thêm <strong class="font-bold text-red-500">gói dữ liệu buyer trị
+                                giá $99</strong>."
+                        </p>
+                        <div class="mt-8 flex items-center justify-center">
+                            <button type="button" data-open-modal data-package="Chung"
+                                class="shine-button btn-glow flex items-center justify-center gap-2 rounded-lg bg-red-600 px-8 py-4 text-sm font-bold uppercase tracking-wide text-white shadow-xl shadow-red-900/15 transition-all">
+                                Đăng Ký Giữ Chỗ Pre-Sale Ngay
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="border-b border-slate-900/50 bg-slate-950/20 px-4 py-24">
+            <div class="mx-auto max-w-6xl">
+                <div class="mb-16 text-center" data-aos="fade-up">
+                    <span
+                        class="heading-font mb-4 inline-block rounded-full border border-red-500/10 bg-red-500/5 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-red-500">Thách
+                        Thức Xuất Khẩu</span>
+                    <h2 class="heading-font mb-4 text-3xl font-bold uppercase text-white">Rào Cản Khiến Doanh Nghiệp
+                        Chưa Sẵn Sàng</h2>
+                    <p class="mx-auto max-w-xl text-sm font-light text-gray-400">Ready2US đồng hành cùng SME giải quyết
+                        triệt để 6 nút thắt xuất khẩu quan trọng.</p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                    <article class="glass-card rounded-xl p-6 transition hover:border-slate-800" data-aos="fade-up"
+                        data-aos-delay="50">
+                        <h3 class="heading-font mb-2 text-base font-bold text-white">Chuẩn Hóa Sản Xuất</h3>
+                        <ul class="list-disc space-y-2 pl-4 text-xs font-light text-slate-400">
+                            <li>Sản phẩm chưa đáp ứng hoàn toàn quy chuẩn Mỹ.</li>
+                            <li>Thiếu cơ chế tự kiểm định chất lượng quốc tế.</li>
+                            <li>Năng lực sản xuất chưa ổn định khi nhận đơn lớn.</li>
+                        </ul>
+                    </article>
+                    <article class="glass-card rounded-xl p-6 transition hover:border-slate-800" data-aos="fade-up"
+                        data-aos-delay="100">
+                        <h3 class="heading-font mb-2 text-base font-bold text-white">Định Vị & R&D</h3>
+                        <ul class="list-disc space-y-2 pl-4 text-xs font-light text-slate-400">
+                            <li>Mô hình gia công thuần túy, chưa làm thương hiệu.</li>
+                            <li>Thiếu thông tin nghiên cứu thị hiếu tiêu dùng Mỹ.</li>
+                            <li>Gặp khó khăn khi thiết kế bao bì và định giá bán.</li>
+                        </ul>
+                    </article>
+                    <article class="glass-card rounded-xl p-6 transition hover:border-slate-800" data-aos="fade-up"
+                        data-aos-delay="150">
+                        <h3 class="heading-font mb-2 text-base font-bold text-white">Kinh Doanh & Bán Hàng</h3>
+                        <ul class="list-disc space-y-2 pl-4 text-xs font-light text-slate-400">
+                            <li>Loay hoay chưa xác định được kênh tiếp cận phù hợp.</li>
+                            <li>Chi phí hội chợ và marketing trực tiếp quá cao.</li>
+                            <li>Không có kênh tìm kiếm buyer chủ động thường xuyên.</li>
+                        </ul>
+                    </article>
+                    <article class="glass-card rounded-xl p-6 transition hover:border-slate-800" data-aos="fade-up"
+                        data-aos-delay="200">
+                        <h3 class="heading-font mb-2 text-base font-bold text-white">Tài Chính & Vòng Quay</h3>
+                        <ul class="list-disc space-y-2 pl-4 text-xs font-light text-slate-400">
+                            <li>Dòng vốn hạn chế, dễ bị đọng tiền ở nguyên liệu.</li>
+                            <li>Thiếu kế hoạch tài chính cho hành trình đi Mỹ.</li>
+                            <li>Chưa tiếp cận được các quỹ tín dụng hỗ trợ xuất khẩu.</li>
+                        </ul>
+                    </article>
+                    <article class="glass-card rounded-xl p-6 transition hover:border-slate-800" data-aos="fade-up"
+                        data-aos-delay="250">
+                        <h3 class="heading-font mb-2 text-base font-bold text-white">Pháp Lý & Bản Quyền</h3>
+                        <ul class="list-disc space-y-2 pl-4 text-xs font-light text-slate-400">
+                            <li>Không rõ chứng nhận bắt buộc từng dòng sản phẩm.</li>
+                            <li>Chưa tiến hành đăng ký sở hữu trí tuệ tại Mỹ.</li>
+                            <li>Rủi ro tranh chấp khi ký hợp đồng ngoại thương.</li>
+                        </ul>
+                    </article>
+                    <article class="glass-card rounded-xl p-6 transition hover:border-slate-800" data-aos="fade-up"
+                        data-aos-delay="300">
+                        <h3 class="heading-font mb-2 text-base font-bold text-white">Chiến Lược GTM Mỹ</h3>
+                        <ul class="list-disc space-y-2 pl-4 text-xs font-light text-slate-400">
+                            <li>Thiếu chiến lược thâm nhập bài bản và tinh gọn.</li>
+                            <li>Khó khăn khi thiết lập kênh phân phối trung gian.</li>
+                            <li>Thiếu social proof thuyết phục buyer quốc tế.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="border-b border-slate-900/50 bg-slate-950/40 px-4 py-24">
+            <div class="mx-auto max-w-6xl">
+                <div class="mb-16 text-center" data-aos="fade-up">
+                    <span
+                        class="heading-font mb-4 inline-block rounded-full border border-red-500/10 bg-red-500/5 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-red-500">Đối
+                        Tác Chiến Lược</span>
+                    <h2 class="heading-font mb-4 text-3xl font-bold uppercase text-white">Đơn Vị Tổ Chức & Đồng Hành
+                    </h2>
+                    <p class="mx-auto max-w-xl text-sm font-light text-gray-400">Sự kết hợp sức mạnh nhằm tạo bệ phóng
+                        thâm nhập thị trường toàn cầu tốt nhất cho thương hiệu Việt.</p>
+                </div>
+
+                <div class="mb-16 grid grid-cols-1 gap-8 md:grid-cols-3" data-aos="fade-up">
+                    <article class="glass-card rounded-xl p-8 transition hover:border-slate-800">
+                        <h3 class="heading-font mb-2 text-lg font-bold text-white">Ready2US</h3>
+                        <a href="https://ready2us.com" target="_blank" rel="noopener noreferrer"
+                            class="text-xs text-red-500 hover:underline">ready2us.com</a>
+                        <p class="mt-5 text-xs font-light leading-relaxed text-slate-400">Giải pháp hỗ trợ doanh nghiệp
+                            Việt Nam xây dựng hệ thống sales tự trị tại thị trường Mỹ, giải quyết triệt để rào cản nhân
+                            sự và ngân sách tiếp cận buyer.</p>
+                    </article>
+                    <article class="glass-card rounded-xl p-8 transition hover:border-slate-800">
+                        <h3 class="heading-font mb-2 text-lg font-bold text-white">VISIA</h3>
+                        <a href="https://visia.edu.vn" target="_blank" rel="noopener noreferrer"
+                            class="text-xs text-green-500 hover:underline">visia.edu.vn</a>
+                        <p class="mt-5 text-xs font-light leading-relaxed text-slate-400">Vườn ươm doanh nghiệp tác động
+                            được hỗ trợ bởi Đại sứ quán Mỹ, đồng hành chuyển giao kiến thức pháp lý và kết nối thương
+                            mại cho doanh nghiệp Việt.</p>
+                    </article>
+                    <article class="glass-card rounded-xl p-8 transition hover:border-slate-800">
+                        <h3 class="heading-font mb-2 text-lg font-bold text-white">Planet Impact Capital</h3>
+                        <a href="https://planetimpactcapital.com" target="_blank" rel="noopener noreferrer"
+                            class="text-xs text-amber-500 hover:underline">planetimpactcapital.com</a>
+                        <p class="mt-5 text-xs font-light leading-relaxed text-slate-400">Quỹ quản lý đầu tư và phát
+                            triển thị trường, kết nối vốn hỗ trợ các doanh nghiệp SME mở rộng và định vị vững chắc tại
+                            thị trường quốc tế.</p>
+                    </article>
+                </div>
+
+
+            </div>
+        </section>
+
+        <section class="border-b border-slate-900/50 bg-slate-950/10 px-4 py-20">
+            <div class="mx-auto max-w-4xl text-center" data-aos="fade-up">
+                <span
+                    class="heading-font mb-4 inline-block rounded-full border border-red-500/10 bg-red-500/5 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-red-500">Lộ
+                    Trình Tăng Trưởng</span>
+                <h2 class="heading-font mb-8 text-3xl font-bold uppercase text-white">Hành Trình Từng Bước Đưa Doanh
+                    Nghiệp Vào Mỹ</h2>
+                <div class="flex flex-col justify-center gap-6 text-left md:flex-row">
+                    <article class="glass-card flex-1 rounded-xl border border-slate-900 p-6">
+                        <span
+                            class="mb-4 inline-block rounded border border-red-900/30 bg-red-950/50 px-2.5 py-1 text-xs font-bold uppercase text-red-400">Pha
+                            1: Chuẩn bị</span>
+                        <h3 class="heading-font mb-2 text-base font-bold text-white">Huấn luyện & Chuẩn bị (3 tháng)
+                        </h3>
+                        <p class="text-xs font-light leading-relaxed text-slate-400">Doanh nghiệp xây dựng nền tảng tư
+                            duy thâm nhập Mỹ, làm chủ dữ liệu và nghiên cứu thị trường.</p>
+                    </article>
+                    <article class="glass-card flex-1 rounded-xl border border-slate-900 p-6">
+                        <span
+                            class="mb-4 inline-block rounded border border-blue-900/30 bg-blue-950/50 px-2.5 py-1 text-xs font-bold uppercase text-blue-400">Pha
+                            2: Thâm nhập</span>
+                        <h3 class="heading-font mb-2 text-base font-bold text-white">Thâm nhập Thị trường (3-6 tháng)
+                        </h3>
+                        <p class="text-xs font-light leading-relaxed text-slate-400">Thử nghiệm outbound, trực tiếp tiếp
+                            cận tập buyer nhỏ để kiểm tra nhu cầu và tối ưu chi phí.</p>
+                    </article>
+                    <article class="glass-card flex-1 rounded-xl border border-slate-900 p-6">
+                        <span
+                            class="mb-4 inline-block rounded border border-amber-900/30 bg-amber-950/50 px-2.5 py-1 text-xs font-bold uppercase text-amber-500">Pha
+                            3: Scale</span>
+                        <h3 class="heading-font mb-2 text-base font-bold text-white">Mở rộng & Scale Bán hàng</h3>
+                        <p class="text-xs font-light leading-relaxed text-slate-400">Đẩy mạnh doanh số, tích hợp đại
+                            diện pháp lý và văn phòng tại Mỹ để vận hành quy mô lớn bền vững.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="border-b border-slate-900/50 bg-slate-950/20 px-4 py-24">
+            <div class="mx-auto max-w-3xl">
+                <div class="mb-16 text-center" data-aos="fade-up">
+                    <span
+                        class="heading-font mb-4 inline-block rounded-full border border-red-500/10 bg-red-500/5 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-red-500">Giải
+                        Đáp Thắc Mắc</span>
+                    <h2 class="heading-font mb-4 text-3xl font-bold uppercase text-white">Câu Hỏi Thường Gặp</h2>
+                    <p class="text-sm font-light text-gray-400">Những giải đáp chi tiết giúp doanh nghiệp hiểu rõ hơn
+                        cách hệ thống vận hành.</p>
+                </div>
+
+                <div class="space-y-4" data-aos="fade-up">
+                    <article class="faq-item glass-card overflow-hidden rounded-lg border border-slate-900">
+                        <button type="button"
+                            class="faq-trigger flex w-full items-center justify-between gap-4 p-5 text-left text-white transition-colors hover:bg-slate-900/55">
+                            <span class="heading-font text-sm font-semibold md:text-base">Tôi chưa có tiếng Anh hoặc đội
+                                ngũ sales quốc tế có sử dụng được không?</span>
+                            <span class="faq-icon shrink-0 text-red-500">+</span>
+                        </button>
+                        <div
+                            class="faq-panel hidden border-t border-slate-900 bg-slate-950/30 p-5 text-xs font-light leading-relaxed text-slate-400 md:text-sm">
+                            Hoàn toàn được. AGOS hỗ trợ biên dịch và soạn email B2B chuẩn văn phong Mỹ. Với mô hình
+                            Broker Sale, Ready2US còn có thể đồng hành trực tiếp trong quá trình đàm phán với buyer.
+                        </div>
+                    </article>
+
+                    <article class="faq-item glass-card overflow-hidden rounded-lg border border-slate-900">
+                        <button type="button"
+                            class="faq-trigger flex w-full items-center justify-between gap-4 p-5 text-left text-white transition-colors hover:bg-slate-900/55">
+                            <span class="heading-font text-sm font-semibold md:text-base">Dữ liệu buyer được lấy từ
+                                nguồn nào? Có đảm bảo chính xác không?</span>
+                            <span class="faq-icon shrink-0 text-red-500">+</span>
+                        </button>
+                        <div
+                            class="faq-panel hidden border-t border-slate-900 bg-slate-950/30 p-5 text-xs font-light leading-relaxed text-slate-400 md:text-sm">
+                            Dữ liệu được trích xuất từ cổng tích hợp dữ liệu xuất nhập khẩu toàn cầu và bộ lọc outbound
+                            radar. Email và thông tin liên hệ được xác minh trước khi chạy chiến dịch để giảm rủi ro
+                            bounce và bảo vệ uy tín domain.
+                        </div>
+                    </article>
+
+                    <article class="faq-item glass-card overflow-hidden rounded-lg border border-slate-900">
+                        <button type="button"
+                            class="faq-trigger flex w-full items-center justify-between gap-4 p-5 text-left text-white transition-colors hover:bg-slate-900/55">
+                            <span class="heading-font text-sm font-semibold md:text-base">Gói Chuyển giao khác gì so với
+                                bản quyền Pro?</span>
+                            <span class="faq-icon shrink-0 text-red-500">+</span>
+                        </button>
+                        <div
+                            class="faq-panel hidden border-t border-slate-900 bg-slate-950/30 p-5 text-xs font-light leading-relaxed text-slate-400 md:text-sm">
+                            Bản quyền Pro là gói thuê bao phần mềm tự vận hành định kỳ. Gói Chuyển giao là mô hình sở
+                            hữu 100% mã nguồn và quy trình, triển khai trên hạ tầng riêng của doanh nghiệp, không phụ
+                            thuộc SaaS hàng năm.
+                        </div>
+                    </article>
+
+                    <article class="faq-item glass-card overflow-hidden rounded-lg border border-slate-900">
+                        <button type="button"
+                            class="faq-trigger flex w-full items-center justify-between gap-4 p-5 text-left text-white transition-colors hover:bg-slate-900/55">
+                            <span class="heading-font text-sm font-semibold md:text-base">Mất bao lâu để hệ thống bắt
+                                đầu có phản hồi từ buyer quốc tế?</span>
+                            <span class="faq-icon shrink-0 text-red-500">+</span>
+                        </button>
+                        <div
+                            class="faq-panel hidden border-t border-slate-900 bg-slate-950/30 p-5 text-xs font-light leading-relaxed text-slate-400 md:text-sm">
+                            Thông thường sau giai đoạn làm ấm hạ tầng email, phản hồi đầu tiên bắt đầu xuất hiện từ tuần
+                            thứ 3 đến tuần thứ 6, tùy chất lượng sản phẩm, dữ liệu và lợi thế cạnh tranh của doanh
+                            nghiệp.
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        
+    </main>
+
+    <footer class="border-t border-slate-900 bg-slate-950 px-4 py-16 text-white">
+        <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 md:flex-row">
+            <div class="text-center md:text-left">
+                <h3 class="heading-font mb-3 text-2xl font-bold tracking-wider">READY2US</h3>
+                <p class="max-w-sm text-xs font-light text-gray-400">Hệ thống dữ liệu thương mại quốc tế và tự động hóa
+                    Global Sale. Đồng hành cùng doanh nghiệp Việt vươn ra biển lớn.</p>
+            </div>
+            <div class="space-y-2 text-center md:text-right">
+                <div class="text-sm font-medium text-gray-400">Hỗ trợ thông tin Workshop</div>
+                <div class="font-mono text-2xl font-black text-white">+84 981 270 222</div>
+                <div class="mt-4 text-xs text-slate-600">&copy; 2026 Ready2US. Bảo lưu mọi quyền.</div>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scroll-to-top" type="button"
+        class="invisible fixed bottom-8 right-8 z-40 rounded-full bg-red-600 p-3 text-white opacity-0 shadow-lg transition-all hover:scale-110 hover:bg-red-700"
+        aria-label="Lên đầu trang">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m18 15-6-6-6 6"></path>
+        </svg>
+    </button>
+
+    <div id="registration-modal"
+        class="hidden fixed inset-0 z-50 items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+        <div
+            class="relative flex w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-slate-900 bg-slate-950 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-slate-900 bg-slate-950 p-6 text-white">
+                <div>
+                    <h3 class="heading-font text-xl font-bold">Đăng Ký Giải Pháp AGOS</h3>
+                    <p class="mt-1 text-xs text-slate-400">Đồng hành cùng Ready2US & VISIA</p>
+                </div>
+                <button type="button" id="modal-close" class="text-slate-400 transition-colors hover:text-white"
+                    aria-label="Đóng form">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18 18 6M6 6l12 12">
+                        </path>
+                    </svg>
+                </button>
+            </div>
+
+            <div id="modal-success" class="hidden p-8 text-center">
+                <div
+                    class="mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-red-500/20 bg-red-950/60 text-red-500 mx-auto">
+                    ✓</div>
+                <h4 class="heading-font mb-2 text-xl font-bold text-white">Đăng ký thành công!</h4>
+                <p class="mx-auto mb-6 max-w-sm text-xs text-slate-400">Hệ thống đang chuyển hướng tới bước tiếp theo
+                    trong lộ trình thâm nhập Mỹ...</p>
+            </div>
+
+            <form id="lead-form" class="space-y-4 p-6 text-left">
+                <div>
+                    <label for="lead-full-name"
+                        class="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-400">Họ và tên
+                        *</label>
+                    <input id="lead-full-name" name="fullName" type="text" required autocomplete="name"
+                        placeholder="Ví dụ: Nguyễn Văn A"
+                        class="w-full rounded-lg border border-slate-800 bg-slate-900 p-2.5 text-sm text-white outline-none focus:ring-2 focus:ring-red-500">
+                </div>
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div>
+                        <label for="lead-email"
+                            class="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-400">Email doanh
+                            nghiệp *</label>
+                        <input id="lead-email" name="email" type="email" required autocomplete="email"
+                            placeholder="admin@company.com"
+                            class="w-full rounded-lg border border-slate-800 bg-slate-900 p-2.5 text-sm text-white outline-none focus:ring-2 focus:ring-red-500">
+                    </div>
+                    <div>
+                        <label for="lead-phone"
+                            class="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-400">Số điện
+                            thoại / Zalo *</label>
+                        <input id="lead-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel"
+                            placeholder="Ví dụ: 0981xxxxxx"
+                            class="w-full rounded-lg border border-slate-800 bg-slate-900 p-2.5 text-sm text-white outline-none focus:ring-2 focus:ring-red-500">
+                    </div>
+                </div>
+                <div>
+                    <label for="lead-company-name"
+                        class="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-400">Tên Doanh
+                        Nghiệp *</label>
+                    <input id="lead-company-name" name="companyName" type="text" required autocomplete="organization"
+                        placeholder="Ví dụ: Công ty TNHH Xuất Nhập Khẩu A"
+                        class="w-full rounded-lg border border-slate-800 bg-slate-900 p-2.5 text-sm text-white outline-none focus:ring-2 focus:ring-red-500">
+                </div>
+                <div>
+                    <label for="lead-package-interest"
+                        class="mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-400">Gói dịch vụ
+                        quan tâm</label>
+                    <select id="lead-package-interest" name="packageInterest"
+                        class="w-full rounded-lg border border-slate-800 bg-slate-900 p-2.5 text-sm text-slate-300 outline-none focus:ring-2 focus:ring-red-500">
+                        <option value="Broker Sale (Ủy thác)">Broker Sale (Ủy thác) - Phí ban đầu 0đ</option>
+                        <option value="AGOS Pro (Pre-sale)">AGOS Pro (Bản Quyền) - 1.990.000đ/tháng</option>
+                        <option value="Chuyển Giao Trọn Gói (Enterprise)">Chuyển Giao Hệ Điều Hành - Báo giá riêng
+                        </option>
+                    </select>
+                </div>
+                <div id="lead-error"
+                    class="hidden rounded-lg border border-red-900/20 bg-red-950/20 p-3 text-xs text-red-400">
+                    ⚠️ Đã xảy ra lỗi khi gửi. Vui lòng kiểm tra mạng hoặc thử lại sau.
+                </div>
+                <button id="lead-submit" type="submit"
+                    class="w-full rounded-lg bg-red-600 py-3.5 text-center text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-red-900/10 transition-all hover:bg-red-700">
+                    Gửi Đăng Ký Trải Nghiệm
+                </button>
+            </form>
+
+            <form id="checkout-form" class="hidden max-h-[75vh] space-y-4 overflow-y-auto p-6 text-left">
+                <div class="rounded-xl border border-red-900/30 bg-red-950/20 p-3 text-center">
+                    <p class="mb-0.5 text-xs text-slate-500">Thời gian thanh toán còn lại</p>
+                    <p id="checkout-timer" class="font-mono text-2xl font-black tracking-wider text-red-500">15:00</p>
+                </div>
+
+                <div
+                    class="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-900/50 p-4 text-white">
+                    <span class="text-xs font-medium uppercase tracking-wide text-slate-400">Số tiền pre-sale (AGOS Pro
+                        12 Tháng)</span>
+                    <span class="font-mono text-2xl font-black text-red-500">23.880.000đ</span>
+                </div>
+
+                <div class="grid grid-cols-1 items-center gap-4 sm:grid-cols-2">
+                    <div
+                        class="flex flex-col items-center justify-center rounded-xl border border-slate-900 bg-slate-950 p-3">
+                        <p class="mb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">MÃ QR QUÉT NHANH
+                        </p>
+                        <img id="checkout-qr-image" src="" alt="QR Code Payment"
+                            class="h-36 w-36 rounded-lg border border-slate-200 bg-white p-1.5 object-contain shadow-sm">
+                        <p class="mt-1.5 text-[9px] text-slate-500">Mở app ngân hàng quét QR</p>
+                    </div>
+
+                    <div class="space-y-2 text-xs">
+                        <p class="mb-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-500">Thông tin chuyển
+                            khoản</p>
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between border-b border-slate-900 pb-1">
+                                <span class="text-slate-400">Ngân hàng</span>
+                                <span class="font-semibold text-white">Techcombank</span>
+                            </div>
+                            <div class="flex items-center justify-between border-b border-slate-900 pb-1">
+                                <span class="text-slate-400">Số tài khoản</span>
+                                <div class="flex items-center gap-1">
+                                    <span class="font-mono font-semibold text-white">7999357999</span>
+                                    <button type="button"
+                                        class="copy-trigger rounded border border-slate-800 bg-slate-900 px-1 py-0.5 text-[9px] text-slate-400 hover:bg-slate-800"
+                                        data-copy-value="7999357999">Copy</button>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between border-b border-slate-900 pb-1">
+                                <span class="text-slate-400">Nội dung CK</span>
+                                <div class="flex items-center gap-1">
+                                    <span id="checkout-tx-code" class="font-mono font-bold text-red-500">AGOS0000</span>
+                                    <button type="button" id="copy-tx-code"
+                                        class="rounded border border-slate-800 bg-slate-900 px-1 py-0.5 text-[9px] text-slate-400 hover:bg-slate-800">Copy</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="flex items-start gap-2 rounded-xl border border-red-900/20 bg-red-950/20 p-3 text-[11px] leading-relaxed text-red-400">
+                    <span class="shrink-0 text-red-500">!</span>
+                    <span>Lưu ý: vui lòng chuyển đúng nội dung <strong id="checkout-tx-note">AGOS0000</strong> để hệ
+                        thống đối khớp tự động kích hoạt tài khoản ngay.</span>
+                </div>
+
+                <div class="space-y-3 border-t border-slate-900 pt-2.5">
+                    <div class="flex items-start gap-2">
+                        <input id="checkout-paid" type="checkbox" required
+                            class="mt-0.5 h-4 w-4 cursor-pointer rounded border-slate-800 bg-slate-900 text-red-600 focus:ring-red-500">
+                        <label for="checkout-paid"
+                            class="cursor-pointer select-none text-xs leading-tight text-slate-400">Tôi xác nhận đã thực
+                            hiện chuyển khoản thành công số tiền 23.880.000đ.</label>
+                    </div>
+
+                    <div>
+                        <input id="checkout-receipt-file" type="file" accept="image/*" class="hidden">
+                        <div class="flex flex-col gap-2 sm:flex-row">
+                            <button id="checkout-upload-button" type="button"
+                                class="flex-1 rounded-lg border border-slate-800 bg-slate-900 px-3 py-2 text-xs font-semibold text-slate-300 shadow-sm transition-colors hover:bg-slate-800">
+                                📸 Đính kèm ảnh biên lai
+                            </button>
+                            <button id="checkout-submit" type="submit"
+                                class="flex-1 rounded-lg bg-red-600 px-3 py-2 text-xs font-bold text-white shadow-md shadow-red-900/10 transition-all hover:bg-red-700">
+                                👉 Tôi đã thanh toán
+                            </button>
+                        </div>
+                        <p id="checkout-receipt-label"
+                            class="hidden mt-2 rounded border border-green-900/20 bg-green-950/20 px-2.5 py-1 text-[10px] font-mono text-green-400">
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pt-1 text-center">
+                    <button id="checkout-back" type="button"
+                        class="text-xs text-slate-500 transition-colors hover:text-slate-300 hover:underline">
+                        Quay lại chỉnh sửa thông tin
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../global-sale.js" defer></script>
+</body>
+
+</html>

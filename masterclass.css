@@ -1,0 +1,6 @@
+body { font-family: 'Be Vietnam Pro', sans-serif; }
+    .gradient-hero { background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%); }
+    .card-glow { box-shadow: 0 0 40px rgba(220,38,38,0.15); }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .week-line::before { content:''; position:absolute; left:1.75rem; top:3.5rem; bottom:-1rem; width:2px; background:linear-gradient(to bottom,#dc2626,transparent); }

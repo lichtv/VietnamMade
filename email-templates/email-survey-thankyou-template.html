@@ -1,0 +1,336 @@
+<!--
+  BỘ EMAIL TEMPLATE CHUẨN - READY2US & VIETNAMMADE
+  ================================================
+  Mục đích: Gửi tự động cho khách hàng sau khi hoàn thành CTA khảo sát (Survey).
+  Tương thích: Outlook (2007+), Gmail, Yahoo, Apple Mail, di động và desktop.
+  
+  HƯỚNG DẪN TÍCH HỢP HỆ THỐNG GỬI MAIL (CRM):
+  1. Tên Khách Hàng: Đang dùng biến {{contact.first_name|default:"Anh/Chị"}}.
+     - Đối với FluentCRM (WordPress): Giữ nguyên hoặc đổi thành {{contact.first_name}}
+     - Đối với ActiveCampaign: Đổi thành %FIRSTNAME%
+     - Đối với Mailchimp: Đổi thành *|FNAME|*
+  2. Đường link Hủy Đăng Ký (Unsubscribe): Đang dùng {{unsubscribe_url}}.
+     - FluentCRM: {{subscription.unsubscribe_url}}
+     - ActiveCampaign: %UNSUBSCRIBELINK%
+     - Mailchimp: *|UNSUB|*
+  3. Đường link Tải Cẩm Nang: Thay thế href bằng link Google Drive/public asset thực tế của cẩm nang.
+  4. Đường link Assessment: Thay thế href="https://ready2us.com/survey.html" bằng link thực tế của bạn.
+-->
+<!DOCTYPE html
+  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="vi">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cẩm nang "Đưa sản phẩm Việt vào Mỹ 2026" của bạn đã sẵn sàng</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+  <style type="text/css">
+    /* Reset & Khắc phục lỗi hiển thị trên các email client */
+    body,
+    table,
+    td,
+    a {
+      -webkit-text-size-adjust: 100%;
+      -ms-text-size-adjust: 100%;
+    }
+
+    table,
+    td {
+      mso-table-lspace: 0pt;
+      mso-table-rspace: 0pt;
+    }
+
+    img {
+      -ms-interpolation-mode: bicubic;
+      border: 0;
+      height: auto;
+      line-height: 100%;
+      outline: none;
+      text-decoration: none;
+    }
+
+    table {
+      border-collapse: collapse !important;
+    }
+
+    body {
+      height: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      width: 100% !important;
+    }
+
+    /* iOS Blue Links Fix */
+    a[x-apple-data-detectors] {
+      color: inherit !important;
+      text-decoration: none !important;
+      font-size: inherit !important;
+      font-family: inherit !important;
+      font-weight: inherit !important;
+      line-height: inherit !important;
+    }
+
+    /* Giao diện đáp ứng (Responsive) */
+    @media screen and (max-width: 600px) {
+      .email-container {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+
+      .mobile-padding {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+      }
+
+      .hero-title {
+        font-size: 24px !important;
+        line-height: 1.3 !important;
+      }
+
+      .button-wrapper {
+        width: 100% !important;
+        display: block !important;
+      }
+
+      .mobile-center {
+        text-align: center !important;
+      }
+    }
+  </style>
+</head>
+
+<body
+  style="background-color: #f1f5f9; font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0;">
+
+  <!-- Preheader text (Hiển thị dưới dạng preview trong hộp thư đến) -->
+  <div style="display: none; max-height: 0px; overflow: hidden;">
+    Cẩm nang hành trình đưa sản phẩm Việt vươn tầm thế giới của bạn đã sẵn sàng tải xuống. Hãy hoàn tất survey chuẩn bị
+    tư vấn ngay.
+  </div>
+  <!-- Khoảng trắng chống tràn preheader -->
+  <div style="display: none; max-height: 0px; overflow: hidden;">
+    &zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;
+  </div>
+
+  <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+    <tr>
+      <td align="center" style="background-color: #f1f5f9; padding: 40px 10px;">
+
+        <!-- Bảng chứa nội dung Email chính (Rộng 600px) -->
+        <table border="0" cellpadding="0" cellspacing="0" width="600" class="email-container"
+          style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03); overflow: hidden; max-width: 600px;"
+          role="presentation">
+
+          <!-- HEADER: BRANDING LOGO -->
+          <tr>
+            <td align="center" style="background-color: #0f172a; padding: 24px 40px; border-bottom: 3px solid #dc2626;"
+              class="mobile-padding">
+              <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                <tr>
+                  <td align="center">
+                    <a href="https://ready2us.com" target="_blank" style="text-decoration: none;">
+                      <span
+                        style="font-family: 'Be Vietnam Pro', sans-serif; font-size: 24px; font-weight: 900; color: #ffffff; letter-spacing: -0.5px;">
+                        Vietnam<span style="color: #dc2626;">Made</span>
+                        <span
+                          style="font-weight: 300; font-size: 18px; color: #94a3b8; margin-left: 8px; border-left: 1px solid #334155; padding-left: 10px;">Ready2US</span>
+                      </span>
+                    </a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- MAIN HERO / THANK YOU SECTION -->
+          <tr>
+            <td style="padding: 40px 40px 24px 40px; background-color: #ffffff;" class="mobile-padding">
+              <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+
+                <!-- Kính chào khách hàng -->
+                <tr>
+                  <td style="font-size: 16px; line-height: 1.6; color: #334155; padding-bottom: 16px;">
+                    Xin chào <strong style="color: #0f172a;">{{contact.first_name|default:"Anh/Chị"}}</strong>,
+                  </td>
+                </tr>
+
+                <!-- Tiêu đề cẩm nang sẵn sàng -->
+                <tr>
+                  <td style="padding-bottom: 20px;">
+                    <h1 class="hero-title"
+                      style="font-size: 28px; line-height: 1.3; font-weight: 800; color: #0f172a; margin: 0; letter-spacing: -0.5px;">
+                      Cẩm nang <span style="color: #dc2626;">"Đưa sản phẩm Việt vào Mỹ 2026"</span> của bạn đã sẵn sàng!
+                    </h1>
+                  </td>
+                </tr>
+
+                <!-- Mô tả ngắn -->
+                <tr>
+                  <td style="font-size: 15px; line-height: 1.6; color: #475569; padding-bottom: 28px;">
+                    Cảm ơn bạn đã dành thời gian điền form khảo sát. Cuốn cẩm nang thực chiến này được biên soạn nhằm
+                    trang bị cho bạn chiếc "la bàn cảm biến" để đọc vị thị trường Mỹ và luật chơi phòng vệ thương mại
+                    mới nhất năm 2026.
+                  </td>
+                </tr>
+
+                <!-- Nút Tải Cẩm Nang Ngay (CTA 1) -->
+                <tr>
+                  <td align="left" style="padding-bottom: 40px;">
+                    <!-- Bảng nút bấm chống lỗi hiển thị trên Outlook -->
+                    <table border="0" cellpadding="0" cellspacing="0" class="button-wrapper" role="presentation">
+                      <tr>
+                        <td align="center"
+                          style="background-color: #dc2626; border-radius: 8px; box-shadow: 0 4px 6px -1px rgba(220, 38, 38, 0.2);"
+                          bgcolor="#dc2626">
+                          <a href="https://drive.google.com/file/d/1Bp-7p7I1zXCz3G_pYexxuLzm8DatXFUW/view?usp=sharing&email={{contact.email}}"
+                            target="_blank"
+                            style="display: inline-block; padding: 16px 32px; font-family: 'Be Vietnam Pro', Helvetica, Arial, sans-serif; font-size: 16px; font-weight: 700; color: #ffffff; text-decoration: none; border-radius: 8px; text-transform: uppercase; letter-spacing: 0.5px;">
+                            Tải cẩm nang ngay &rarr;
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+
+              </table>
+            </td>
+          </tr>
+
+          <!-- NEXT STEP SECTION: ASSESSMENT CHALLENGE -->
+          <tr>
+            <td style="padding: 0px 40px; background-color: #ffffff;" class="mobile-padding">
+              <table border="0" cellpadding="0" cellspacing="0" width="100%"
+                style="background-color: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px;" role="presentation">
+                <tr>
+                  <td style="padding: 28px;">
+                    <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+
+                      <!-- Tiêu đề bước tiếp theo -->
+                      <tr>
+                        <td style="padding-bottom: 12px;">
+                          <table border="0" cellpadding="0" cellspacing="0" role="presentation">
+                            <tr>
+                              <td style="background-color: #fee2e2; border-radius: 4px; padding: 4px 8px;">
+                                <span
+                                  style="font-size: 11px; font-weight: 800; color: #dc2626; text-transform: uppercase; letter-spacing: 1px;">Bước
+                                  tiếp theo</span>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+
+                      <!-- Mô tả bài test sẵn sàng -->
+                      <tr>
+                        <td style="font-size: 15px; line-height: 1.6; color: #334155; padding-bottom: 20px;">
+                          Để đội ngũ tư vấn hiểu rõ hơn về doanh nghiệp trước bước Global Sale tiếp theo, anh/chị nên
+                          hoàn tất survey chuẩn bị tư vấn ngay sau khi tải cẩm nang.
+                        </td>
+                      </tr>
+
+                      <!-- Nút Hoàn tất survey chuẩn bị tư vấn (CTA 2) -->
+                      <tr>
+                        <td align="left">
+                          <table border="0" cellpadding="0" cellspacing="0" class="button-wrapper" role="presentation">
+                            <tr>
+                              <td align="center" style="background-color: #0f172a; border-radius: 8px;"
+                                bgcolor="#0f172a">
+                                <a href="https://ready2us.com/survey.html?utm_source=email&utm_medium=email_marketing&utm_campaign=survey_thankyou&utm_content=btn_survey&email={{contact.email}}"
+                                  target="_blank"
+                                  style="display: inline-block; padding: 12px 24px; font-family: 'Be Vietnam Pro', Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 700; color: #ffffff; text-decoration: none; border-radius: 8px;">
+                                  Hoàn tất survey chuẩn bị tư vấn
+                                </a>
+                              </td>
+                            </tr>
+                          </table>
+                        </td>
+                      </tr>
+
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- PROGRAM PROMO: MASTERCLASS -->
+          <tr>
+            <td style="padding: 40px 40px; background-color: #ffffff;" class="mobile-padding">
+              <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                <tr>
+                  <td style="border-top: 1px solid #f1f5f9; padding-top: 32px;">
+                    <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                      <tr>
+                        <td style="font-size: 14px; line-height: 1.6; color: #64748b;">
+                          Hoặc nếu bạn muốn tự xây dựng hệ thống Go-to-Market chuẩn thị trường Mỹ dưới sự dẫn dắt 1:1 từ
+                          chuyên gia với lộ trình 8 tuần, tìm hiểu ngay chương trình:
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="padding-top: 16px;">
+                          <a href="https://ready2us.com/masterclass.html?utm_source=email&utm_medium=email_marketing&utm_campaign=survey_thankyou&utm_content=link_masterclass&email={{contact.email}}"
+                            target="_blank"
+                            style="font-size: 15px; font-weight: 700; color: #dc2626; text-decoration: none; display: inline-block;">
+                            Chương trình Ready2US Masterclass Challenge &rarr;
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- FOOTER SECTION -->
+          <tr>
+            <td style="background-color: #0f172a; padding: 40px; color: #94a3b8; font-size: 12px; line-height: 1.6;"
+              class="mobile-padding">
+              <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                <tr>
+                  <td align="center" style="padding-bottom: 24px;">
+                    <span
+                      style="font-family: 'Be Vietnam Pro', sans-serif; font-size: 18px; font-weight: 900; color: #ffffff;">
+                      Vietnam<span style="color: #dc2626;">Made</span>
+                    </span>
+                    <div style="font-size: 11px; color: #64748b; margin-top: 4px; letter-spacing: 0.5px;">READY2US
+                      GLOBAL GTM HUB</div>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center"
+                    style="color: #64748b; border-top: 1px solid #1e293b; padding-top: 24px; font-size: 11px;">
+                    Thư này được gửi đến bạn vì bạn đã đăng ký nhận tài liệu từ VietnamMade / Ready2US.<br />
+
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding-top: 16px;">
+                    <a href="{{unsubscribe_url}}" target="_blank"
+                      style="color: #94a3b8; text-decoration: underline;">Hủy đăng ký nhận tin</a>
+                    <span style="color: #475569; margin: 0 8px;">&bull;</span>
+                    <a href="{{view_in_browser_url}}" target="_blank"
+                      style="color: #94a3b8; text-decoration: underline;">Xem trên trình duyệt</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding-top: 24px; color: #475569; font-size: 10px;">
+                    &copy; 2026 VietnamMade & Ready2US. Bảo lưu mọi quyền.
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+  </table>
+
+</body>
+
+</html>

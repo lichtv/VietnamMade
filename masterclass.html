@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Ready2US Masterclass Challenge — Tự xây dựng hệ thống Go-to-Market thị trường Mỹ | Ready2US</title>
+  <meta name="description"
+    content="Ready2US Masterclass Challenge: Lộ trình thực chiến giúp doanh nghiệp Việt tự xây dựng hệ thống Go-to-Market và làm chủ thị trường Mỹ với chi phí tối ưu.">
+  <meta property="og:title" content="Ready2US Masterclass Challenge — Làm chủ thị trường Mỹ">
+  <meta property="og:description"
+    content="Lộ trình thực chiến 8 tuần: Từ Zero đến hệ thống bán hàng quốc tế hoàn chỉnh. Dành cho doanh nghiệp Việt chưa sẵn sàng đầu tư lớn.">
+  <meta property="og:image" content="https://ready2us.com/images/hero-option-1.png">
+  <meta property="og:url" content="https://ready2us.com/masterclass.html">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='25' fill='%23dc2626'/%3E%3Ctext x='50' y='72' font-family='Arial' font-size='65' font-weight='bold' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="site-tailwind.css">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="masterclass.css">
+</head>
+
+<body class="bg-gray-950 text-white">
+
+  <!-- TOP BAR -->
+  <div class="bg-red-700 text-white py-2 text-xs text-center font-semibold tracking-widest uppercase">
+    🔥 Ready2US Masterclass Challenge — Dành cho doanh nghiệp chưa sẵn sàng đầu tư lớn
+  </div>
+
+  <!-- HEADER -->
+  <header class="bg-gray-900/80 backdrop-blur-md sticky top-0 z-50 border-b border-white/5">
+    <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="/" class="text-2xl font-black">Vietnam<span class="text-red-500">Made</span></a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-300">
+        <a href="#overview" class="hover:text-white transition-colors">Tổng quan</a>
+        <a href="#curriculum" class="hover:text-white transition-colors">Nội dung</a>
+        <a href="#pricing" class="hover:text-white transition-colors">Học phí</a>
+      </nav>
+      <a href="#pricing"
+        class="bg-red-600 text-white font-bold py-2 px-5 rounded-full text-sm hover:bg-red-500 transition-all">
+        Đăng ký ngay →
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="overview" class="gradient-hero py-24 md:py-32 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10"
+        style="background-image:radial-gradient(circle at 20% 50%, #dc2626 0%, transparent 50%), radial-gradient(circle at 80% 20%, #7c3aed 0%, transparent 50%);">
+      </div>
+      <div class="container mx-auto px-6 text-center relative z-10">
+        <div
+          class="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/30 text-red-300 rounded-full px-4 py-1.5 text-xs font-bold uppercase tracking-widest mb-6">
+          ⚡ Ready2US Challenge — Cohort 2026
+        </div>
+        <h1 class="text-4xl md:text-6xl lg:text-7xl font-black leading-tight mb-6">
+          Tự xây dựng hệ thống<br>
+          <span class="text-red-500">Go-to-Market</span> thị trường Mỹ
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-300 max-w-3xl mx-auto mb-4 font-light">
+          Lộ trình thực chiến <strong class="text-white">8 tuần</strong> — Từ bản kế hoạch đến hệ thống bán hàng quốc tế
+          hoàn chỉnh, với chi phí tối ưu nhất.
+        </p>
+        <p class="text-gray-400 max-w-2xl mx-auto mb-10 text-sm">
+          Dành cho doanh nghiệp Việt chưa sẵn sàng đầu tư lớn nhưng muốn <strong class="text-white">bắt đầu đúng
+            hướng</strong> ngay hôm nay.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#pricing"
+            class="bg-red-600 text-white font-black py-4 px-10 rounded-full text-lg hover:bg-red-500 transition-all shadow-2xl hover:scale-105">
+            Xem học phí & Đăng ký
+          </a>
+          <a href="#curriculum"
+            class="bg-white/10 backdrop-blur-md text-white font-bold py-4 px-10 rounded-full text-lg hover:bg-white/20 transition-all border border-white/20">
+            Xem nội dung chi tiết
+          </a>
+        </div>
+        <!-- Stats -->
+        <div class="grid grid-cols-3 gap-6 max-w-xl mx-auto mt-16 pt-12 border-t border-white/10">
+          <div>
+            <div class="text-3xl font-black text-red-500">8</div>
+            <div class="text-xs text-gray-400 uppercase tracking-widest mt-1">Tuần học</div>
+          </div>
+          <div>
+            <div class="text-3xl font-black text-red-500">24+</div>
+            <div class="text-xs text-gray-400 uppercase tracking-widest mt-1">Bài giảng</div>
+          </div>
+          <div>
+            <div class="text-3xl font-black text-red-500">1:1</div>
+            <div class="text-xs text-gray-400 uppercase tracking-widest mt-1">Mentoring</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOR WHOM -->
+    <section class="py-20 bg-gray-900">
+      <div class="container mx-auto px-6 max-w-5xl">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-black">Masterclass này <span class="text-red-500">dành cho bạn</span>
+            nếu...</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="flex items-start gap-4 bg-gray-800/50 p-6 rounded-2xl border border-white/5">
+            <span class="text-2xl flex-shrink-0">✅</span>
+            <p class="text-gray-300">Bạn có sản phẩm tiềm năng nhưng <strong class="text-white">chưa biết bắt đầu từ
+                đâu</strong> khi muốn vào thị trường Mỹ.</p>
+          </div>
+          <div class="flex items-start gap-4 bg-gray-800/50 p-6 rounded-2xl border border-white/5">
+            <span class="text-2xl flex-shrink-0">✅</span>
+            <p class="text-gray-300">Bạn đã đọc tài liệu nhưng cần <strong class="text-white">lộ trình cụ thể và người
+                đồng hành</strong> để thực thi.</p>
+          </div>
+          <div class="flex items-start gap-4 bg-gray-800/50 p-6 rounded-2xl border border-white/5">
+            <span class="text-2xl flex-shrink-0">✅</span>
+            <p class="text-gray-300">Ngân sách còn hạn chế, bạn muốn <strong class="text-white">tự xây dựng nền
+                tảng</strong> trước khi thuê đội ngũ chuyên gia.</p>
+          </div>
+          <div class="flex items-start gap-4 bg-gray-800/50 p-6 rounded-2xl border border-white/5">
+            <span class="text-2xl flex-shrink-0">✅</span>
+            <p class="text-gray-300">Bạn muốn học từ <strong class="text-white">người đã thực sự làm được</strong>,
+              không phải lý thuyết suông.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CURRICULUM -->
+    <section id="curriculum" class="py-20 bg-gray-950">
+      <div class="container mx-auto px-6 max-w-4xl">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-black">Lộ trình <span class="text-red-500">8 tuần</span></h2>
+          <p class="text-gray-400 mt-3">Mỗi tuần tập trung vào một kỹ năng cốt lõi — Học xong là làm được ngay.</p>
+        </div>
+        <div class="space-y-4">
+          <!-- Week items -->
+          <div
+            class="flex gap-5 items-start bg-gray-800/40 rounded-2xl p-5 border border-white/5 hover:border-red-500/30 transition-all group">
+            <div
+              class="w-12 h-12 bg-red-600/20 border border-red-500/30 rounded-xl flex items-center justify-center font-black text-red-400 flex-shrink-0 group-hover:bg-red-600 group-hover:text-white transition-all">
+              W1</div>
+            <div>
+              <h3 class="font-bold text-white mb-1">Nghiên cứu thị trường & Định vị sản phẩm</h3>
+              <p class="text-gray-400 text-sm">Xác định phân khúc mục tiêu, phân tích đối thủ và định giá chiến lược cho
+                thị trường Mỹ.</p>
+            </div>
+          </div>
+          <div
+            class="flex gap-5 items-start bg-gray-800/40 rounded-2xl p-5 border border-white/5 hover:border-red-500/30 transition-all group">
+            <div
+              class="w-12 h-12 bg-red-600/20 border border-red-500/30 rounded-xl flex items-center justify-center font-black text-red-400 flex-shrink-0 group-hover:bg-red-600 group-hover:text-white transition-all">
+              W2</div>
+            <div>
+              <h3 class="font-bold text-white mb-1">Kếh hoạch GTM tiếp cận thị trường Mỹ</h3>
+              <p class="text-gray-400 text-sm">Hiểu đúng để không mắc sai lầm đắt tiền ngay từ đầu. Tự biết cách xây
+                dựng một kế hoạch GTM chuẩn thị trường Mỹ</p>
+            </div>
+          </div>
+          <div
+            class="flex gap-5 items-start bg-gray-800/40 rounded-2xl p-5 border border-white/5 hover:border-red-500/30 transition-all group">
+            <div
+              class="w-12 h-12 bg-red-600/20 border border-red-500/30 rounded-xl flex items-center justify-center font-black text-red-400 flex-shrink-0 group-hover:bg-red-600 group-hover:text-white transition-all">
+              W3</div>
+            <div>
+              <h3 class="font-bold text-white mb-1">Xây dựng Bộ nhận diện thương hiệu Quốc tế</h3>
+              <p class="text-gray-400 text-sm">Câu chuyện thương hiệu, hình ảnh sản phẩm và chiến lược đóng gói phù hợp
+                với thị trường Mỹ.</p>
+            </div>
+          </div>
+          <div
+            class="flex gap-5 items-start bg-gray-800/40 rounded-2xl p-5 border border-white/5 hover:border-red-500/30 transition-all group">
+            <div
+              class="w-12 h-12 bg-red-600/20 border border-red-500/30 rounded-xl flex items-center justify-center font-black text-red-400 flex-shrink-0 group-hover:bg-red-600 group-hover:text-white transition-all">
+              W4</div>
+            <div>
+              <h3 class="font-bold text-white mb-1">Kênh phân phối & Kết nối và thẩm định năng lực đối tác Mỹ</h3>
+              <p class="text-gray-400 text-sm">Chọn kênh và đối tác phù hợp với quy mô của bạn, thẩm định năng lực đối
+                tác bằng hệ thống dữ liệu tài chính toàn cầu, phòng chống lừa đảo.</p>
+            </div>
+          </div>
+          <div
+            class="flex gap-5 items-start bg-gray-800/40 rounded-2xl p-5 border border-white/5 hover:border-red-500/30 transition-all group">
+            <div
+              class="w-12 h-12 bg-red-600/20 border border-red-500/30 rounded-xl flex items-center justify-center font-black text-red-400 flex-shrink-0 group-hover:bg-red-600 group-hover:text-white transition-all">
+              W5</div>
+            <div>
+              <h3 class="font-bold text-white mb-1">Sử dụng AI cho Digital Marketing & B2B Lead Generation cho thị
+                trường Mỹ</h3>
+              <p class="text-gray-400 text-sm"> Xây dựng Sale page chuẩn quốc tế, tìm kiếm B2B Lead, Email Marketing,
+                LinkedIn B2B — Tạo dòng khách hàng bền vững tự động.</p>
+            </div>
+          </div>
+          <div
+            class="flex gap-5 items-start bg-gray-800/40 rounded-2xl p-5 border border-white/5 hover:border-red-500/30 transition-all group">
+            <div
+              class="w-12 h-12 bg-red-600/20 border border-red-500/30 rounded-xl flex items-center justify-center font-black text-red-400 flex-shrink-0 group-hover:bg-red-600 group-hover:text-white transition-all">
+              W6</div>
+            <div>
+              <h3 class="font-bold text-white mb-1">Tài chính & Chuỗi cung ứng</h3>
+              <p class="text-gray-400 text-sm">Rà soát và tối ưu cấu trúc tài chính -Bảo vệ dòng tiền trong chuỗi cung
+                ứng.</p>
+            </div>
+          </div>
+          <div
+            class="flex gap-5 items-start bg-gray-800/40 rounded-2xl p-5 border border-white/5 hover:border-red-500/30 transition-all group">
+            <div
+              class="w-12 h-12 bg-red-600/20 border border-red-500/30 rounded-xl flex items-center justify-center font-black text-red-400 flex-shrink-0 group-hover:bg-red-600 group-hover:text-white transition-all">
+              W7</div>
+            <div>
+              <h3 class="font-bold text-white mb-1">Tự động hóa quy trình Sales B2B bằng AI</h3>
+              <p class="text-gray-400 text-sm">Xây dựng CRM, tự động hóa follow-up và quản lý quy trình sale B2B bằng
+                AI.</p>
+            </div>
+          </div>
+          <div class="flex gap-5 items-start bg-gray-800/40 rounded-2xl p-5 border border-red-500/20 group">
+            <div
+              class="w-12 h-12 bg-red-600 rounded-xl flex items-center justify-center font-black text-white flex-shrink-0">
+              W8</div>
+            <div>
+              <h3 class="font-bold text-white mb-1">Tham gia VietnamMade Showcase</h3>
+              <p class="text-gray-400 text-sm">Trình bày kế hoạch Go-to-Market trước chuyên gia để được chọn kết nối
+                trực tiếp với đối tác Mỹ.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="py-20 bg-gray-900">
+      <div class="container mx-auto px-6 max-w-4xl">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl md:text-4xl font-black">Đầu tư <span class="text-red-500">học phí</span></h2>
+          <p class="text-gray-400 mt-3">Đăng ký trong đợt Demo Day để nhận ưu đãi lên đến 60%.</p>
+          <div class="inline-flex items-center gap-2 bg-red-600/20 border border-red-500/30 text-red-400 rounded-full px-4 py-1.5 text-xs font-bold uppercase mt-4">
+            🔥 Giá ưu đãi kết thúc sau:
+          </div>
+
+          <!-- Countdown Timer (Pricing Section) -->
+          <div class="mt-6 flex items-center justify-center gap-3" id="pricing-countdown">
+            <div class="flex flex-col items-center">
+              <div class="bg-gray-800 border border-red-500/30 rounded-xl px-5 py-3 min-w-[64px]">
+                <span id="pc-days" class="text-3xl font-black text-red-500 tabular-nums">02</span>
+              </div>
+              <span class="text-[10px] uppercase tracking-widest text-gray-500 mt-1">Ngày</span>
+            </div>
+            <span class="text-2xl font-black text-red-500/60 mb-4">:</span>
+            <div class="flex flex-col items-center">
+              <div class="bg-gray-800 border border-red-500/30 rounded-xl px-5 py-3 min-w-[64px]">
+                <span id="pc-hours" class="text-3xl font-black text-red-500 tabular-nums">23</span>
+              </div>
+              <span class="text-[10px] uppercase tracking-widest text-gray-500 mt-1">Giờ</span>
+            </div>
+            <span class="text-2xl font-black text-red-500/60 mb-4">:</span>
+            <div class="flex flex-col items-center">
+              <div class="bg-gray-800 border border-red-500/30 rounded-xl px-5 py-3 min-w-[64px]">
+                <span id="pc-minutes" class="text-3xl font-black text-red-500 tabular-nums">59</span>
+              </div>
+              <span class="text-[10px] uppercase tracking-widest text-gray-500 mt-1">Phút</span>
+            </div>
+            <span class="text-2xl font-black text-red-500/60 mb-4">:</span>
+            <div class="flex flex-col items-center">
+              <div class="bg-gray-800 border border-red-500/30 rounded-xl px-5 py-3 min-w-[64px]">
+                <span id="pc-seconds" class="text-3xl font-black text-red-500 tabular-nums">59</span>
+              </div>
+              <span class="text-[10px] uppercase tracking-widest text-gray-500 mt-1">Giây</span>
+            </div>
+          </div>
+          <p class="text-xs text-gray-500 mt-3">⚠️ Sau thời gian này, học phí sẽ trở về <strong class="text-gray-300">giá gốc niêm yết</strong>.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Self-Paced -->
+          <div class="bg-gray-800 rounded-3xl p-8 border border-white/10 relative">
+            <div class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-2">MASTERCLASS CO-OP</div>
+            <div class="text-sm text-gray-500 line-through mb-1">Giá niêm yết: 4.900.000đ</div>
+            <div class="text-4xl font-black mb-2 text-red-500">1.590.000 <span
+                class="text-lg font-normal text-gray-400">đ</span></div>
+            <div class="text-sm text-gray-300 mb-6">Dành cho người bận rộn tự chủ thực thi</div>
+            <ul class="space-y-3 text-sm text-gray-300 mb-8">
+              <li class="flex items-center gap-2"><span class="text-green-400">✓</span> Bản đánh giá năng lực sẵn sàng
+                (Readiness) với thị trường Mỹ</li>
+              <li class="flex items-center gap-2"><span class="text-green-400">✓</span> 8 tuần workshop thực chiến + Bản
+                ghi âm/hình</li>
+              <li class="flex items-center gap-2"><span class="text-green-400">✓</span> Bộ GTM Template & Checklist hành
+                động</li>
+              <li class="flex items-center gap-2"><span class="text-green-400">✓</span> Hỗ trợ cộng đồng học viên</li>
+              <li class="flex items-center gap-2"><span class="text-gray-600">✗</span> <span
+                  class="text-gray-500">Mentoring 1:1 chuyên sâu</span></li>
+            </ul>
+            <a href="#register"
+              class="block text-center bg-white/10 hover:bg-white/20 text-white font-bold py-3 px-6 rounded-xl transition-all border border-white/10">
+              ĐĂNG KÝ BOOTCAMP
+            </a>
+          </div>
+          <!-- Mentored -->
+          <div class="bg-gray-900 rounded-3xl p-8 border-2 border-red-500 relative card-glow">
+            <div
+              class="absolute -top-4 left-1/2 -translate-x-1/2 bg-red-600 text-white text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-wider">
+              ⭐ Khuyên dùng</div>
+            <div class="text-xs font-bold uppercase tracking-widest text-red-400 mb-2">MASTERCLASS + Mentor đồng hành
+            </div>
+            <div class="text-sm text-gray-500 line-through mb-1">Giá niêm yết: 9.900.000đ</div>
+            <div class="text-4xl font-black mb-2 text-red-500">4.590.000 <span
+                class="text-lg font-normal text-gray-400">đ</span></div>
+            <div class="text-sm text-gray-300 mb-6">Cam kết đầu ra chuẩn hóa GTM Plan</div>
+            <ul class="space-y-3 text-sm text-gray-300 mb-8">
+              <li class="flex items-center gap-2"><span class="text-green-400">✓</span> Toàn bộ đặc quyền của gói
+                BOOTCAMP</li>
+              <li class="flex items-center gap-2"><span class="text-green-400">✓</span> **4 buổi Mentoring 1:1** tối ưu
+                quy trình</li>
+              <li class="flex items-center gap-2"><span class="text-green-400">✓</span> Thẩm định và bẻ gãy điểm mù GTM
+                Plan</li>
+              <li class="flex items-center gap-2"><span class="text-green-400">✓</span> Vé trình bày Showcase trước Hội
+                đồng VietnamMade</li>
+              <li class="flex items-center gap-2"><span class="text-green-400">✓</span> Cơ hội kết nối trực tiếp đối tác
+                và Buyer Mỹ</li>
+            </ul>
+            <a href="#register"
+              class="block text-center bg-red-600 hover:bg-red-500 text-white font-black py-3 px-6 rounded-xl transition-all shadow-lg hover:scale-105">
+              ĐĂNG KÝ COHORT NGAY →
+            </a>
+          </div>
+        </div>
+        <!-- Upgrade note -->
+        <div class="mt-8 text-center text-sm text-gray-400 bg-gray-800/50 rounded-2xl p-6 border border-white/5">
+          <p>💡 <strong class="text-green-400">ĐẶT CHƯƠNG TRÌNH RIÊNG THEO NHU CẦU RIÊNG:</strong> Tuỳ theo nhu cầu của
+            DN chúng tôi sẽ xây dựng chương trình Masterclass riêng có chuyên gia đồng hành từ đầu.</p>
+
+          <p>💡 <strong class="text-white">ĐẶC QUYỀN BRIDGE:</strong> Sau khi hoàn thành Masterclass, nếu sếp muốn
+            Ready2US triển khai GIAI ĐOẠN 2 (AGOS Pro / Transfer), học phí Masterclass sẽ được <strong
+              class="text-green-400">khấu trừ 100%</strong> vào phí dịch vụ.</p>
+          <p class="mt-4 text-[10px] font-bold uppercase tracking-widest text-red-500">
+            ✅ Cam kết đồng hành thực chiến — Đồng hành tới khi có kết quả
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTRATION FORM -->
+    <section id="register" class="py-24 bg-gray-950 relative overflow-hidden">
+      <div class="absolute inset-0 opacity-10"
+        style="background-image: radial-gradient(circle at 50% 50%, #dc2626 0%, transparent 70%);"></div>
+      <div class="container mx-auto px-6 max-w-4xl relative z-10">
+        <div class="bg-gray-900 border border-white/10 rounded-[3rem] p-10 md:p-16 shadow-2xl card-glow">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-5xl font-black mb-4 uppercase tracking-tight">Đăng ký <span
+                class="text-red-500">Masterclass</span></h2>
+            <p class="text-gray-400 text-lg font-light">Hoàn tất thông tin để nhận hướng dẫn thanh toán và tài liệu
+              ngay.</p>
+          </div>
+
+          <form id="checkoutForm" onsubmit="handleCheckout(event)" class="space-y-6">
+            <!-- Hidden Fields -->
+            <input type="hidden" name="campaign" value="Masterclass_Registration">
+
+            <div id="step1" class="transition-all duration-500">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="space-y-2">
+                  <label class="text-xs font-bold text-gray-500 uppercase tracking-widest ml-2">Họ và tên</label>
+                  <input type="text" name="fullName" placeholder="Nguyễn Văn A" required
+                    class="w-full bg-gray-800 border border-white/5 text-white rounded-2xl px-6 py-4 focus:outline-none focus:border-red-500 transition shadow-inner">
+                </div>
+                <div class="space-y-2">
+                  <label class="text-xs font-bold text-gray-500 uppercase tracking-widest ml-2">Tên Doanh Nghiệp</label>
+                  <input type="text" name="companyName" placeholder="Vd: Công ty TNHH Xuất Khẩu Việt" required
+                    class="w-full bg-gray-800 border border-white/5 text-white rounded-2xl px-6 py-4 focus:outline-none focus:border-red-500 transition shadow-inner">
+                </div>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                <div class="space-y-2">
+                  <label class="text-xs font-bold text-gray-500 uppercase tracking-widest ml-2">Email công việc</label>
+                  <input type="email" name="email" placeholder="name@company.com" required
+                    class="w-full bg-gray-800 border border-white/5 text-white rounded-2xl px-6 py-4 focus:outline-none focus:border-red-500 transition shadow-inner">
+                </div>
+                <div class="space-y-2">
+                  <label class="text-xs font-bold text-gray-500 uppercase tracking-widest ml-2">Số điện thoại /
+                    Zalo</label>
+                  <input type="tel" name="phone" placeholder="090..." required
+                    class="w-full bg-gray-800 border border-white/5 text-white rounded-2xl px-6 py-4 focus:outline-none focus:border-red-500 transition shadow-inner">
+                </div>
+              </div>
+              <div class="space-y-2 mb-6">
+                <label class="text-xs font-bold text-gray-500 uppercase tracking-widest ml-2">Gói đăng ký</label>
+                <select id="packageSelect" name="package_value" required
+                  class="w-full bg-gray-800 border border-white/5 text-white rounded-2xl px-6 py-4 focus:outline-none focus:border-red-500 transition shadow-inner appearance-none">
+                  <option value="1590000">Gói BOOTCAMP (Ưu đãi Demo Day - 1.590.000đ)</option>
+                  <option value="4590000" selected>Gói BOOTCAMP + MENTOR (Ưu đãi Demo Day - 4.590.000đ)</option>
+                </select>
+              </div>
+
+              <button type="submit"
+                class="w-full bg-red-600 hover:bg-red-500 text-white font-black py-5 rounded-2xl transition transform hover:-translate-y-1 shadow-2xl shadow-red-600/30 uppercase tracking-widest text-sm flex items-center justify-center gap-3">
+                Tiến Hành Thanh Toán →
+              </button>
+
+              <p class="text-[10px] text-gray-600 text-center uppercase tracking-widest font-bold mt-6">Bằng cách nhấn
+                nút, bạn đồng ý với điều khoản dịch vụ của Ready2US</p>
+            </div>
+
+            <!-- Step 2: Payment QR Code (SePay Style) -->
+            <div id="step2" class="hidden transition-all duration-500 mt-10">
+              <div class="text-center md:text-left mb-8">
+                <h2 class="text-3xl md:text-4xl font-black text-white mb-3">Hoàn tất thanh toán</h2>
+                <p class="text-gray-400 text-lg">Quét mã QR hoặc chuyển khoản thủ công theo thông tin bên dưới</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+                <!-- Cột 1: Mã QR Thanh Toán -->
+                <div class="bg-white rounded-[2rem] p-6 md:p-8 border-2 border-red-500 shadow-2xl relative">
+                  <div class="flex justify-between items-center border-b border-gray-100 pb-4 mb-6">
+                    <span class="text-gray-500 font-bold tracking-widest text-sm">MÃ QR THANH TOÁN</span>
+                    <div class="flex items-center gap-2 bg-yellow-50 px-3 py-1 rounded-full border border-yellow-200">
+                      <span class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span>
+                      <span class="text-yellow-600 text-xs font-bold">Đang chờ</span>
+                    </div>
+                  </div>
+
+                  <div class="bg-orange-50 border border-orange-200 rounded-2xl py-4 px-6 text-center mb-6">
+                    <p class="text-gray-500 text-sm mb-1">Thời gian còn lại</p>
+                    <p id="countdownTimer" class="text-4xl font-black text-orange-700 font-mono tracking-wider">15:00
+                    </p>
+                  </div>
+
+                  <div class="bg-blue-900 rounded-2xl p-6 flex justify-between items-center mb-6 shadow-inner">
+                    <span class="text-blue-200 font-medium">Số tiền</span>
+                    <span id="amountTextQr" class="text-3xl font-black text-white">4.590.000đ</span>
+                  </div>
+
+                  <div class="border border-gray-100 rounded-2xl p-4 bg-white shadow-sm mx-auto w-fit mb-6">
+                    <!-- Placeholder QR, using vietqr.io -->
+                    <img id="qrCodeImg"
+                      src="https://img.vietqr.io/image/techcombank-7999357999-compact2.png?amount=4590000&addInfo=AGOS2026&accountName=READY2US"
+                      alt="QR Code Payment" class="w-56 h-56 object-contain">
+                  </div>
+
+                  <p class="text-center text-gray-500 text-sm font-medium">
+                    Mở app ngân hàng &rarr; Quét mã QR &rarr; Xác nhận
+                  </p>
+                </div>
+
+                <!-- Cột 2: Chuyển khoản thủ công -->
+                <div class="space-y-6">
+                  <!-- Box Thông Tin CK -->
+                  <div class="bg-blue-900 rounded-[2rem] p-6 md:p-8 shadow-xl text-white">
+                    <h3 class="text-blue-300 text-sm font-bold tracking-widest mb-6 uppercase">Hoặc chuyển khoản thủ
+                      công</h3>
+
+                    <div class="space-y-4">
+                      <div class="flex justify-between items-center border-b border-blue-800/50 pb-4">
+                        <span class="text-blue-200/80 text-sm">Ngân hàng</span>
+                        <span class="font-bold text-lg">Techcombank</span>
+                      </div>
+                      <div class="flex justify-between items-center border-b border-blue-800/50 pb-4">
+                        <span class="text-blue-200/80 text-sm">Số tài khoản</span>
+                        <div class="flex items-center gap-3">
+                          <span class="font-bold text-lg" id="stkValue">7999357999</span>
+                          <button type="button" onclick="copyToClipboard('stkValue')"
+                            class="bg-blue-800 hover:bg-blue-700 text-xs px-3 py-1.5 rounded-lg transition-colors">Copy</button>
+                        </div>
+                      </div>
+                      <div class="flex justify-between items-center border-b border-blue-800/50 pb-4">
+                        <span class="text-blue-200/80 text-sm">Số tiền</span>
+                        <div class="flex items-center gap-3">
+                          <span class="font-bold text-lg" id="amountValue">4.590.000 VND</span>
+                          <button type="button" onclick="copyToClipboard('amountValue')"
+                            class="bg-blue-800 hover:bg-blue-700 text-xs px-3 py-1.5 rounded-lg transition-colors">Copy</button>
+                        </div>
+                      </div>
+                      <div class="flex justify-between items-center border-b border-blue-800/50 pb-4">
+                        <span class="text-blue-200/80 text-sm">Nội dung CK</span>
+                        <div class="flex items-center gap-3">
+                          <span class="font-bold text-lg text-orange-400" id="contentValue">AGOS2026</span>
+                          <button type="button" onclick="copyToClipboard('contentValue')"
+                            class="bg-blue-800 hover:bg-blue-700 text-xs px-3 py-1.5 rounded-lg transition-colors">Copy</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-6 bg-blue-950/50 border border-blue-800 p-4 rounded-xl flex items-start gap-3">
+                      <span class="text-orange-400 mt-0.5">⚠️</span>
+                      <p class="text-sm text-blue-200 leading-relaxed">Nhập chính xác nội dung chuyển khoản để hệ thống
+                        tự động xác nhận trong vòng 10 giây.</p>
+                    </div>
+                  </div>
+
+                  <!-- Box Hướng dẫn -->
+                  <div class="bg-gray-800/50 border border-white/5 rounded-[2rem] p-6 md:p-8">
+                    <h3 class="text-gray-400 text-sm font-bold tracking-widest mb-6 uppercase">Hướng dẫn</h3>
+                    <ul class="space-y-4 text-gray-300 text-sm">
+                      <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gray-500"></span> Mở
+                        ứng dụng ngân hàng</li>
+                      <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gray-500"></span>
+                        Chọn Quét QR hoặc Chuyển khoản</li>
+                      <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gray-500"></span>
+                        Nhập đúng nội dung chuyển khoản</li>
+                      <li class="flex items-center gap-3"><span class="w-1.5 h-1.5 rounded-full bg-gray-500"></span> Xác
+                        nhận &mdash; hệ thống tự động cập nhật</li>
+                    </ul>
+                  </div>
+
+                  <div class="text-center mt-4">
+                    <a href="#" onclick="cancelPayment(event)"
+                      class="text-gray-500 hover:text-white underline text-sm transition-colors">Quay lại / Hủy thanh
+                      toán</a>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Triggers: Tôi đã thanh toán -->
+              <div id="paymentActionArea"
+                class="mt-8 text-center bg-gray-900 border border-gray-700 p-6 rounded-2xl shadow-xl max-w-2xl mx-auto">
+                <p class="text-gray-400 mb-6 text-sm">Sau khi chuyển khoản thành công, sếp vui lòng tích xác nhận và tải
+                  ảnh chụp giao dịch thành công (biên lai) lên nhé.</p>
+
+                <div class="flex items-center justify-center gap-2 mb-6">
+                  <input type="checkbox" id="chkPaid"
+                    class="w-4 h-4 text-red-600 bg-gray-800 border-gray-700 rounded focus:ring-red-500 focus:ring-2 cursor-pointer">
+                  <label for="chkPaid" class="text-sm text-gray-300 select-none cursor-pointer">Tôi xác nhận đã chuyển
+                    khoản thành công</label>
+                </div>
+
+                <input type="file" id="receiptFile" accept="image/*" class="hidden"
+                  onchange="handleReceiptSelected(this)">
+
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                  <button id="btnUploadReceipt" type="button" onclick="document.getElementById('receiptFile').click()"
+                    class="bg-gray-800 hover:bg-gray-700 border border-gray-600 text-white font-bold py-4 px-6 rounded-xl transition-all w-full sm:w-auto text-sm flex items-center justify-center gap-2">
+                    📸 Tải lên biên lai
+                  </button>
+                  <button id="btnVerifyPayment" type="button" onclick="manualCheckPayment()"
+                    class="bg-red-600 hover:bg-red-500 text-white font-bold py-4 px-8 rounded-xl shadow-lg transition-all w-full sm:w-auto flex items-center justify-center gap-2">
+                    <span>👉</span> Tôi đã thanh toán thành công
+                  </button>
+                </div>
+                <div id="receiptFileLabel" class="text-xs text-green-400 font-mono mt-3 hidden"></div>
+                <p id="verifyMessage" class="text-yellow-500 text-sm mt-4 hidden"></p>
+              </div>
+
+              <!-- Payment Status Banner (Success) -->
+              <div id="paymentStatus" class="mt-8 text-center hidden">
+                <div
+                  class="inline-flex items-center gap-3 text-white font-bold bg-green-600 py-4 px-8 rounded-full shadow-xl shadow-green-600/30 transform scale-105 transition-all duration-500">
+                  <span class="text-2xl">✅</span> Đăng ký thành công! Đang chuyển hướng...
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="py-20 bg-gradient-to-br from-gray-950 via-red-950/20 to-gray-950">
+      <div class="container mx-auto px-6 text-center max-w-2xl">
+        <h2 class="text-3xl md:text-4xl font-black mb-4">Vẫn còn <span class="text-red-500">thắc mắc</span>?</h2>
+        <p class="text-gray-400 mb-8">Liên hệ trực tiếp với đội ngũ tư vấn qua Zalo hoặc Hotline để được giải đáp mọi
+          câu hỏi về lộ trình đào tạo.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="https://zalo.me/0981270222" id="zalo-support-link" target="_blank"
+            class="bg-blue-600 text-white font-black py-4 px-10 rounded-full text-lg hover:bg-blue-500 transition-all shadow-2xl hover:scale-105"
+            rel="noopener noreferrer">
+            Tư vấn qua Zalo →
+          </a>
+          <a href="/"
+            class="bg-white/10 text-white font-bold py-4 px-10 rounded-full text-lg hover:bg-white/20 transition-all border border-white/20">
+            Về trang chủ
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-black py-8 border-t border-white/5">
+    <div class="container mx-auto px-6 text-center text-sm text-gray-500">
+      <p class="font-bold text-white mb-2">Ready2US & AGOS Master</p>
+      <p>Thực chiến vì sự phát triển của doanh nghiệp Việt Nam.</p>
+      <p class="mt-4 text-xs">&copy; 2026 Ready2US. All rights reserved.</p>
+    </div>
+  </footer>
+  </main>
+
+  <!-- AGOS Centralized Tracker -->
+  <script src="agos-tracker.js"></script>
+  <script src="masterclass.js"></script>
+
+  <!-- BACK TO TOP -->
+  <div class="fixed bottom-8 right-6 z-40">
+    <button id="back-to-top"
+      class="w-14 h-14 bg-white/80 backdrop-blur-md text-gray-900 rounded-full shadow-2xl flex items-center justify-center hover:bg-red-600 hover:text-white transition-all transform hover:scale-110 opacity-0 invisible border border-white/20">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- URGENCY POPUP BAR -->
+  <div id="urgency-bar"
+    style="transform: translateY(100%); transition: transform 0.5s cubic-bezier(0.16,1,0.3,1);"
+    class="fixed bottom-0 left-0 right-0 z-50 bg-gray-950 border-t-2 border-red-600 shadow-2xl">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+
+      <!-- Left: message -->
+      <div class="flex items-start sm:items-center gap-3">
+        <span class="text-2xl flex-shrink-0 animate-pulse">🔥</span>
+        <div>
+          <p class="text-white font-bold text-sm leading-tight">Giá ưu đãi sắp hết hạn!</p>
+          <p class="text-gray-400 text-xs mt-0.5">Sau khi đồng hồ về <span class="text-red-400 font-bold">0</span>, học phí sẽ trở về <span class="line-through text-gray-500">9.900.000đ</span> — giá gốc niêm yết.</p>
+        </div>
+      </div>
+
+      <!-- Center: mini countdown -->
+      <div class="flex items-center gap-1.5 flex-shrink-0">
+        <div class="text-center">
+          <div class="bg-red-600 text-white font-black text-lg px-3 py-1 rounded-lg min-w-[40px] tabular-nums" id="ub-days">02</div>
+          <div class="text-[9px] text-gray-500 mt-0.5 uppercase tracking-wider">Ngày</div>
+        </div>
+        <span class="text-red-500 font-black text-lg">:</span>
+        <div class="text-center">
+          <div class="bg-red-600 text-white font-black text-lg px-3 py-1 rounded-lg min-w-[40px] tabular-nums" id="ub-hours">23</div>
+          <div class="text-[9px] text-gray-500 mt-0.5 uppercase tracking-wider">Giờ</div>
+        </div>
+        <span class="text-red-500 font-black text-lg">:</span>
+        <div class="text-center">
+          <div class="bg-red-600 text-white font-black text-lg px-3 py-1 rounded-lg min-w-[40px] tabular-nums" id="ub-minutes">59</div>
+          <div class="text-[9px] text-gray-500 mt-0.5 uppercase tracking-wider">Phút</div>
+        </div>
+        <span class="text-red-500 font-black text-lg">:</span>
+        <div class="text-center">
+          <div class="bg-gray-800 border border-red-500/50 text-red-400 font-black text-lg px-3 py-1 rounded-lg min-w-[40px] tabular-nums" id="ub-seconds">59</div>
+          <div class="text-[9px] text-gray-500 mt-0.5 uppercase tracking-wider">Giây</div>
+        </div>
+      </div>
+
+      <!-- Right: CTA + close -->
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <a href="#register"
+          class="bg-red-600 hover:bg-red-500 text-white text-xs font-black px-5 py-2.5 rounded-xl uppercase tracking-wide transition-all hover:scale-105 shadow-lg shadow-red-900/40 whitespace-nowrap">
+          Đăng Ký Ngay →
+        </a>
+        <button id="close-urgency-bar" aria-label="Đóng" class="text-gray-600 hover:text-gray-300 transition-colors p-1">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COUNTDOWN SCRIPT -->
+  <script>
+    (function () {
+      // Deadline: store in sessionStorage so it persists on refresh but resets per tab
+      const DEADLINE_KEY = 'mc_urgency_deadline';
+      const DURATION_MS = (2 * 24 + 23) * 60 * 60 * 1000 + 59 * 60 * 1000 + 59 * 1000; // ~2d 23h 59m 59s
+
+      let deadline = parseInt(sessionStorage.getItem(DEADLINE_KEY) || '0', 10);
+      if (!deadline || deadline < Date.now()) {
+        deadline = Date.now() + DURATION_MS;
+        sessionStorage.setItem(DEADLINE_KEY, deadline);
+      }
+
+      function pad(n) { return String(n).padStart(2, '0'); }
+
+      function update() {
+        const diff = Math.max(0, deadline - Date.now());
+        const totalSec = Math.floor(diff / 1000);
+        const d = Math.floor(totalSec / 86400);
+        const h = Math.floor((totalSec % 86400) / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+
+        const ids = [
+          ['pc-days', 'ub-days', pad(d)],
+          ['pc-hours', 'ub-hours', pad(h)],
+          ['pc-minutes', 'ub-minutes', pad(m)],
+          ['pc-seconds', 'ub-seconds', pad(s)],
+        ];
+        ids.forEach(([pcId, ubId, val]) => {
+          const pcEl = document.getElementById(pcId);
+          const ubEl = document.getElementById(ubId);
+          if (pcEl) pcEl.textContent = val;
+          if (ubEl) ubEl.textContent = val;
+        });
+
+        if (diff === 0) {
+          clearInterval(timer);
+          // Show expired message
+          const bar = document.getElementById('urgency-bar');
+          if (bar) bar.style.background = '#111';
+        }
+      }
+
+      const timer = setInterval(update, 1000);
+      update();
+
+      // Show urgency bar after 4 seconds
+      const bar = document.getElementById('urgency-bar');
+      if (bar) {
+        setTimeout(function () {
+          bar.style.transform = 'translateY(0)';
+        }, 4000);
+      }
+
+      // Close button
+      const closeBtn = document.getElementById('close-urgency-bar');
+      if (closeBtn && bar) {
+        closeBtn.addEventListener('click', function () {
+          bar.style.transform = 'translateY(100%)';
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>

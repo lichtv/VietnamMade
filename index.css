@@ -1,0 +1,144 @@
+/**
+ * Antigravity Premium Design System v1.0.0
+ * The core "Kit" for high-performance, beautiful web applications.
+ */
+
+:root {
+  /* Core Palette - Premium Dark Mode by default */
+  --ag-bg: #0b0f1a;
+  --ag-surface: #151b2d;
+  --ag-surface-alt: #1e253a;
+  --ag-border: rgba(255, 255, 255, 0.08);
+  --ag-divider: rgba(255, 255, 255, 0.05);
+
+  /* Brand Colors */
+  --ag-primary: #3b82f6;
+  --ag-primary-glow: rgba(59, 130, 246, 0.3);
+  --ag-accent: #8b5cf6;
+  --ag-danger: #ef4444;
+  --ag-success: #10b981;
+  --ag-warning: #f59e0b;
+
+  /* Text */
+  --ag-text: #f8fafc;
+  --ag-text-muted: #94a3b8;
+  --ag-text-dim: #64748b;
+
+  /* Gradients */
+  --ag-grad-primary: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  --ag-grad-surface: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 100%);
+
+  /* Effects */
+  --ag-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+  --ag-glass-bg: rgba(15, 23, 42, 0.6);
+  --ag-glass-blur: blur(12px);
+
+  /* Spacing & Radius */
+  --ag-radius-sm: 8px;
+  --ag-radius-md: 12px;
+  --ag-radius-lg: 20px;
+  --ag-radius-full: 9999px;
+
+  /* Transitions */
+  --ag-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="light"] {
+  --ag-bg: #f8fafc;
+  --ag-surface: #ffffff;
+  --ag-surface-alt: #f1f5f9;
+  --ag-border: rgba(0, 0, 0, 0.06);
+  --ag-divider: rgba(0, 0, 0, 0.04);
+  --ag-text: #0f172a;
+  --ag-text-muted: #475569;
+  --ag-text-dim: #94a3b8;
+  --ag-glass-bg: rgba(255, 255, 255, 0.7);
+  --ag-shadow: 0 10px 30px -10px rgba(0,0,0,0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--ag-bg);
+  color: var(--ag-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: var(--ag-transition);
+}
+
+.ag-glass {
+  background: var(--ag-glass-bg);
+  backdrop-filter: var(--ag-glass-blur);
+  -webkit-backdrop-filter: var(--ag-glass-blur);
+  border: 1px solid var(--ag-border);
+}
+
+.ag-card {
+  background: var(--ag-surface);
+  border: 1px solid var(--ag-border);
+  border-radius: var(--ag-radius-lg);
+  box-shadow: var(--ag-shadow);
+  padding: 1.5rem;
+  transition: var(--ag-transition);
+}
+
+.ag-card:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.ag-gradient-text {
+  background: var(--ag-grad-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+.ag-btn-primary {
+  background: var(--ag-grad-primary);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--ag-radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--ag-transition);
+  box-shadow: 0 4px 15px var(--ag-primary-glow);
+}
+
+.ag-btn-primary:hover {
+  filter: brightness(1.1);
+  transform: scale(1.02);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ag-text-dim);
+  border-radius: var(--ag-radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ag-text-muted);
+}
+
+body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+    }
+
+.pricing-card-highlight {
+      background: linear-gradient(#1e293b, #1e293b) padding-box,
+        linear-gradient(to bottom, #dc2626, #f97316) border-box;
+      border: 2px solid transparent;
+    }
